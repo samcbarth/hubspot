@@ -911,24 +911,6 @@
     <category>Products</category>
   </item>
   <item>
-    <title>Split a segment into random groups</title>
-    <link>https://hubspot.samcbarth.com/articles/random-split-segment/</link>
-    <guid>https://hubspot.samcbarth.com/articles/random-split-segment/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot&#39;s segment split creates static test groups.</description>
-    <category>Marketing Hub</category>
-    <category>Segments</category>
-  </item>
-  <item>
-    <title>Switch a segment between active and static</title>
-    <link>https://hubspot.samcbarth.com/articles/change-segment-type/</link>
-    <guid>https://hubspot.samcbarth.com/articles/change-segment-type/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>What happens when you change a HubSpot segment&#39;s type.</description>
-    <category>Smart CRM</category>
-    <category>Segments</category>
-  </item>
-  <item>
     <title>Set a featured image for blog listings and social shares</title>
     <link>https://hubspot.samcbarth.com/articles/blog-featured-image/</link>
     <guid>https://hubspot.samcbarth.com/articles/blog-featured-image/</guid>
@@ -1015,16 +997,6 @@
     <category>Content Hub</category>
     <category>Pages</category>
     <category>Embeds</category>
-  </item>
-  <item>
-    <title>Remove a contact from a segment</title>
-    <link>https://hubspot.samcbarth.com/articles/list-add-remove-contacts/</link>
-    <guid>https://hubspot.samcbarth.com/articles/list-add-remove-contacts/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>Why active and static segments need different approaches.</description>
-    <category>Smart CRM</category>
-    <category>Marketing Hub</category>
-    <category>Segments</category>
   </item>
   <item>
     <title>Use intent signals on tracked companies</title>
@@ -1168,11 +1140,11 @@
     <category>Campaigns</category>
   </item>
   <item>
-    <title>Active vs static segments in HubSpot: which one to build</title>
+    <title>HubSpot segments: active vs static, adding and removing records, converting type, and split segments</title>
     <link>https://hubspot.samcbarth.com/articles/active-vs-static-segments/</link>
     <guid>https://hubspot.samcbarth.com/articles/active-vs-static-segments/</guid>
     <pubDate>Sat, 03 Oct 2026 12:00:00 GMT</pubDate>
-    <description>Active segments update themselves as records meet or stop meeting your criteria. Static segments are a fixed snapshot. When each is the right choice, with the Type column to check what you have.</description>
+    <description>How active and static segments differ, why you cannot add someone to an active segment (tested through the API), converting between types and auto-converting, and splitting a segment for tests.</description>
     <category>Marketing Hub</category>
     <category>Smart CRM</category>
     <category>Segments</category>
