@@ -13,16 +13,16 @@
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <!--/head-->
-<title>Auto-translate pages and posts - HubSpot Field Notes</title>
-<meta name="description" content="How HubSpot AI translation creates language variations.">
+<title>HubSpot multi-language pages and blogs: language variations, AI translation, global content and the language switcher - HubSpot Field Notes</title>
+<meta name="description" content="Create language variations of pages and blog posts, translate them with HubSpot&#x27;s DeepL-powered AI, translate headers and footers, add a language switcher, and what the Pages API returned when creating a variation.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/auto-translate-content/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/auto-translate-content/">
-<meta property="og:title" content="Auto-translate pages and posts">
-<meta property="og:description" content="How HubSpot AI translation creates language variations.">
+<meta property="og:title" content="HubSpot multi-language pages and blogs: language variations, AI translation, global content and the language switcher">
+<meta property="og:description" content="Create language variations of pages and blog posts, translate them with HubSpot&#x27;s DeepL-powered AI, translate headers and footers, add a language switcher, and what the Pages API returned when creating a variation.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/auto-translate-content/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-11-15">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -30,10 +30,10 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Auto-translate pages and posts",
-      "description": "How HubSpot AI translation creates language variations.",
+      "headline": "HubSpot multi-language pages and blogs: language variations, AI translation, global content and the language switcher",
+      "description": "Create language variations of pages and blog posts, translate them with HubSpot's DeepL-powered AI, translate headers and footers, add a language switcher, and what the Pages API returned when creating a variation.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-11-15",
       "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "name": "Sam Barth" },
       "image": "https://hubspot.samcbarth.com/articles/auto-translate-content/og.png",
@@ -43,19 +43,21 @@
     },
     {
       "@type": "HowTo",
-      "name": "Auto-translate pages and posts",
-      "totalTime": "PT2M",
+      "name": "HubSpot multi-language pages and blogs: language variations, AI translation, global content and the language switcher",
+      "totalTime": "PT8M",
       "step": [
-        {"@type": "HowToStep", "name": "Open the page", "text": "Language options."},
-        {"@type": "HowToStep", "name": "Generate", "text": "New variation."},
-        {"@type": "HowToStep", "name": "Review", "text": "Then publish."}
+        {"@type": "HowToStep", "name": "Create a variant", "text": "Actions, Create language variant."},
+        {"@type": "HowToStep", "name": "Translate", "text": "Tick AI translation or translate by hand."},
+        {"@type": "HowToStep", "name": "Translate global content", "text": "Global content editor, Multi-language variation."},
+        {"@type": "HowToStep", "name": "Add a switcher", "text": "Language Switcher module."},
+        {"@type": "HowToStep", "name": "Review and publish", "text": "A native speaker checks key pages."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Auto-translate pages and posts", "item": "https://hubspot.samcbarth.com/articles/auto-translate-content/" }
+        { "@type": "ListItem", "position": 2, "name": "HubSpot multi-language pages and blogs: language variations, AI translation, global content and the language switcher", "item": "https://hubspot.samcbarth.com/articles/auto-translate-content/" }
       ]
     }
   ]
@@ -86,14 +88,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Multi-language">Multi-language</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">How to</span><span class="badge">Content Hub</span></div>
-      <h1>Auto-translate pages and posts</h1>
-      <p class="dek">Powered by DeepL.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Content Hub</span></div>
+      <h1>HubSpot multi-language pages and blogs: language variations, AI translation, global content and the language switcher</h1>
+      <p class="dek">A new language variation is a draft copy that keeps the original&#x27;s settings. How to build, translate and group multi-language pages.</p>
       <dl class="facts">
-        <div class="fact"><dt>Subscription</dt><dd>Content Hub; limits by tier</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Edit and Publish</dd></div>
-        <div class="fact"><dt>Time</dt><dd>2 min &middot; Intermediate</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Subscription</dt><dd>All plans (AI translation needs Content Hub Professional or Enterprise)</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Marketing Access with Edit and Publish</dd></div>
+        <div class="fact"><dt>Time</dt><dd>8 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-11-15">November 15, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -101,23 +103,74 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>HubSpot's KB: AI translation, <strong>powered by DeepL</strong>, creates a new <strong>language variation</strong> of a page or post for review before publishing. Starter supports up to <strong>50</strong> variations; Professional and Enterprise have no limit.</p>
+          <p>In the pages or blog list, hover over a page or post, then <strong>Actions, Create language variant</strong>, pick a language, and optionally tick the AI translation box (powered by DeepL, Content Hub Professional or Enterprise, with generative AI turned on by a Super Admin). The variation is a draft copy with a language slug such as <code>fr/your-page</code>, grouped with the original. Translate global content (header, footer) separately, add a language switcher, and review before publishing. Free tools allow 3 variations per asset, Starter 50, Professional and Enterprise no limit.</p>
         </div>
 
-        <h2>1. In HubSpot</h2>
-        <p>The relevant screen in my demo portal.</p>
+        <h2>1. Create a language variation</h2>
+        <ol>
+          <li>Open <strong>Content, Website Pages</strong>, <strong>Landing Pages</strong> or <strong>Blog</strong>.</li>
+          <li>Hover over the item, click <strong>Actions</strong>, and select <strong>Create language variant</strong>.</li>
+          <li>Pick the <strong>Variation language</strong>. Tick the translate checkbox to have HubSpot's AI translate it.</li>
+          <li>Review the draft in the editor and click <strong>Publish</strong>.</li>
+        </ol>
         <figure class="shot"><a href="pages.webp"><img src="pages.webp" alt="Website pages list with Manage and Analyze tabs and saved views" width="800" height="553" loading="lazy"></a><figcaption>Manage and Analyze tabs (1) and saved views (2).</figcaption></figure>
-        <h2>2. Worth knowing</h2>
-        <p>Have a native speaker review key pages.</p>
-        <h2>3. Related</h2>
-        <p><a href="../domain-language-setting/">Domain language</a>.</p>
+        <p>Pages with variations show a language icon in the list; click the arrow to expand the group. Creating and publishing variations needs Marketing Access with Edit and Publish.</p>
+
+        <h2>2. What the API showed</h2>
+        <p>I created a French variation of a test landing page through the Pages API:</p>
+        <ul>
+          <li>The first try failed with a 400: the source page had no language set, and the API asked for a primary language. Setting <code>primaryLanguage</code> to English fixed it and set the source page's language to English.</li>
+          <li>The variation came back as a <strong>DRAFT</strong> with slug <code>fr/password-test</code>, linked to the source through <code>translatedFromId</code>, and the source page's password setting carried over.</li>
+          <li>Asking for a second French variation returned 409 <code>LANGUAGE_ALREADY_TRANSLATED</code>.</li>
+        </ul>
+        <p>I then deleted the variation and reset the source page's language. Two takeaways: set each domain's and page's language before you start, and check that settings such as passwords on the copy are what you want. See <a href="../memberships-access-groups/">restricting page access</a>.</p>
+
+        <h2>3. AI translation</h2>
+        <ul>
+          <li>Content Hub Professional or Enterprise. A Super Admin must turn on <strong>Give users access to generative AI tools and features</strong> in AI settings.</li>
+          <li>It does not translate <strong>custom</strong> page or blog modules; those need a person.</li>
+          <li>Over 30 target languages, including Spanish, French, German, Japanese, Portuguese (PT and BR), Chinese (simplified) and Arabic.</li>
+          <li>It creates the variation for review; nothing publishes on its own. Have a native speaker check key pages.</li>
+        </ul>
+
+        <h2>4. Multi-language blogs</h2>
+        <p>Blog posts get variations the same way, and multi-language blogs keep localized posts grouped. Translate the blog's authors and tags too, from <strong>Configure</strong> in the blog posts list (1, 2):</p>
+        <figure class="shot"><a href="configure.webp"><img src="configure.webp" alt="Blog posts list with the Configure menu open showing Blog listing pages, Tags, Comments, Authors" width="738" height="576" loading="lazy"></a><figcaption>Tags (1) and Authors (2).</figcaption></figure>
+
+        <h2>5. Manage the language group</h2>
+        <ul>
+          <li><strong>Add to language group</strong> attaches an existing page to another page's group (remove it from its current group first).</li>
+          <li><strong>Convert to language group primary</strong> makes another variation the main page.</li>
+          <li><strong>Global content</strong>: open the header or footer in the global content editor, then <strong>Multi-language variation, Add/edit multi-language variations</strong>. A published variation only shows on pages in the same language; the primary shows where none exists.</li>
+          <li><strong>Language switcher</strong> module (Functionality section) only appears once more than one page in the group is published. Display modes: Localized, Pagelang and Hybrid.</li>
+          <li>System pages such as the 404 page do not support language variations.</li>
+          <li><strong>Performance</strong> on a page shows all languages combined or one at a time.</li>
+        </ul>
+
+        <h2>6. What is changing for 2027</h2>
+        <ul>
+          <li><strong>AI translation is a Content Hub feature</strong> under your AI settings. Review HubSpot's AI settings before turning it on, see <a href="../gdpr-data-privacy-settings/">privacy settings</a>.</li>
+          <li><strong>Domain language matters.</strong> Set each connected domain's language before building variations, see <a href="../replace-brand-domain/">domains</a>.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>My translated page still shows the English header.</h3>
+        <p>Create a language variation of the global header in the global content editor and publish it.</p>
+        <h3>Why doesn't the language switcher show?</h3>
+        <p>It only appears when at least two pages in the group are published.</p>
+        <h3>Why didn't AI translation change some sections?</h3>
+        <p>It skips custom modules. Translate those by hand.</p>
+        <h3>How many languages can I have?</h3>
+        <p>Free tools 3 per asset, Starter 50, Professional and Enterprise no limit.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
-          <li><a href="https://community.hubspot.com/t/content-staging-multi-language/147793">HubSpot Community question: Content staging multi language</a></li>
+          <li><a href="https://knowledge.hubspot.com/website-and-landing-pages/create-pages-in-multiple-languages">HubSpot Knowledge Base: Create pages in multiple languages</a></li>
           <li><a href="https://knowledge.hubspot.com/website-and-landing-pages/automatically-translate-multi-language-content">HubSpot Knowledge Base: Automatically translate multi-language content</a></li>
+          <li><a href="https://knowledge.hubspot.com/blog/create-a-multi-language-blog">HubSpot Knowledge Base: Create blogs in multiple languages</a></li>
+          <li><a href="https://developers.hubspot.com/docs/cms/start-building/features/multi-language-content">HubSpot Developer Docs: Multi-language content</a></li>
         </ul>
 
         <div class="vote" data-vote></div>
