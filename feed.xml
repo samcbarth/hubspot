@@ -7,17 +7,6 @@
   <description>HubSpot fixes, how-tos, and hidden tricks with real screenshots, by Sam Barth.</description>
   <language>en-us</language>
   <item>
-    <title>Make a HubSpot landing page with Claude: send it from Claude Design, or build it through the connector</title>
-    <link>https://hubspot.samcbarth.com/articles/claude-design-landing-page-to-hubspot/</link>
-    <guid>https://hubspot.samcbarth.com/articles/claude-design-landing-page-to-hubspot/</guid>
-    <pubDate>Thu, 15 Oct 2026 12:00:00 GMT</pubDate>
-    <description>Two ways to get a landing page from Claude into HubSpot: Claude Design&#39;s Send button, and the HubSpot connector in Claude chat. What lands as a draft, what gets confirmed, and what to check before you publish.</description>
-    <category>Marketing Hub</category>
-    <category>Content Hub</category>
-    <category>Landing pages</category>
-    <category>Integrations</category>
-  </item>
-  <item>
     <title>HubSpot CMS developer notes: CLI and MCP setup, theme validation errors, HubL loop scope, module fonts, serverless and HubDB</title>
     <link>https://hubspot.samcbarth.com/articles/claude-code-hubspot-themes-templates/</link>
     <guid>https://hubspot.samcbarth.com/articles/claude-code-hubspot-themes-templates/</guid>
@@ -389,11 +378,11 @@
     <category>Analytics</category>
   </item>
   <item>
-    <title>HubSpot MCP: built-in AI connectors vs your own MCP connector</title>
+    <title>HubSpot with AI assistants: the Claude connector, MCP connectors, and sending landing pages from Claude Design</title>
     <link>https://hubspot.samcbarth.com/articles/hubspot-mcp-connectors/</link>
     <guid>https://hubspot.samcbarth.com/articles/hubspot-mcp-connectors/</guid>
     <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>When to use HubSpot&#39;s built-in connectors for Claude, ChatGPT, Copilot and Gemini, when to build on the remote MCP server, and what the MCP Connectors page sets up.</description>
+    <description>Connect HubSpot to Claude, what the connector can read, create and update, why it cannot delete, approvals and Sensitive Data, sending landing pages from Claude Design, and MCP connectors for your own agents.</description>
     <category>Smart CRM</category>
     <category>API</category>
     <category>AI</category>
@@ -818,16 +807,6 @@
     <description>How HubSpot dynamic sequences combine automated emails with tasks for contacts who engage.</description>
     <category>Sales Hub</category>
     <category>Sequences</category>
-  </item>
-  <item>
-    <title>Use the HubSpot connector for Claude</title>
-    <link>https://hubspot.samcbarth.com/articles/claude-connector/</link>
-    <guid>https://hubspot.samcbarth.com/articles/claude-connector/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>What HubSpot&#39;s Claude connector does and the approval setting HubSpot recommends.</description>
-    <category>Smart CRM</category>
-    <category>Integrations</category>
-    <category>AI</category>
   </item>
   <item>
     <title>HubSpot quotes, products and payments: price books, tiered pricing, legacy quotes, payment links and invoices</title>

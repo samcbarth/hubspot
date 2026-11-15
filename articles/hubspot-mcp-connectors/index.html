@@ -13,16 +13,16 @@
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <!--/head-->
-<title>HubSpot MCP: built-in AI connectors vs your own MCP connector - HubSpot Field Notes</title>
-<meta name="description" content="When to use HubSpot's built-in connectors for Claude, ChatGPT, Copilot and Gemini, when to build on the remote MCP server, and what the MCP Connectors page sets up.">
+<title>HubSpot with AI assistants: the Claude connector, MCP connectors, and sending landing pages from Claude Design - HubSpot Field Notes</title>
+<meta name="description" content="Connect HubSpot to Claude, what the connector can read, create and update, why it cannot delete, approvals and Sensitive Data, sending landing pages from Claude Design, and MCP connectors for your own agents.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/hubspot-mcp-connectors/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/hubspot-mcp-connectors/">
-<meta property="og:title" content="HubSpot MCP: built-in AI connectors vs your own MCP connector">
-<meta property="og:description" content="When to use HubSpot's built-in connectors for Claude, ChatGPT, Copilot and Gemini, when to build on the remote MCP server, and what the MCP Connectors page sets up.">
+<meta property="og:title" content="HubSpot with AI assistants: the Claude connector, MCP connectors, and sending landing pages from Claude Design">
+<meta property="og:description" content="Connect HubSpot to Claude, what the connector can read, create and update, why it cannot delete, approvals and Sensitive Data, sending landing pages from Claude Design, and MCP connectors for your own agents.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/hubspot-mcp-connectors/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-11-15">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -30,10 +30,10 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "HubSpot MCP: built-in AI connectors vs your own MCP connector",
-      "description": "When to use HubSpot's built-in connectors for Claude, ChatGPT, Copilot and Gemini, when to build on the remote MCP server, and what the MCP Connectors page sets up.",
+      "headline": "HubSpot with AI assistants: the Claude connector, MCP connectors, and sending landing pages from Claude Design",
+      "description": "Connect HubSpot to Claude, what the connector can read, create and update, why it cannot delete, approvals and Sensitive Data, sending landing pages from Claude Design, and MCP connectors for your own agents.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-11-15",
       "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "name": "Sam Barth" },
       "image": "https://hubspot.samcbarth.com/articles/hubspot-mcp-connectors/og.png",
@@ -43,20 +43,21 @@
     },
     {
       "@type": "HowTo",
-      "name": "HubSpot MCP",
-      "totalTime": "PT4M",
+      "name": "HubSpot with AI assistants: the Claude connector, MCP connectors, and sending landing pages from Claude Design",
+      "totalTime": "PT10M",
       "step": [
-        {"@type": "HowToStep", "name": "Using an AI tool?", "text": "Enable HubSpot's built-in connector in Claude, ChatGPT, Copilot or Gemini."},
-        {"@type": "HowToStep", "name": "Building your own?", "text": "Use the remote HubSpot MCP server."},
-        {"@type": "HowToStep", "name": "Create a connector", "text": "Development, MCP Connectors, Create MCP connector."},
-        {"@type": "HowToStep", "name": "Get credentials", "text": "Use the client ID, secret and redirect flow it provides."}
+        {"@type": "HowToStep", "name": "Approve the connector", "text": "Super Admin, Connected Apps, Approved apps."},
+        {"@type": "HowToStep", "name": "Connect in Claude", "text": "Settings, Connectors, HubSpot, Connect."},
+        {"@type": "HowToStep", "name": "Require approval for writes", "text": "Write tools: Needs approval."},
+        {"@type": "HowToStep", "name": "Send a landing page", "text": "Claude Design, Share, More formats and apps, Send."},
+        {"@type": "HowToStep", "name": "Build your own", "text": "Development, MCP Connectors."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "HubSpot MCP: built-in AI connectors vs your own MCP connector", "item": "https://hubspot.samcbarth.com/articles/hubspot-mcp-connectors/" }
+        { "@type": "ListItem", "position": 2, "name": "HubSpot with AI assistants: the Claude connector, MCP connectors, and sending landing pages from Claude Design", "item": "https://hubspot.samcbarth.com/articles/hubspot-mcp-connectors/" }
       ]
     }
   ]
@@ -87,14 +88,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=API">API</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div>
-      <h1>HubSpot MCP: built-in AI connectors vs your own MCP connector</h1>
-      <p class="dek">Most teams just enable the connector for the AI tool they already use. Builders create their own.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Smart CRM</span></div>
+      <h1>HubSpot with AI assistants: the Claude connector, MCP connectors, and sending landing pages from Claude Design</h1>
+      <p class="dek">The HubSpot connector for Claude can create and update records but never delete them. Setting it up so every write asks first.</p>
       <dl class="facts">
-        <div class="fact"><dt>Subscription</dt><dd>Check availability in your account</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Developer access to create connectors</dd></div>
-        <div class="fact"><dt>Time</dt><dd>4 min &middot; Intermediate</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Subscription</dt><dd>All plans (Claude Pro, Max, Team or Enterprise required)</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Super Admin approval, or App Marketplace Access</dd></div>
+        <div class="fact"><dt>Time</dt><dd>10 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-11-15">November 15, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -102,26 +103,96 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>HubSpot's developer docs say its connectors for <strong>Claude, ChatGPT, Microsoft Copilot and Gemini</strong> are built on the remote HubSpot MCP server, so users of those tools need no custom setup. The remote server is for builders adding HubSpot data to their own agents or AI tools. In <span class="ui">Development &gt; MCP Connectors</span>, creating a connector gives you a client ID and secret, preconfigured scopes and a redirect URL flow.</p>
+          <p>There are three ways to use HubSpot with an AI assistant. The <strong>HubSpot connector for Claude</strong> (and the ones for ChatGPT, Copilot and Gemini) lets you ask about and update your CRM from chat; it needs a paid Claude plan, cannot delete, and HubSpot recommends setting <strong>Write tools</strong> to <strong>Needs approval</strong>. <strong>MCP connectors</strong> under Development are for builders adding HubSpot to their own agents. <strong>Claude Design</strong> can send a landing page to HubSpot as a draft. In all three, Claude only sees what your HubSpot user can see.</p>
         </div>
 
-        <h2>1. The page</h2>
-        <p>My demo portal has no MCP connectors yet.</p>
-        <figure class="shot"><a href="mcp.webp"><img src="mcp.webp" alt="MCP Connectors page with Create MCP connector button and a description of client ID, secret, scopes and redirect URL" width="698" height="636" loading="lazy"></a><figcaption>MCP Connectors (1), Create (2), and what it provides (3).</figcaption></figure>
-        <h2>2. Which path</h2>
+        <h2>1. Which route</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>You want to</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td>Ask questions, get charts, update records from Claude, ChatGPT, Copilot or Gemini</td><td>The built-in HubSpot connector</td></tr>
+              <tr><td>Add HubSpot data to your own product or agent</td><td>An MCP connector on HubSpot's remote MCP server</td></tr>
+              <tr><td>Design a landing page visually and hand it to HubSpot</td><td>Claude Design, Send to HubSpot</td></tr>
+              <tr><td>Let a coding agent run bulk CRM jobs from a terminal</td><td>The <code>hubspot</code> Agent CLI, see <a href="../developer-test-accounts-and-sandboxes/">developer tools</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Connect HubSpot to Claude</h2>
+        <ol>
+          <li>Super Admins and users with App Marketplace Access can connect without approval. Everyone else needs a Super Admin to approve the connector first, choosing its data permissions and who can install it.</li>
+          <li>In Claude: profile icon, <strong>Settings, Connectors, Browse</strong>, search <strong>HubSpot</strong>, <strong>Connect</strong>.</li>
+          <li>Pick the HubSpot account, choose the permissions, and click <strong>Connect app</strong>.</li>
+          <li>In a chat, <strong>+ , Connectors</strong>, and switch HubSpot on.</li>
+        </ol>
+        <p>The connection appears in HubSpot under <strong>Settings, Integrations, Connected Apps</strong>:</p>
+        <figure class="shot"><a href="connected.webp"><img src="connected.webp" alt="Connected Apps page with the tabs, the Needs attention section, and the My Apps table highlighted" width="800" height="553" loading="lazy"></a><figcaption>Tabs (1), Needs attention (2), and My Apps (3).</figcaption></figure>
+        <p>One Claude account connects to one HubSpot account at a time; partners switch by disconnecting and reconnecting. If a Super Admin later adds data permissions, each user has to reconnect to get them.</p>
+
+        <h2>3. What it can and cannot do</h2>
         <ul>
-          <li>Using Claude, ChatGPT, Copilot or Gemini: built-in connector.</li>
-          <li>Your own product or agent: an MCP connector on the remote server.</li>
+          <li><strong>Read, create and update</strong> contacts, companies, deals, tickets, leads, custom objects, calls, meetings, notes, tasks, emails, line items, products, pipelines, landing and website pages, blog posts, marketing emails, segments and social posts.</li>
+          <li><strong>Read only</strong>: invoices, payments, subscriptions, users, teams, saved reports, inbox conversations.</li>
+          <li><strong>No deletes.</strong> It cannot delete records or clear values.</li>
+          <li><strong>10 records at a time</strong> when creating or updating in bulk.</li>
+          <li>Conditional property rules and pipeline stage validations apply; association label validations do not. See <a href="../deal-pipeline-rules/">pipeline rules</a>.</li>
+          <li>If the account has <strong>Sensitive Data</strong> turned on, it gets no engagement data at all, see <a href="../gdpr-data-privacy-settings/">privacy settings</a>.</li>
+          <li>Page and post performance needs the campaign name and date range in your prompt; drafts only expose metadata.</li>
+          <li>Blog posts need author, featured image, meta description, slug and title. If the author's email is not a HubSpot author, Claude creates one.</li>
+          <li>Every create and update is in the <a href="../locked-out-two-factor-reset/">audit log</a> against both the user and the connector.</li>
         </ul>
-        <h2>3. Related</h2>
-        <p><a href="../agent-hub-context/">Agent Hub context</a> and <a href="../hubspot-api-rate-limits/">API limits</a>.</p>
+        <p>Set write tools to ask first. In my Claude, <strong>Manage landing page</strong> and the other write tools are set to <strong>Needs approval</strong> (1), so Claude asks before changing anything:</p>
+        <figure class="shot"><a href="claude-manage-landing-page.webp"><img src="claude-manage-landing-page.webp" alt="Claude connector tool permissions listing Manage landing page and other write tools set to Needs approval" width="800" height="746" loading="lazy"></a><figcaption>The landing page write tool (1).</figcaption></figure>
+        <p>HubSpot's own advice: start with one record before bulk changes, review proposed changes, and ask for references to check important facts in HubSpot. Every call counts toward your <a href="../hubspot-api-rate-limits/">API limits</a>.</p>
+
+        <h2>4. Send a landing page from Claude Design</h2>
+        <ol>
+          <li>Set up the connector first (Claude Pro, Max, Team or Enterprise).</li>
+          <li>In Claude Design, build the page, then <strong>Share, More formats and apps</strong>, and click <strong>Send</strong> next to HubSpot (1):</li>
+        </ol>
+        <figure class="shot"><a href="share-more-apps.webp"><img src="share-more-apps.webp" alt="More formats and apps submenu listing Project HTML, PNG, Video, and destinations Claude Code and HubSpot" width="800" height="335" loading="lazy"></a><figcaption>HubSpot as a destination (1).</figcaption></figure>
+        <ul>
+          <li>The page lands in <strong>Content, Landing pages</strong> as a draft. Check the form, tracking and meta description, then publish.</li>
+          <li>Landing pages are the only asset type this route sends.</li>
+          <li>Only <strong>Send</strong> pushes changes; asking Claude in chat to update the design does not.</li>
+          <li>Sending again after you publish creates a new version rather than overwriting the live page.</li>
+          <li>When I opened Claude Design, a banner said it is moving to Artifacts in the Claude app and that this version stays available until December 14. Check where the Send step lives after that date.</li>
+        </ul>
+        <p>I stopped before pressing Send, because my connector is attached to my live portal.</p>
+
+        <h2>5. MCP connectors for your own tools</h2>
+        <p>HubSpot's developer docs say the Claude, ChatGPT, Copilot and Gemini connectors all run on HubSpot's remote MCP server. To use that server in your own agent, go to <strong>Development, MCP Connectors</strong>:</p>
+        <figure class="shot"><a href="mcp.webp"><img src="mcp.webp" alt="MCP Connectors page with Create MCP connector button and a description of client ID, secret, scopes and redirect URL" width="698" height="636" loading="lazy"></a><figcaption>MCP Connectors (1), Create (2), and what it provides (3).</figcaption></figure>
+        <p>Creating one gives you a client ID and secret, preset scopes and a redirect URL flow; my demo portal has none yet. For the OAuth side, see <a href="../oauth-client-id-secret/">OAuth for HubSpot apps</a>.</p>
+
+        <h2>6. What is changing for 2027</h2>
+        <ul>
+          <li><strong>App Governance.</strong> Super Admins approve AI connectors and set their data permissions under Connected Apps, Approved apps. Plan who may connect before rolling out.</li>
+          <li><strong>Claude Enterprise</strong> admins can stop users connecting HubSpot to Claude accounts outside the organization.</li>
+          <li><strong>HubSpot logs tool calls.</strong> HubSpot says it may collect summaries of MCP tool calls, with names anonymized, to monitor connector performance.</li>
+          <li><strong>HubSpot's own agents use credits.</strong> Agents inside HubSpot, such as nurture agent, spend HubSpot Credits, see <a href="../nurture-agent-credits/">HubSpot Credits</a>.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>Can Claude delete my HubSpot records?</h3>
+        <p>No. The connector supports view, create and update only.</p>
+        <h3>Will Claude see deals I cannot see?</h3>
+        <p>No. It uses your HubSpot user permissions.</p>
+        <h3>Why can't Claude see any emails or calls?</h3>
+        <p>Sensitive Data is probably turned on, which blocks all engagement data, or you connected before write and engagement access existed; disconnect and reconnect.</p>
+        <h3>I updated the design in chat but HubSpot did not change.</h3>
+        <p>Only the Send button in Claude Design pushes changes to HubSpot.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
-          <li><a href="https://developers.hubspot.com/docs/build-with-ai/introduction">HubSpot developer docs: Build with AI introduction</a></li>
-          <li><a href="https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server">HubSpot developer docs: Using the HubSpot MCP server</a></li>
+          <li><a href="https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude">HubSpot Knowledge Base: Set up and use the HubSpot connector for Claude</a></li>
+          <li><a href="https://knowledge.hubspot.com/integrations/send-landing-pages-from-claude-design-to-hubspot">HubSpot Knowledge Base: Send landing pages from Claude Design to HubSpot</a></li>
+          <li><a href="https://knowledge.hubspot.com/integrations/manage-access-to-apps">HubSpot Knowledge Base: Manage access to apps</a></li>
+          <li><a href="https://developers.hubspot.com/docs/build-with-ai/introduction">HubSpot Developer Docs: Build with AI</a></li>
+          <li><a href="https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server">HubSpot Developer Docs: Using the HubSpot MCP server</a></li>
         </ul>
 
         <div class="vote" data-vote></div>
