@@ -225,21 +225,11 @@
     <category>Account settings</category>
   </item>
   <item>
-    <title>HubSpot Credits: where to see usage and how to cap it</title>
-    <link>https://hubspot.samcbarth.com/articles/hubspot-credits-usage-limits/</link>
-    <guid>https://hubspot.samcbarth.com/articles/hubspot-credits-usage-limits/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>Where HubSpot shows your monthly credit allocation and usage by feature, and how to set an account spend limit and per-feature limits.</description>
-    <category>Smart CRM</category>
-    <category>Account settings</category>
-    <category>AI</category>
-  </item>
-  <item>
-    <title>Nurture agent uses credits for every personalized email: set limits first</title>
+    <title>HubSpot Credits: included credits, usage limits, overages and auto-upgrade, and what nurture agent costs</title>
     <link>https://hubspot.samcbarth.com/articles/nurture-agent-credits/</link>
     <guid>https://hubspot.samcbarth.com/articles/nurture-agent-credits/</guid>
     <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>What HubSpot&#39;s nurture agent changes in automated emails, which subscriptions it needs, and the four ways to control its credit use.</description>
+    <description>How HubSpot Credits are included and reset, where to watch usage, account, feature and action limits, what happens when you run out, and how nurture agent spends credits per personalized email.</description>
     <category>Marketing Hub</category>
     <category>Email</category>
     <category>AI</category>
