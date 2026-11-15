@@ -52,7 +52,6 @@
   <url><loc>https://hubspot.samcbarth.com/articles/memberships-access-groups/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/custom-events-api/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/hubspot-mcp-connectors/</loc><lastmod>2026-10-07</lastmod></url>
-  <url><loc>https://hubspot.samcbarth.com/articles/multi-account-management/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/enroll-list-in-sequence/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/sequences-out-of-office-replies/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/dropdown-vs-multiple-checkboxes/</loc><lastmod>2026-11-15</lastmod></url>
@@ -69,7 +68,6 @@
   <url><loc>https://hubspot.samcbarth.com/articles/embed-form-in-react/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/attach-file-to-record-api/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/oauth-client-id-secret/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://hubspot.samcbarth.com/articles/cancel-or-delete-hubspot-account/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/set-default-dashboard/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/mobile-business-card-scanner/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/enroll-in-sequence-workflow/</loc><lastmod>2026-10-07</lastmod></url>
@@ -132,8 +130,6 @@
   <url><loc>https://hubspot.samcbarth.com/articles/hubspot-saved-views-and-filters/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/deal-default-amount-and-close-date/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/deal-pipeline-rules/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://hubspot.samcbarth.com/articles/account-defaults-time-zone-fiscal-year/</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://hubspot.samcbarth.com/articles/hubspot-notification-preferences/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/customize-lifecycle-stages/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/lifecycle-stage-automation-deals/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/hubspot-data-enrichment-settings/</loc><lastmod>2026-10-03</lastmod></url>
@@ -142,7 +138,7 @@
   <url><loc>https://hubspot.samcbarth.com/articles/meeting-outcomes-and-call-types/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/never-log-list/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/ticket-pipeline-statuses/</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://hubspot.samcbarth.com/articles/join-hubspot-beta-product-updates/</loc><lastmod>2026-10-03</lastmod></url>
+  <url><loc>https://hubspot.samcbarth.com/articles/join-hubspot-beta-product-updates/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/inbox-channels-and-fallback-email/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/inbox-allow-and-deny-list/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://hubspot.samcbarth.com/articles/workflow-wont-re-enroll/</loc><lastmod>2026-10-02</lastmod></url>

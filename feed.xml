@@ -490,15 +490,6 @@
     <category>AI</category>
   </item>
   <item>
-    <title>Multi-account management: connect several HubSpot accounts into one organization</title>
-    <link>https://hubspot.samcbarth.com/articles/multi-account-management/</link>
-    <guid>https://hubspot.samcbarth.com/articles/multi-account-management/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>What HubSpot multi-account management needs (an Enterprise main account and Super Admin in each), where to set it up, and why the create button can be greyed out.</description>
-    <category>Smart CRM</category>
-    <category>Account settings</category>
-  </item>
-  <item>
     <title>Enroll many contacts in a sequence at once</title>
     <link>https://hubspot.samcbarth.com/articles/enroll-list-in-sequence/</link>
     <guid>https://hubspot.samcbarth.com/articles/enroll-list-in-sequence/</guid>
@@ -653,15 +644,6 @@
     <category>Smart CRM</category>
     <category>API</category>
     <category>Apps</category>
-  </item>
-  <item>
-    <title>Cancel a HubSpot subscription or delete the account</title>
-    <link>https://hubspot.samcbarth.com/articles/cancel-or-delete-hubspot-account/</link>
-    <guid>https://hubspot.samcbarth.com/articles/cancel-or-delete-hubspot-account/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>The difference between canceling a paid HubSpot subscription and deleting the account, who can do each, and when deletion is allowed.</description>
-    <category>Smart CRM</category>
-    <category>Account</category>
   </item>
   <item>
     <title>Set your default dashboard</title>
@@ -1278,24 +1260,6 @@
     <category>Deals</category>
   </item>
   <item>
-    <title>HubSpot account defaults: time zone and fiscal year, and what they change</title>
-    <link>https://hubspot.samcbarth.com/articles/account-defaults-time-zone-fiscal-year/</link>
-    <guid>https://hubspot.samcbarth.com/articles/account-defaults-time-zone-fiscal-year/</guid>
-    <pubDate>Sat, 03 Oct 2026 12:00:00 GMT</pubDate>
-    <description>The Account Defaults page in HubSpot: account name, time zone, and fiscal year, what each one affects across scheduling, workflows, and reports, and the user time zone that is separate.</description>
-    <category>Smart CRM</category>
-    <category>Account settings</category>
-  </item>
-  <item>
-    <title>HubSpot notification settings: pop-up, browser, bell, email, mobile, and Slack</title>
-    <link>https://hubspot.samcbarth.com/articles/hubspot-notification-preferences/</link>
-    <guid>https://hubspot.samcbarth.com/articles/hubspot-notification-preferences/</guid>
-    <pubDate>Sat, 03 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot user notifications work: the six channels, setting channel defaults, turning topics on or off, the daily email notification cap, and notification profiles admins can push to users.</description>
-    <category>Smart CRM</category>
-    <category>Notifications</category>
-  </item>
-  <item>
     <title>Customize HubSpot lifecycle stages: add, rename, and what contacts and companies share</title>
     <link>https://hubspot.samcbarth.com/articles/customize-lifecycle-stages/</link>
     <guid>https://hubspot.samcbarth.com/articles/customize-lifecycle-stages/</guid>
@@ -1377,11 +1341,11 @@
     <category>Pipelines</category>
   </item>
   <item>
-    <title>Join a HubSpot beta from the Product Updates page</title>
+    <title>HubSpot account settings: time zone, fiscal year, betas, notifications, multi-account, and cancelling or deleting</title>
     <link>https://hubspot.samcbarth.com/articles/join-hubspot-beta-product-updates/</link>
     <guid>https://hubspot.samcbarth.com/articles/join-hubspot-beta-product-updates/</guid>
     <pubDate>Sat, 03 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How the HubSpot Product Updates page works: New to you, Your Betas, Live, In beta, In development, and Sunset, and how to join a public beta or request a private one.</description>
+    <description>Where account-wide defaults live, how to join public or private betas, what notification settings cover, multi-account requirements, and how cancelling and deleting a HubSpot account work.</description>
     <category>Smart CRM</category>
     <category>Account settings</category>
   </item>
