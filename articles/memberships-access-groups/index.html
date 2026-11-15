@@ -13,16 +13,16 @@
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <!--/head-->
-<title>Private content with memberships: access groups and their limits - HubSpot Field Notes</title>
-<meta name="description" content="How HubSpot memberships restrict pages and blog posts to access groups, the subscriptions required, and the two-group limit on Professional.">
+<title>Restrict page access in HubSpot: password protected pages vs memberships and access groups - HubSpot Field Notes</title>
+<meta name="description" content="When to use a page password and when to use memberships, how access groups and registration emails work, the private content settings, and what a protected page still shows to visitors.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/memberships-access-groups/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/memberships-access-groups/">
-<meta property="og:title" content="Private content with memberships: access groups and their limits">
-<meta property="og:description" content="How HubSpot memberships restrict pages and blog posts to access groups, the subscriptions required, and the two-group limit on Professional.">
+<meta property="og:title" content="Restrict page access in HubSpot: password protected pages vs memberships and access groups">
+<meta property="og:description" content="When to use a page password and when to use memberships, how access groups and registration emails work, the private content settings, and what a protected page still shows to visitors.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/memberships-access-groups/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-11-15">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -30,10 +30,10 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Private content with memberships: access groups and their limits",
-      "description": "How HubSpot memberships restrict pages and blog posts to access groups, the subscriptions required, and the two-group limit on Professional.",
+      "headline": "Restrict page access in HubSpot: password protected pages vs memberships and access groups",
+      "description": "When to use a page password and when to use memberships, how access groups and registration emails work, the private content settings, and what a protected page still shows to visitors.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-11-15",
       "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "name": "Sam Barth" },
       "image": "https://hubspot.samcbarth.com/articles/memberships-access-groups/og.png",
@@ -43,20 +43,21 @@
     },
     {
       "@type": "HowTo",
-      "name": "Private content with memberships",
-      "totalTime": "PT4M",
+      "name": "Restrict page access in HubSpot: password protected pages vs memberships and access groups",
+      "totalTime": "PT8M",
       "step": [
-        {"@type": "HowToStep", "name": "Open memberships", "text": "Content, Memberships, Access Groups."},
-        {"@type": "HowToStep", "name": "Create a group", "text": "Click Create access group."},
-        {"@type": "HowToStep", "name": "Set registration", "text": "Choose how members register and sign in."},
-        {"@type": "HowToStep", "name": "Restrict content", "text": "Set pages or posts to that group."}
+        {"@type": "HowToStep", "name": "Pick a method", "text": "Password for a shared secret, memberships for named people."},
+        {"@type": "HowToStep", "name": "Password protect a page", "text": "Page Settings, Password required."},
+        {"@type": "HowToStep", "name": "Create an access group", "text": "Content, Memberships, Create access group."},
+        {"@type": "HowToStep", "name": "Attach the group", "text": "Audience Access, Access group membership required."},
+        {"@type": "HowToStep", "name": "Set private content options", "text": "Settings, Content, Private Content."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Private content with memberships: access groups and their limits", "item": "https://hubspot.samcbarth.com/articles/memberships-access-groups/" }
+        { "@type": "ListItem", "position": 2, "name": "Restrict page access in HubSpot: password protected pages vs memberships and access groups", "item": "https://hubspot.samcbarth.com/articles/memberships-access-groups/" }
       ]
     }
   ]
@@ -87,14 +88,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Pages">Pages</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">How to</span><span class="badge">Content Hub</span><span class="badge">Service Hub</span></div>
-      <h1>Private content with memberships: access groups and their limits</h1>
-      <p class="dek">Access groups decide who can register and sign in to see private pages.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Content Hub</span><span class="badge">Service Hub</span></div>
+      <h1>Restrict page access in HubSpot: password protected pages vs memberships and access groups</h1>
+      <p class="dek">A page password keeps search engines out but still shows the page title. When a password is enough, and when you need access groups.</p>
       <dl class="facts">
-        <div class="fact"><dt>Subscription</dt><dd>Content Hub Professional or Enterprise for pages and blogs</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Segment edit permission</dd></div>
-        <div class="fact"><dt>Time</dt><dd>4 min &middot; Intermediate</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Subscription</dt><dd>Content Hub Professional or Enterprise (knowledge base and portal: Service Hub)</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Edit and Publish for pages; segment edit for access groups</dd></div>
+        <div class="fact"><dt>Time</dt><dd>8 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-11-15">November 15, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -102,23 +103,89 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>Memberships organize who can see private content into <strong>access groups</strong>, which also control registration and sign-in. HubSpot's KB says pages and blog posts need <strong>Content Hub Professional or Enterprise</strong> (knowledge base and customer portal privacy is Service Hub). Professional allows <strong>up to two access groups</strong>; Enterprise allows up to 100. Legacy CMS Hub Professional does not support memberships.</p>
+          <p>HubSpot has two ways to restrict a page. A <strong>password</strong> (Settings, Password required in the page editor) gives everyone the same password and needs Content Hub Professional or Enterprise. <strong>Memberships</strong> (Content, Memberships) put contacts into access groups who register and sign in with their own login; Professional allows two access groups and Enterprise 100. Neither encrypts the page content, and private content only works on a connected domain, not the default hs-sites domain.</p>
         </div>
 
-        <h2>1. Access groups</h2>
-        <p>My demo portal has no access groups yet. A Memberships CRM card shows membership on contact records.</p>
+        <h2>1. Pick the right method</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Password</th><th>Memberships (access groups)</th></tr></thead>
+            <tbody>
+              <tr><td>Who gets in</td><td>Anyone with the password</td><td>Contacts in an access group, each with their own login</td></tr>
+              <tr><td>Works on</td><td>Website and landing pages</td><td>Pages, blogs, knowledge base articles, customer portal</td></tr>
+              <tr><td>Subscription</td><td>Content Hub Professional or Enterprise</td><td>Content Hub Pro or Enterprise (pages, blogs); Service Hub Pro or Enterprise (knowledge base, portal)</td></tr>
+              <tr><td>Know who viewed</td><td>No</td><td>Yes, per contact</td></tr>
+              <tr><td>Remove one person</td><td>Change the password for everyone</td><td>Take them out of the group</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Accounts on legacy CMS Hub Professional do not get memberships; the KB says you need Content Hub Professional or Enterprise.</p>
+
+        <h2>2. Password protect one page</h2>
+        <ol>
+          <li>Open the page in <strong>Content, Website Pages</strong> or <strong>Landing Pages</strong>.</li>
+          <li>Click <strong>Settings</strong>, select <strong>Password required</strong>, and enter a password of at least 8 characters.</li>
+          <li>Click <strong>Publish</strong> or <strong>Update</strong>.</li>
+        </ol>
+        <figure class="shot"><a href="landing.webp"><img src="landing.webp" alt="Landing pages list including a published page named password test" width="800" height="553" loading="lazy"></a><figcaption>The pages list (1) and a test page named password test (2).</figcaption></figure>
+        <p>I fetched that test page without the password. It returned HTTP 200 with a password box, an <code>X-Robots-Tag: none</code> header and <code>Cache-Control: no-store</code>, so search engines are told not to index it and browsers do not cache it. The page <strong>title</strong> still showed in the HTML title and og:title, so do not put anything private in the page name. The prompt's look comes from your theme's password prompt system template, see <a href="../claude-code-hubspot-themes-templates/">themes and templates</a>.</p>
+
+        <h2>3. Set up memberships</h2>
+        <p>Open <strong>Content, Memberships</strong> and click <strong>Create access group</strong>:</p>
         <figure class="shot"><a href="groups.webp"><img src="groups.webp" alt="Memberships Access Groups tab with a Create access group button" width="738" height="656" loading="lazy"></a><figcaption>Tabs (1) and Create access group (2).</figcaption></figure>
-        <h2>2. Simpler option</h2>
-        <p>For one page, a password may be enough. See <a href="../password-protect-a-page/">password protecting a page</a>.</p>
-        <h2>3. Related</h2>
-        <p>Registration emails can be resent from the members list.</p>
+        <ol>
+          <li>Name the group and pick <strong>Static</strong> (add contacts or static segments by hand) or <strong>Dynamic</strong> (contacts join by filter).</li>
+          <li>Add members, review, and click <strong>Create group</strong>.</li>
+          <li>On the content, choose <strong>Access group membership required</strong> and pick the groups: page editor Settings, Audience Access for pages; Settings, Content, Blog for a whole blog; article Settings for knowledge base articles.</li>
+        </ol>
+        <p>Editing access groups needs edit permission for segments. Static and dynamic groups behave like <a href="../active-vs-static-segments/">static and active segments</a>.</p>
+
+        <h2>4. Registration emails go out when you save</h2>
+        <ul>
+          <li>Linking a group to private content emails everyone in it, and anyone added later gets one too. If more than ten will send, HubSpot asks you to tick a checkbox first.</li>
+          <li>At most 25,000 registration emails send when a group is first attached to content.</li>
+          <li>Each contact gets at most five membership emails a day (invitations, resets, magic links and so on); the count resets at midnight UTC.</li>
+          <li>Emails go to the contact's <strong>Member email</strong> property, from your connected email sending domain if you have one.</li>
+          <li>One registration covers all content the contact can access; there is no second invite for new pages.</li>
+        </ul>
+        <p>Build and check the group before you attach it, especially a dynamic one, so you do not invite the wrong contacts.</p>
+
+        <h2>5. Private content settings</h2>
+        <p><strong>Settings, Content, Private Content</strong> is set per domain:</p>
+        <ul>
+          <li><strong>Password-less authentication</strong> sends a magic link that expires after 15 minutes.</li>
+          <li><strong>Social sign-on</strong> with Google or Microsoft needs a client ID and secret.</li>
+          <li><strong>Self-registration</strong> lets visitors sign themselves up.</li>
+          <li><strong>Automatically sign out inactive users</strong> after 15 minutes up to 24 hours.</li>
+          <li>Up to three registration follow-up emails for people who have not finished signing up.</li>
+          <li>Templates for the registration, sign-in, access denied and password pages, plus where people land after they sign in or out.</li>
+        </ul>
+        <p>Member passwords must be at least 12 characters, and nobody in HubSpot can look up a contact's password.</p>
+
+        <h2>6. What is changing for 2027</h2>
+        <ul>
+          <li><strong>Content Hub owns it.</strong> Memberships for pages and blogs are tied to Content Hub; legacy CMS Hub Professional accounts have to move to get them.</li>
+          <li><strong>Customer portal and knowledge base</strong> use the same access groups under Service Hub, so one group can cover the portal and private pages. See <a href="../gdpr-data-privacy-settings/">privacy settings</a> before you store anything sensitive.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>Is a password protected page secure?</h3>
+        <p>It hides the content and tells search engines not to index it, but HubSpot says sensitive data on it is not encrypted. Use memberships or keep the data out of the page.</p>
+        <h3>Why doesn't private content work on my hs-sites URL?</h3>
+        <p>Private content only works on a connected domain set as the primary or secondary for that content type.</p>
+        <h3>Can I see a member's password?</h3>
+        <p>No. They reset it themselves from the sign-in page.</p>
+        <h3>We added a page; will members get another invite?</h3>
+        <p>No. One registration covers every page their group can access.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
           <li><a href="https://knowledge.hubspot.com/website-pages/require-member-registration-to-access-private-content">HubSpot Knowledge Base: Create and manage access groups for private content</a></li>
-          <li><a href="https://knowledge.hubspot.com/website-pages/troubleshoot-private-content-registration">HubSpot Knowledge Base: Review private content access and registration</a></li>
+          <li><a href="https://knowledge.hubspot.com/website-pages/password-protect-a-page">HubSpot Knowledge Base: Password protect a page</a></li>
+          <li><a href="https://knowledge.hubspot.com/website-pages/manage-private-content-settings">HubSpot Knowledge Base: Manage settings for private content</a></li>
+          <li><a href="https://knowledge.hubspot.com/website-pages/troubleshoot-private-content-registration">HubSpot Knowledge Base: Manage private content data</a></li>
         </ul>
 
         <div class="vote" data-vote></div>

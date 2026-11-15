@@ -194,16 +194,6 @@
     <category>Attribution</category>
   </item>
   <item>
-    <title>Password protect a HubSpot page, and what it does not protect</title>
-    <link>https://hubspot.samcbarth.com/articles/password-protect-a-page/</link>
-    <guid>https://hubspot.samcbarth.com/articles/password-protect-a-page/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How to password protect a HubSpot website or landing page, the subscription it needs, search engine behavior, and the stronger private content option.</description>
-    <category>Content Hub</category>
-    <category>Pages</category>
-    <category>Privacy</category>
-  </item>
-  <item>
     <title>Export HubSpot workflows for documentation, and restore deleted ones</title>
     <link>https://hubspot.samcbarth.com/articles/export-and-restore-workflows/</link>
     <guid>https://hubspot.samcbarth.com/articles/export-and-restore-workflows/</guid>
@@ -468,11 +458,11 @@
     <category>Privacy</category>
   </item>
   <item>
-    <title>Private content with memberships: access groups and their limits</title>
+    <title>Restrict page access in HubSpot: password protected pages vs memberships and access groups</title>
     <link>https://hubspot.samcbarth.com/articles/memberships-access-groups/</link>
     <guid>https://hubspot.samcbarth.com/articles/memberships-access-groups/</guid>
     <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot memberships restrict pages and blog posts to access groups, the subscriptions required, and the two-group limit on Professional.</description>
+    <description>When to use a page password and when to use memberships, how access groups and registration emails work, the private content settings, and what a protected page still shows to visitors.</description>
     <category>Content Hub</category>
     <category>Service Hub</category>
     <category>Pages</category>
