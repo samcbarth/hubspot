@@ -13,16 +13,16 @@
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <!--/head-->
-<title>Developer test accounts vs standard sandboxes: where to test HubSpot changes - HubSpot Field Notes</title>
-<meta name="description" content="The difference between developer test accounts and standard sandboxes, their limits, and why legacy private apps still exist there.">
+<title>HubSpot developer test accounts, sandboxes, projects and the CLI: where to build and test safely - HubSpot Field Notes</title>
+<meta name="description" content="Developer test accounts vs standard and development sandboxes, test account limits and expiry, hs project upload, the serverless limit on app cards, and the hubspot Agent CLI with dry runs.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/developer-test-accounts-and-sandboxes/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/developer-test-accounts-and-sandboxes/">
-<meta property="og:title" content="Developer test accounts vs standard sandboxes: where to test HubSpot changes">
-<meta property="og:description" content="The difference between developer test accounts and standard sandboxes, their limits, and why legacy private apps still exist there.">
+<meta property="og:title" content="HubSpot developer test accounts, sandboxes, projects and the CLI: where to build and test safely">
+<meta property="og:description" content="Developer test accounts vs standard and development sandboxes, test account limits and expiry, hs project upload, the serverless limit on app cards, and the hubspot Agent CLI with dry runs.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/developer-test-accounts-and-sandboxes/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-11-15">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -30,10 +30,10 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Developer test accounts vs standard sandboxes: where to test HubSpot changes",
-      "description": "The difference between developer test accounts and standard sandboxes, their limits, and why legacy private apps still exist there.",
+      "headline": "HubSpot developer test accounts, sandboxes, projects and the CLI: where to build and test safely",
+      "description": "Developer test accounts vs standard and development sandboxes, test account limits and expiry, hs project upload, the serverless limit on app cards, and the hubspot Agent CLI with dry runs.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-11-15",
       "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "name": "Sam Barth" },
       "image": "https://hubspot.samcbarth.com/articles/developer-test-accounts-and-sandboxes/og.png",
@@ -43,20 +43,21 @@
     },
     {
       "@type": "HowTo",
-      "name": "Choose a test environment",
-      "totalTime": "PT5M",
+      "name": "HubSpot developer test accounts, sandboxes, projects and the CLI: where to build and test safely",
+      "totalTime": "PT11M",
       "step": [
-        {"@type": "HowToStep", "name": "Integration testing", "text": "Use a developer test account for apps."},
-        {"@type": "HowToStep", "name": "Account changes", "text": "Use a standard sandbox to test workflows, pages and settings against a copy of production structure."},
-        {"@type": "HowToStep", "name": "Create a sandbox", "text": "From the CLI or sandbox settings in an Enterprise account."},
-        {"@type": "HowToStep", "name": "Deploy", "text": "Deploy supported changes from the sandbox to production."}
+        {"@type": "HowToStep", "name": "Pick an environment", "text": "Test account, standard sandbox or development sandbox."},
+        {"@type": "HowToStep", "name": "Create a test account", "text": "Development, Testing, Test Accounts."},
+        {"@type": "HowToStep", "name": "Upload a project", "text": "hs project upload --account."},
+        {"@type": "HowToStep", "name": "Keep secrets out of app cards", "text": "Sync to properties, card reads them."},
+        {"@type": "HowToStep", "name": "Dry-run Agent CLI writes", "text": "hubspot ... --dry-run first."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Developer test accounts vs standard sandboxes: where to test HubSpot changes", "item": "https://hubspot.samcbarth.com/articles/developer-test-accounts-and-sandboxes/" }
+        { "@type": "ListItem", "position": 2, "name": "HubSpot developer test accounts, sandboxes, projects and the CLI: where to build and test safely", "item": "https://hubspot.samcbarth.com/articles/developer-test-accounts-and-sandboxes/" }
       ]
     }
   ]
@@ -87,14 +88,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=API">API</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div>
-      <h1>Developer test accounts vs standard sandboxes: where to test HubSpot changes</h1>
-      <p class="dek">Test in an account that cannot email real customers or overwrite real data.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Smart CRM</span></div>
+      <h1>HubSpot developer test accounts, sandboxes, projects and the CLI: where to build and test safely</h1>
+      <p class="dek">A free test account expires after 90 days without API calls. Which test environment to use, and the two CLIs that work with them.</p>
       <dl class="facts">
-        <div class="fact"><dt>Subscription</dt><dd>Standard sandboxes need Enterprise</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Super Admin to create sandboxes</dd></div>
-        <div class="fact"><dt>Time</dt><dd>5 min &middot; Intermediate</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Subscription</dt><dd>Test accounts on any account; sandboxes and app card serverless functions need Enterprise</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Super Admin or developer tools access</dd></div>
+        <div class="fact"><dt>Time</dt><dd>11 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-11-15">November 15, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -102,29 +103,104 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>A <strong>standard sandbox</strong> (Enterprise) copies the structure of your production account so you can test workflows, integrations and pages, then deploy supported changes back. A production account can have one standard and one development sandbox at a time. A <strong>developer test account</strong> is a free test environment for apps; HubSpot says it expires after 90 days without API calls, can send marketing email only to its own users, and enrolls at most 100,000 records per day in workflows.</p>
+          <p>Test before you touch production. A <strong>developer test account</strong> is free (up to 10 per standard account), comes with a 90-day trial of many Enterprise features, and expires after 90 days without API calls. A <strong>standard sandbox</strong> (Enterprise) copies your production structure and can deploy changes back; a <strong>development sandbox</strong> (Enterprise) is created and managed only with the CLI. Build apps and app cards with the <code>hs</code> developer CLI (<code>hs project upload</code>), and work with CRM data through the separate <code>hubspot</code> Agent CLI, always with <code>--dry-run</code> first.</p>
         </div>
 
-        <h2>1. Legacy apps in test environments</h2>
-        <p>The Legacy Apps page in my demo portal says legacy private apps can still be created in sandbox and test accounts to match production. In production, HubSpot points to service keys or project apps. The Testing menu sits under Development.</p>
-        <figure class="shot"><a href="legacy.webp"><img src="legacy.webp" alt="Legacy Apps page with a notice that legacy private apps are still available in sandbox and test accounts" width="698" height="696" loading="lazy"></a><figcaption>The notice (1) and the Testing menu (2).</figcaption></figure>
+        <h2>1. Which test environment</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Environment</th><th>Who gets it</th><th>Use it for</th></tr></thead>
+            <tbody>
+              <tr><td>Developer test account</td><td>Any standard account, up to 10, free</td><td>Building and installing apps with no real data</td></tr>
+              <tr><td>Standard sandbox</td><td>Enterprise</td><td>Workflows, properties, pipelines, pages and permissions, copied from production and deployed back</td></tr>
+              <tr><td>Development sandbox</td><td>Enterprise, CLI only</td><td>Local development of projects</td></tr>
+              <tr><td>CMS sandbox</td><td>Free signup</td><td>Website builds; cannot connect a domain</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A production account can have one standard and one development sandbox at a time. Some asset types do not copy into a sandbox, and assets that depend on them do not sync either.</p>
 
-        <h2>2. Which one</h2>
+        <h2>2. Developer test accounts</h2>
+        <p>Create one in <strong>Development, Testing, Test Accounts</strong>. My demo portal is one: the account info API returns <code>accountType</code> <code>DEVELOPER_TEST</code>. Limits from HubSpot's docs:</p>
         <ul>
-          <li><strong>Sandbox:</strong> workflow logic, properties, pipelines, pages, permissions. Some asset types do not copy, and assets that depend on them do not sync either.</li>
-          <li><strong>Test account:</strong> building and installing apps without production data.</li>
+          <li>Marketing email only to users added to the test account.</li>
+          <li>25 website pages, 25 landing pages, and 1 blog with up to 100 posts.</li>
+          <li>Workflows enroll at most 100,000 records a day; extra enrollments are dropped.</li>
+          <li>Expires after 90 days with no API calls. Renew it from the Test Accounts page (<strong>Actions, Renew trials</strong>) or with an API call using an OAuth token from an app in the same account, no more than 30 days before expiry.</li>
+          <li>Test accounts cannot sync data with other accounts.</li>
+        </ul>
+        <p>Legacy private apps can still be created in sandbox and test accounts (1), even though production now points to service keys and project apps:</p>
+        <figure class="shot"><a href="legacy.webp"><img src="legacy.webp" alt="Legacy Apps page with a notice that legacy private apps are still available in sandbox and test accounts" width="698" height="696" loading="lazy"></a><figcaption>The notice (1) and the Testing menu (2).</figcaption></figure>
+        <p>With CLI 8.5.0, <code>hs test-account create</code> can build a test account from a config file (<code>hs test-account create-config</code>), and <code>hs test-account import-data</code> loads CRM data into it. See <a href="../private-apps-moved-to-legacy-apps/">service keys and legacy apps</a>.</p>
+
+        <h2>3. Projects with the hs CLI</h2>
+<pre><code>npm install -g @hubspot/cli
+hs account auth
+hs project create
+hs project validate
+hs project upload --account=&lt;sandbox or test account&gt;
+hs project list-builds
+hs project deploy</code></pre>
+        <p><code>hs project upload</code> uploads the local project and starts a new build in the target account; <code>--account</code> picks production, a sandbox or a test account. On my machine, <code>hs --version</code> printed 8.5.0, and its help marks <code>hs project watch</code> as deprecated in favor of <code>hs project dev</code> for local development. <code>hs sandbox create</code> and <code>hs sandbox delete</code> are still labelled beta.</p>
+        <p>Builds show under <strong>Development, Projects</strong>. <code>hs project list</code> against my demo portal returned one project, TESTCARD, on platform version 2026.03:</p>
+        <figure class="shot"><a href="projects.webp"><img src="projects.webp" alt="Developer Projects page with a project card showing platform version 2026.03 and deployed and latest build numbers" width="698" height="516" loading="lazy"></a><figcaption>Projects (1) and a project's builds (2).</figcaption></figure>
+        <p>HubSpot's developer MCP server can also validate and upload a project from an AI coding tool, see <a href="../hubspot-mcp-connectors/">HubSpot with AI assistants</a>.</p>
+
+        <h2>4. App cards and the serverless limit</h2>
+        <p>An app card (UI extension) runs in the user's browser, so it cannot hold another system's credentials. HubSpot's docs say serverless functions in app cards need an Enterprise subscription. When I uploaded a card that called an outside API from a serverless function on a non-Enterprise account, the build failed with "your HubSpot plan doesn't include serverless functions."</p>
+        <figure class="shot"><a href="card.webp"><img src="card.webp" alt="A custom Client Snapshot app card on a company record in the demo portal" width="800" height="553" loading="lazy"></a><figcaption>A version of the card on a demo company record (1).</figcaption></figure>
+        <p>The design that worked without Enterprise:</p>
+        <ul>
+          <li><strong>Properties hold the data.</strong> A script outside HubSpot holds the credentials and writes the outside system's numbers into company properties, plus one JSON property for detail.</li>
+          <li><strong>The card only reads properties</strong> and shows the last synced time, so nobody takes it for live data.</li>
+          <li><strong>A Sync now button writes a request flag</strong> property; a watcher script checks for flagged records every 15 seconds, syncs them and clears the flag.</li>
+        </ul>
+        <p>The trade-off is that the button only works while the watcher runs. With Enterprise, the sync can move into a serverless function and the card hardly changes.</p>
+
+        <h2>5. The hubspot Agent CLI (beta)</h2>
+        <p>The <code>hubspot</code> command is a different tool from <code>hs</code>. It lets AI agents such as Claude Code read and change CRM data with your user's permissions. Install it with HubSpot's script, then sign in with <code>hubspot auth login</code>:</p>
+<pre><code># macOS, Linux, WSL
+curl -fsSL https://api.hubapi.com/hub/cli/backend/hub-cli/latest/install.sh | sh
+# Windows PowerShell
+irm https://api.hubapi.com/hub/cli/backend/hub-cli/latest/install.ps1 | iex</code></pre>
+        <figure class="shot"><a href="version-help.webp"><img src="version-help.webp" alt="Terminal showing hubspot --version and the top of hubspot --help listing command groups like objects, pipelines and workflows" width="800" height="524" loading="lazy"></a><figcaption>Terminal output: the version (top) and the command groups (1).</figcaption></figure>
+        <p>That screenshot shows 0.15.1; today <code>hubspot --version</code> on the same machine prints 0.16.0, because the CLI updates itself. On the sign-in screen, choosing <strong>View-only</strong> (1) ticks only read permissions, the safest first run:</p>
+        <figure class="shot"><a href="oauth-permissions.webp"><img src="oauth-permissions.webp" alt="Permission screen for HubSpot Agent CLI with one required permission, 85 optional permissions, and a View-only select option" width="800" height="746" loading="lazy"></a><figcaption>View-only (1) and the required permission (2).</figcaption></figure>
+        <ul>
+          <li>Some commands refuse user-level OAuth during the beta. On my View-only login, <code>hubspot pipelines list --type deals</code> said the endpoint does not support user-level OAuth tokens. HubSpot's fix is to set a <a href="../private-apps-moved-to-legacy-apps/">service key</a> as <code>HUBSPOT_ACCESS_TOKEN</code>, which takes priority over OAuth.</li>
+          <li>Every write supports <code>--dry-run</code>. Mine reported executed false, 1 record affected, and reversible false (1):</li>
+        </ul>
+        <figure class="shot"><a href="dry-run.webp"><img src="dry-run.webp" alt="Terminal showing a dry run of an objects update with executed false, records affected 1, and reversible false" width="800" height="188" loading="lazy"></a><figcaption>Terminal output: a dry run changes nothing (1).</figcaption></figure>
+        <p>Deletes also need a digest from a prior dry run, and <code>hubspot history</code> keeps a local log of destructive operations. Add HubSpot's agent skills with <code>npx skills add hubspot/agent-cli-skills</code>. Super Admins can control who connects it under <strong>Settings, Integrations, Connected Apps, Approved apps</strong>.</p>
+
+        <h2>6. What is changing for 2027</h2>
+        <ul>
+          <li><strong>One developer home.</strong> Since March 9, 2026 every legacy developer account has been a standard account, and apps, test accounts and keys live under Development.</li>
+          <li><strong>Configurable test accounts</strong> from a config file make repeatable test setups part of the CLI.</li>
+          <li><strong>Agent CLI is beta.</strong> HubSpot says commands and flags may change without notice; pin your scripts to dry runs and re-check them after updates.</li>
         </ul>
 
-        <h2>3. Related</h2>
-        <p><a href="../hs-project-upload-cli/">Uploading projects to a sandbox</a> and <a href="../private-apps-moved-to-legacy-apps/">private apps moved to Legacy Apps</a>.</p>
+        <h2>Common questions</h2>
+        <h3>My test account disappeared.</h3>
+        <p>Test accounts expire after 90 days without API calls. Renew them from Test Accounts before that.</p>
+        <h3>Can I use a sandbox without Enterprise?</h3>
+        <p>Standard and development sandboxes need Enterprise. Developer test accounts and CMS sandboxes are free.</p>
+        <h3>Why did my app card upload fail with a serverless error?</h3>
+        <p>Serverless functions in app cards need Enterprise. Move the outside call to your own script and have the card read properties.</p>
+        <h3>hs or hubspot?</h3>
+        <p><code>hs</code> builds apps, themes and modules. <code>hubspot</code> works with CRM data for AI agents.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
-          <li><a href="https://developers.hubspot.com/docs/getting-started/account-types">HubSpot developer docs: HubSpot account types</a></li>
+          <li><a href="https://developers.hubspot.com/docs/getting-started/account-types">HubSpot Developer Docs: HubSpot account types</a></li>
           <li><a href="https://knowledge.hubspot.com/account-management/deploy-sandbox-changes-to-production">HubSpot Knowledge Base: Create a sandbox and deploy changes to production</a></li>
-          <li><a href="https://developers.hubspot.com/docs/developer-tooling/local-development/hubspot-cli/commands/account-commands">HubSpot developer docs: Account CLI commands</a></li>
+          <li><a href="https://developers.hubspot.com/docs/developer-tooling/local-development/hubspot-cli/project-commands">HubSpot Developer Docs: Projects and sandboxes CLI reference</a></li>
+          <li><a href="https://developers.hubspot.com/docs/developer-tooling/local-development/configurable-test-accounts">HubSpot Developer Docs: Configurable test accounts</a></li>
+          <li><a href="https://developers.hubspot.com/docs/apps/developer-platform/add-features/serverless-functions/create-serverless-functions">HubSpot Developer Docs: Create serverless functions</a></li>
+          <li><a href="https://developers.hubspot.com/docs/developer-tooling/local-development/agent-cli/guide">HubSpot Developer Docs: Install and use the HubSpot Agent CLI</a></li>
+          <li><a href="https://knowledge.hubspot.com/integrations/use-the-hubspot-agent-cli">HubSpot Knowledge Base: Use the HubSpot Agent CLI</a></li>
         </ul>
 
         <div class="vote" data-vote></div>

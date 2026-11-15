@@ -7,16 +7,6 @@
   <description>HubSpot fixes, how-tos, and hidden tricks with real screenshots, by Sam Barth.</description>
   <language>en-us</language>
   <item>
-    <title>HubSpot Agent CLI: install it, sign in, and run your first safe commands</title>
-    <link>https://hubspot.samcbarth.com/articles/hubspot-agent-cli-setup/</link>
-    <guid>https://hubspot.samcbarth.com/articles/hubspot-agent-cli-setup/</guid>
-    <pubDate>Thu, 15 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How to install the HubSpot Agent CLI, sign in with OAuth or a service key, add the HubSpot skills for your AI agent, and use dry runs and Approved apps to keep it safe.</description>
-    <category>Smart CRM</category>
-    <category>API</category>
-    <category>Integrations</category>
-  </item>
-  <item>
     <title>Make a HubSpot landing page with Claude: send it from Claude Design, or build it through the connector</title>
     <link>https://hubspot.samcbarth.com/articles/claude-design-landing-page-to-hubspot/</link>
     <guid>https://hubspot.samcbarth.com/articles/claude-design-landing-page-to-hubspot/</guid>
@@ -37,16 +27,6 @@
     <category>Themes</category>
     <category>Templates</category>
     <category>Modules</category>
-  </item>
-  <item>
-    <title>A HubSpot record card with a Sync now button when your plan has no serverless functions</title>
-    <link>https://hubspot.samcbarth.com/articles/ui-extension-card-sync-button/</link>
-    <guid>https://hubspot.samcbarth.com/articles/ui-extension-card-sync-button/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How we built a company record card that shows project data from an outside system and refreshes on demand, without serverless functions: sync into properties, a request flag, and a watcher.</description>
-    <category>Smart CRM</category>
-    <category>API</category>
-    <category>Integrations</category>
   </item>
   <item>
     <title>Log an SMS to a HubSpot contact&#39;s timeline with the API: the association you cannot skip</title>
@@ -366,21 +346,11 @@
     <category>API</category>
   </item>
   <item>
-    <title>Deploy a HubSpot developer project with hs project upload</title>
-    <link>https://hubspot.samcbarth.com/articles/hs-project-upload-cli/</link>
-    <guid>https://hubspot.samcbarth.com/articles/hs-project-upload-cli/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>The HubSpot CLI commands to create, upload and check builds for a developer project, and where projects show in HubSpot.</description>
-    <category>Smart CRM</category>
-    <category>API</category>
-    <category>Integrations</category>
-  </item>
-  <item>
-    <title>Developer test accounts vs standard sandboxes: where to test HubSpot changes</title>
+    <title>HubSpot developer test accounts, sandboxes, projects and the CLI: where to build and test safely</title>
     <link>https://hubspot.samcbarth.com/articles/developer-test-accounts-and-sandboxes/</link>
     <guid>https://hubspot.samcbarth.com/articles/developer-test-accounts-and-sandboxes/</guid>
     <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>The difference between developer test accounts and standard sandboxes, their limits, and why legacy private apps still exist there.</description>
+    <description>Developer test accounts vs standard and development sandboxes, test account limits and expiry, hs project upload, the serverless limit on app cards, and the hubspot Agent CLI with dry runs.</description>
     <category>Smart CRM</category>
     <category>API</category>
     <category>Account settings</category>
