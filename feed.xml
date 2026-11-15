@@ -113,16 +113,6 @@
     <category>Integrations</category>
   </item>
   <item>
-    <title>HubSpot task queues: group tasks so reps can work through them in one go</title>
-    <link>https://hubspot.samcbarth.com/articles/task-queues/</link>
-    <guid>https://hubspot.samcbarth.com/articles/task-queues/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How to create task queues in HubSpot, add tasks to a queue manually or from a workflow, and filter the tasks index by queue.</description>
-    <category>Sales Hub</category>
-    <category>Tasks</category>
-    <category>Workflows</category>
-  </item>
-  <item>
     <title>Export data from HubSpot: records, segments, reports, and calls and notes</title>
     <link>https://hubspot.samcbarth.com/articles/export-records-from-a-view/</link>
     <guid>https://hubspot.samcbarth.com/articles/export-records-from-a-view/</guid>
@@ -131,16 +121,6 @@
     <category>Smart CRM</category>
     <category>Records</category>
     <category>Views</category>
-  </item>
-  <item>
-    <title>The HubSpot sales workspace: one place for a rep&#39;s tasks, leads, deals and schedule</title>
-    <link>https://hubspot.samcbarth.com/articles/sales-workspace/</link>
-    <guid>https://hubspot.samcbarth.com/articles/sales-workspace/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>What each tab of HubSpot&#39;s sales workspace shows, how reps work through tasks and sequence steps from it, and what the Schedule tab is.</description>
-    <category>Sales Hub</category>
-    <category>Tasks</category>
-    <category>Deals</category>
   </item>
   <item>
     <title>HubSpot&#39;s forecast tool: categories, submissions, and forecast types</title>
@@ -446,11 +426,11 @@
     <category>Properties</category>
   </item>
   <item>
-    <title>Turn the &quot;create a follow-up task&quot; prompt back on</title>
+    <title>HubSpot tasks and the sales workspace: follow-up prompts, task defaults, task queues and the updated workspace</title>
     <link>https://hubspot.samcbarth.com/articles/follow-up-task-prompt/</link>
     <guid>https://hubspot.samcbarth.com/articles/follow-up-task-prompt/</guid>
     <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>Where HubSpot&#39;s follow-up task prompts are controlled, the task defaults that go with them, and how they differ from task reminders.</description>
+    <description>Bring back the follow-up task prompt, set task defaults, share work with task queues and workflows, what the Tasks API sets by default, and how the updated sales workspace works.</description>
     <category>Sales Hub</category>
     <category>Smart CRM</category>
     <category>Tasks</category>

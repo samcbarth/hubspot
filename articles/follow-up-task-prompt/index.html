@@ -13,16 +13,16 @@
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <!--/head-->
-<title>Turn the "create a follow-up task" prompt back on - HubSpot Field Notes</title>
-<meta name="description" content="Where HubSpot's follow-up task prompts are controlled, the task defaults that go with them, and how they differ from task reminders.">
+<title>HubSpot tasks and the sales workspace: follow-up prompts, task defaults, task queues and the updated workspace - HubSpot Field Notes</title>
+<meta name="description" content="Bring back the follow-up task prompt, set task defaults, share work with task queues and workflows, what the Tasks API sets by default, and how the updated sales workspace works.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/follow-up-task-prompt/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/follow-up-task-prompt/">
-<meta property="og:title" content="Turn the "create a follow-up task" prompt back on">
-<meta property="og:description" content="Where HubSpot's follow-up task prompts are controlled, the task defaults that go with them, and how they differ from task reminders.">
+<meta property="og:title" content="HubSpot tasks and the sales workspace: follow-up prompts, task defaults, task queues and the updated workspace">
+<meta property="og:description" content="Bring back the follow-up task prompt, set task defaults, share work with task queues and workflows, what the Tasks API sets by default, and how the updated sales workspace works.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/follow-up-task-prompt/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-11-15">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -30,10 +30,10 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Turn the "create a follow-up task" prompt back on",
-      "description": "Where HubSpot's follow-up task prompts are controlled, the task defaults that go with them, and how they differ from task reminders.",
+      "headline": "HubSpot tasks and the sales workspace: follow-up prompts, task defaults, task queues and the updated workspace",
+      "description": "Bring back the follow-up task prompt, set task defaults, share work with task queues and workflows, what the Tasks API sets by default, and how the updated sales workspace works.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-11-15",
       "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "name": "Sam Barth" },
       "image": "https://hubspot.samcbarth.com/articles/follow-up-task-prompt/og.png",
@@ -43,19 +43,21 @@
     },
     {
       "@type": "HowTo",
-      "name": "Turn the \"create a follow-up task\" prompt back on",
-      "totalTime": "PT2M",
+      "name": "HubSpot tasks and the sales workspace: follow-up prompts, task defaults, task queues and the updated workspace",
+      "totalTime": "PT9M",
       "step": [
-        {"@type": "HowToStep", "name": "Open preferences", "text": "Settings, General, Tasks."},
-        {"@type": "HowToStep", "name": "Follow-up tasks", "text": "Tick the prompts you want."},
-        {"@type": "HowToStep", "name": "Defaults", "text": "Set default due date, time and reminder."}
+        {"@type": "HowToStep", "name": "Set task defaults", "text": "Settings, General, Tasks."},
+        {"@type": "HowToStep", "name": "Create a queue", "text": "Tasks, Actions, Manage queues."},
+        {"@type": "HowToStep", "name": "Fill it automatically", "text": "Workflow Create task, Add to task queue."},
+        {"@type": "HowToStep", "name": "Work tasks in order", "text": "Start tasks from a view or the workspace."},
+        {"@type": "HowToStep", "name": "Open the workspace", "text": "Sales, Sales Workspace."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Turn the "create a follow-up task" prompt back on", "item": "https://hubspot.samcbarth.com/articles/follow-up-task-prompt/" }
+        { "@type": "ListItem", "position": 2, "name": "HubSpot tasks and the sales workspace: follow-up prompts, task defaults, task queues and the updated workspace", "item": "https://hubspot.samcbarth.com/articles/follow-up-task-prompt/" }
       ]
     }
   ]
@@ -86,14 +88,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Tasks">Tasks</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Fix it</span><span class="badge">Sales Hub</span><span class="badge">Smart CRM</span></div>
-      <h1>Turn the "create a follow-up task" prompt back on</h1>
-      <p class="dek">If the prompt disappeared after someone dismissed it, it's a per-user preference.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Sales Hub</span><span class="badge">Smart CRM</span></div>
+      <h1>HubSpot tasks and the sales workspace: follow-up prompts, task defaults, task queues and the updated workspace</h1>
+      <p class="dek">The follow-up task prompt is a per-user setting, and a task queue is a shared label, not a playlist. How tasks and the sales workspace fit together.</p>
       <dl class="facts">
-        <div class="fact"><dt>Subscription</dt><dd>All tiers</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Any user for their own preferences</dd></div>
-        <div class="fact"><dt>Time</dt><dd>2 min &middot; Beginner</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Subscription</dt><dd>All plans for tasks; queues need Sales or Service Hub; workflow queues and the workspace need Professional</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Sales Access and a Sales or Service seat for the workspace</dd></div>
+        <div class="fact"><dt>Time</dt><dd>9 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-11-15">November 15, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -101,23 +103,74 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>In <span class="ui">Settings &gt; General &gt; Tasks</span>, the <strong>Follow-up tasks</strong> section has checkboxes to be prompted to create a follow-up task when you complete a task from a list view and when you disqualify a lead. The same page sets default due date, due time and reminder. These are personal preferences, so each user sets their own.</p>
+          <p>Each user sets their own task defaults in <strong>Settings, General, Tasks</strong>: the follow-up task prompts (after completing a task from a list, and after disqualifying a lead) and the default due date, time and reminder. <strong>Task queues</strong> (Tasks, Actions, Manage queues) are shared labels for grouping tasks, up to 20 per user; workflows and sequences can drop tasks into them on Professional and Enterprise. The <strong>sales workspace</strong> (Sales, Sales Workspace, needs a Sales or Service seat) pulls a rep's tasks, records, schedule and activity into one place.</p>
         </div>
 
-        <h2>1. The setting</h2>
-        <p>My demo portal: both prompts on, default due date in 3 business days.</p>
+        <h2>1. Your task defaults and follow-up prompts</h2>
+        <p>Open <strong>Settings, General, Tasks</strong>:</p>
         <figure class="shot"><a href="tasks.webp"><img src="tasks.webp" alt="Tasks preferences with Follow-up tasks checkboxes and default due date, time and reminder" width="800" height="600" loading="lazy"></a><figcaption>Follow-up prompts (1) and task defaults (2).</figcaption></figure>
-        <h2>2. Tip</h2>
-        <p>Tasks with call or email in the title get that task type automatically.</p>
-        <h2>3. Related</h2>
-        <p><a href="../task-queues/">Task queues</a> and <a href="../tasks-page-shows-nothing/">an empty tasks page</a>.</p>
+        <ul>
+          <li><strong>Follow-up tasks</strong>: prompt to create a follow-up when you complete a task from a list view, and when you disqualify a lead. If the "create a follow-up task?" pop-up stopped appearing, tick these again.</li>
+          <li><strong>Defaults</strong>: due date, due time and reminder. My demo portal is set to 3 business days.</li>
+          <li>These are personal preferences; each user sets their own.</li>
+        </ul>
+
+        <h2>2. Task types, priority and the API</h2>
+        <p>Through the API, the task type options in my demo portal were <code>CALL</code>, <code>EMAIL</code>, <code>LINKED_IN_CONNECT</code>, <code>LINKED_IN_MESSAGE</code> and <code>TODO</code>, and priority <code>NONE</code>, <code>LOW</code>, <code>MEDIUM</code> or <code>HIGH</code>.</p>
+        <ul>
+          <li>A task created through the API with the subject "Call ..." and no type came back as <code>TODO</code>, status <code>NOT_STARTED</code>, priority <code>NONE</code>, no owner. Integrations should set <code>hs_task_type</code>, <code>hubspot_owner_id</code> and priority themselves.</li>
+          <li>Marking it <code>COMPLETED</code> set <code>hs_task_completion_date</code> straight away. The test task was then deleted.</li>
+          <li>Queue membership is the <code>hs_queue_membership_ids</code> property, a multi-select that can be written.</li>
+        </ul>
+        <p>Workflows that create tasks are covered in <a href="../workflow-custom-code-action/">workflow actions</a>.</p>
+
+        <h2>3. Task queues</h2>
+        <p>The Tasks index has a <strong>Queue</strong> filter (1) next to the saved views (2):</p>
+        <figure class="shot"><a href="tasks-index.webp"><img src="tasks-index.webp" alt="Tasks index with Queue filter and All tasks, Due today, Overdue and Upcoming views" width="800" height="553" loading="lazy"></a><figcaption>The Queue filter (1) and task views (2).</figcaption></figure>
+        <ol>
+          <li><strong>Actions, Manage queues, Create task queue</strong>: name it and choose who can access it. Each user can create up to 20.</li>
+          <li>Add tasks: pick the queue when creating a task, or select tasks and click <strong>Change queue</strong>.</li>
+          <li>Automate it: the workflow <strong>Create task</strong> action and sequence task steps both have a queue option (Sales Hub or Service Hub Professional or Enterprise).</li>
+          <li>Filter by Queue, or in Advanced filters use is any of, is none of, is known or is unknown. Save it as a view.</li>
+        </ol>
+        <p>HubSpot describes queues as a label for grouping, filtering and sharing tasks. To work through tasks one after another, start them from any task view. Only the queue's creator, or a Super Admin added to it, can edit or delete a shared queue; deleting a queue keeps its tasks. A shared "Inbound leads" queue fed by a workflow lets any free rep pick up the next task.</p>
+
+        <h2>4. The sales workspace</h2>
+        <p><strong>Sales, Sales Workspace</strong> shows Summary, Companies, Leads, Deals, Tasks, Schedule and Dashboard tabs (1) in my demo portal:</p>
+        <figure class="shot"><a href="summary.webp"><img src="summary.webp" alt="Sales workspace Summary tab with Tasks card and tabs for Companies, Leads, Deals, Tasks, Schedule and Dashboard" width="800" height="553" loading="lazy"></a><figcaption>The workspace tabs (1) and the switch-back notice (2).</figcaption></figure>
+        <ul>
+          <li><strong>Summary</strong>: the Tasks card's <strong>Start tasks</strong> works through all your tasks, or click a category count such as High priority or Calls. Cards can be dragged into a different order.</li>
+          <li><strong>Schedule</strong>: day, week or month view of HubSpot meetings, calendar events and tasks. <strong>Follow-up opportunities</strong> lists meetings needing an outcome for seven days. Booking meetings from this tab is a beta.</li>
+          <li><strong>Feed and Insights</strong>: your activity timeline and this week's counts.</li>
+          <li>The updated workspace applies to all accounts from April 27, 2026. It does not support <strong>View as [user]</strong>; managers use saved views instead. A Super Admin can switch the whole account back under <strong>Settings, Tools, Sales Workspace, Others</strong>.</li>
+          <li>It needs a Sales or Service seat and Sales Access. Super Admins choose which record tabs and dashboards appear.</li>
+        </ul>
+        <p>For calendar connection and meetings, see <a href="../video-conferencing-meetings/">meetings</a>; for working tasks from Gmail or Outlook, see <a href="../hubspot-sales-extension/">the sales extension</a>.</p>
+
+        <h2>5. What is changing for 2027</h2>
+        <ul>
+          <li><strong>The updated workspace is the default</strong>, and HubSpot shows a notice that more improvements are coming before a full migration. Teams that rely on View as [user] should set up saved views now.</li>
+          <li><strong>Suggested tasks</strong> on the Summary tab recommend actions from your recent activity.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>The "create a follow-up task?" pop-up stopped showing.</h3>
+        <p>Turn the follow-up prompts back on in Settings, General, Tasks. It is a per-user setting.</p>
+        <h3>Can a workflow put tasks in a shared queue?</h3>
+        <p>Yes, on Sales Hub or Service Hub Professional or Enterprise, through the Create task action.</p>
+        <h3>Why can't I see a teammate's workspace?</h3>
+        <p>The updated workspace has no View as [user]. Use a saved view filtered to their records.</p>
+        <h3>Why are my API tasks all To-do?</h3>
+        <p>The API does not infer type from the subject. Set <code>hs_task_type</code>.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
-          <li><a href="https://community.hubspot.com/t/how-to-show-create-a-follow-up-task-pop-up-again-for-task/1689">HubSpot Community question: How to show "Create a follow up task?" pop-up again for task?</a></li>
           <li><a href="https://knowledge.hubspot.com/tasks/create-tasks">HubSpot Knowledge Base: Create tasks</a></li>
+          <li><a href="https://knowledge.hubspot.com/tasks/use-task-queues">HubSpot Knowledge Base: Use task queues</a></li>
+          <li><a href="https://knowledge.hubspot.com/sales-workspace/manage-sales-activities-in-the-updated-sales-workspace">HubSpot Knowledge Base: Manage sales activities in the updated sales workspace</a></li>
+          <li><a href="https://developers.hubspot.com/docs/api-reference/crm-tasks-v3/guide">HubSpot Developer Docs: Tasks API</a></li>
         </ul>
 
         <div class="vote" data-vote></div>
