@@ -13,16 +13,16 @@
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <!--/head-->
-<title>Connect GoToWebinar to HubSpot - HubSpot Field Notes</title>
-<meta name="description" content="How HubSpot's GoToWebinar integration syncs webinars and registers contacts.">
+<title>HubSpot GoToWebinar integration: sync webinars, register contacts with forms and workflows, and follow up - HubSpot Field Notes</title>
+<meta name="description" content="Install the GoToWebinar app, turn on webinar sync and auto-sync, register contacts with HubSpot forms or a workflow action, the required-field rule, and what syncs back.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/gotowebinar-integration/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/gotowebinar-integration/">
-<meta property="og:title" content="Connect GoToWebinar to HubSpot">
-<meta property="og:description" content="How HubSpot's GoToWebinar integration syncs webinars and registers contacts.">
+<meta property="og:title" content="HubSpot GoToWebinar integration: sync webinars, register contacts with forms and workflows, and follow up">
+<meta property="og:description" content="Install the GoToWebinar app, turn on webinar sync and auto-sync, register contacts with HubSpot forms or a workflow action, the required-field rule, and what syncs back.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/gotowebinar-integration/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-11-15">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -30,10 +30,10 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Connect GoToWebinar to HubSpot",
-      "description": "How HubSpot's GoToWebinar integration syncs webinars and registers contacts.",
+      "headline": "HubSpot GoToWebinar integration: sync webinars, register contacts with forms and workflows, and follow up",
+      "description": "Install the GoToWebinar app, turn on webinar sync and auto-sync, register contacts with HubSpot forms or a workflow action, the required-field rule, and what syncs back.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-11-15",
       "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "name": "Sam Barth" },
       "image": "https://hubspot.samcbarth.com/articles/gotowebinar-integration/og.png",
@@ -43,19 +43,21 @@
     },
     {
       "@type": "HowTo",
-      "name": "Connect GoToWebinar to HubSpot",
-      "totalTime": "PT2M",
+      "name": "HubSpot GoToWebinar integration: sync webinars, register contacts with forms and workflows, and follow up",
+      "totalTime": "PT8M",
       "step": [
-        {"@type": "HowToStep", "name": "Connect", "text": "One account."},
-        {"@type": "HowToStep", "name": "Sync webinars", "text": "Past and auto-sync new."},
-        {"@type": "HowToStep", "name": "Register", "text": "Forms or workflows."}
+        {"@type": "HowToStep", "name": "Install the app", "text": "Marketplace, GoToWebinar, Install."},
+        {"@type": "HowToStep", "name": "Turn on sync", "text": "Connected Apps, Event sync settings."},
+        {"@type": "HowToStep", "name": "Build the form", "text": "Only first name, last name, email required."},
+        {"@type": "HowToStep", "name": "Register by workflow", "text": "Add Contact to Webinar action."},
+        {"@type": "HowToStep", "name": "Follow up", "text": "Segment registrants and attendees."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Connect GoToWebinar to HubSpot", "item": "https://hubspot.samcbarth.com/articles/gotowebinar-integration/" }
+        { "@type": "ListItem", "position": 2, "name": "HubSpot GoToWebinar integration: sync webinars, register contacts with forms and workflows, and follow up", "item": "https://hubspot.samcbarth.com/articles/gotowebinar-integration/" }
       ]
     }
   ]
@@ -86,14 +88,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Integrations">Integrations</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">How to</span><span class="badge">Marketing Hub</span></div>
-      <h1>Connect GoToWebinar to HubSpot</h1>
-      <p class="dek">One GoToWebinar account per HubSpot account.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Marketing Hub</span></div>
+      <h1>HubSpot GoToWebinar integration: sync webinars, register contacts with forms and workflows, and follow up</h1>
+      <p class="dek">Webinars created before you installed the app stay off until you tick them. Setting up GoToWebinar so registrations and attendance actually reach HubSpot.</p>
       <dl class="facts">
-        <div class="fact"><dt>Subscription</dt><dd>All tiers; workflows Professional+</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>App marketplace access</dd></div>
-        <div class="fact"><dt>Time</dt><dd>2 min &middot; Intermediate</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Subscription</dt><dd>All plans (workflows need Professional; webinar segment filters not on Marketing Hub Starter)</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Super Admin or App Marketplace Access</dd></div>
+        <div class="fact"><dt>Time</dt><dd>8 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-11-15">November 15, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -101,23 +103,76 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>HubSpot's KB: the integration connects to <strong>one GoToWebinar account</strong>. Sync past webinars manually and turn on auto-sync for new ones. The event's sync must be on to enroll contacts. It doesn't add <strong>personalized join links</strong> to HubSpot emails automatically.</p>
+          <p>Install <strong>GoToWebinar</strong> from the HubSpot Marketplace (Super Admin or App Marketplace Access; you need a GoToWebinar subscription). It connects to <strong>one</strong> GoToWebinar account. In <strong>Connected Apps, GoToWebinar, Event sync settings</strong>, tick Sync on past webinars and turn on <strong>Auto-sync data from future webinars</strong>; webinars made before install are off by default. Register people with a HubSpot form whose only required fields are first name, last name and email, or with the workflow action <strong>Add Contact to Webinar</strong>. Attendance arrives about 15 minutes after the webinar ends.</p>
         </div>
 
-        <h2>1. In HubSpot</h2>
-        <p>The relevant screen in my demo portal.</p>
-        <figure class="shot"><a href="listing.webp"><img src="listing.webp" alt="Microsoft Teams app in the HubSpot Marketplace with the Install button highlighted" width="800" height="553" loading="lazy"></a><figcaption>The Microsoft Teams app (1). Calling settings live in its Settings tab after install.</figcaption></figure>
-        <h2>2. Worth knowing</h2>
-        <p>Keep the GoToWebinar required fields to the set the KB lists, or registrations can fail.</p>
-        <h2>3. Related</h2>
-        <p><a href="../zoom-integration-webinars/">Zoom webinars</a> and <a href="../marketing-events-object/">marketing events</a>.</p>
+        <h2>1. Install and connect</h2>
+        <figure class="shot"><a href="gotowebinar.webp"><img src="gotowebinar.webp" alt="GoToWebinar app listing in the HubSpot Marketplace showing built by HubSpot, installs and rating, and a Sign in to install button with Requires GoToWebinar subscription" width="800" height="382" loading="lazy"></a><figcaption>Built by HubSpot, installs and rating (1), and install, which needs a GoToWebinar subscription (2).</figcaption></figure>
+        <ol>
+          <li>Open the Marketplace, search for <strong>GoToWebinar</strong>, and click <strong>Install</strong>.</li>
+          <li>Sign in to GoToWebinar. You land back on Connected Apps.</li>
+        </ol>
+        <p>The public listing shows the app is built by HubSpot, with about 6K installs and a 3.7 rating from 51 reviews when I captured it. One HubSpot account connects to one GoToWebinar account; for a second one, HubSpot points to Zapier.</p>
+
+        <h2>2. Turn on webinar sync</h2>
+        <ul>
+          <li><strong>Settings, Integrations, Connected Apps, GoToWebinar, Event sync settings</strong> lists upcoming and past webinars.</li>
+          <li>Tick <strong>Sync</strong> on each past webinar you want. Tick <strong>Auto-sync data from future webinars</strong> for new ones.</li>
+          <li>The connecting user must be a <strong>co-organizer</strong> of a webinar for it to show up.</li>
+          <li>A sync can take from 1 minute to 2 hours or more; watch the Sync status column.</li>
+          <li>A webinar's sync must be on before a workflow can enroll contacts in it.</li>
+        </ul>
+
+        <h2>3. Register people with a HubSpot form</h2>
+        <p>Make <strong>first name, last name and email</strong> required, and make them the <strong>only</strong> required fields, or registrations can fail to reach GoToWebinar.</p>
+        <ul>
+          <li><strong>On a HubSpot page:</strong> in the form module, <strong>Form automation, Webinar form</strong>, select GoToWebinar and the webinar. Only upcoming webinars are listed.</li>
+          <li><strong>On another site:</strong> add the webinar key (from the webinar's URL in GoToWebinar) to the embed code. Legacy forms take a <code>goToWebinarWebinarKey</code> value after the form ID; new-editor forms need HubSpot's script pasted just before the embed code. See <a href="../embed-form-in-react/">embedding forms</a>.</li>
+          <li><strong>Custom modules</strong> need <code>gotowebinar_webinar_key</code> in the form tag.</li>
+        </ul>
+        <p>The form does not copy questions from the GoToWebinar registration page. Add any you need to the HubSpot form yourself. Registrations reach HubSpot in real time; attendance about 15 minutes after the webinar ends.</p>
+
+        <h2>4. Register with a workflow</h2>
+        <ol>
+          <li>Open a contact-based workflow (Professional or Enterprise).</li>
+          <li>Add the action <strong>Integrated apps, GoToWebinar, Add Contact to Webinar</strong> and pick the event.</li>
+          <li>Turn the workflow on. Each enrolled contact gets a confirmation email with the webinar link at their primary email.</li>
+        </ol>
+
+        <h2>5. Follow up</h2>
+        <ul>
+          <li>Segment registrants and attendees with the GoToWebinar filter in segments (not on Marketing Hub Starter), see <a href="../active-vs-static-segments/">segments</a>.</li>
+          <li>Use webinar activity in your score, see <a href="../lead-scoring-setup/">lead scoring</a>.</li>
+          <li>Typical emails: reminder, thank you to attendees, "sorry we missed you" to no-shows.</li>
+          <li>HubSpot emails cannot include each registrant's personal GoToWebinar join link automatically.</li>
+          <li>Webinars also show as marketing events. Through the API, my demo portal's marketing events list returned 2 events, neither from GoToWebinar.</li>
+        </ul>
+        <p>With Salesforce connected, attendance data matches on email. HubSpot recommends setting the email field mapping to <strong>Use most recent value</strong>, or a changed email can break the match, see <a href="../dynamics-365-integration/">CRM integrations</a>.</p>
+
+        <h2>6. What is changing for 2027</h2>
+        <ul>
+          <li><strong>Marketing events</strong> collect webinars from GoToWebinar, Zoom and others in one place for reporting.</li>
+          <li><strong>The new form editor</strong> uses a script for the webinar key rather than an embed option, so recheck old embeds when you move forms to the new editor.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>My webinar does not show in HubSpot.</h3>
+        <p>The connecting user must be a co-organizer, and webinars from before the install are not synced until you tick them.</p>
+        <h3>Form submissions are not registering in GoToWebinar.</h3>
+        <p>Make first name, last name and email the only required fields, and check the webinar is upcoming and synced.</p>
+        <h3>Can I connect two GoToWebinar accounts?</h3>
+        <p>No. One per HubSpot account; use Zapier for a second.</p>
+        <h3>When does attendance show on contacts?</h3>
+        <p>About 15 minutes after the webinar ends.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
-          <li><a href="https://community.hubspot.com/t/integration-with-gotowebinars-simulated-live-feature/2405">HubSpot Community question: Integration with GoToWebinar's Simulated Live Feature</a></li>
           <li><a href="https://knowledge.hubspot.com/integrations/use-the-gotowebinar-integration-with-hubspot">HubSpot Knowledge Base: Use HubSpot's integration with GoToWebinar</a></li>
+          <li><a href="https://knowledge.hubspot.com/integrations/gotowebinar-faq">HubSpot Knowledge Base: GoToWebinar integration FAQ</a></li>
+          <li><a href="https://knowledge.hubspot.com/integrations/use-marketing-events">HubSpot Knowledge Base: Use marketing events</a></li>
+          <li><a href="https://ecosystem.hubspot.com/marketplace/apps/gotowebinar">HubSpot Marketplace: GoToWebinar</a></li>
         </ul>
 
         <div class="vote" data-vote></div>

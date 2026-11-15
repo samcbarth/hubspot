@@ -909,11 +909,11 @@
     <category>Campaigns</category>
   </item>
   <item>
-    <title>Connect GoToWebinar to HubSpot</title>
+    <title>HubSpot GoToWebinar integration: sync webinars, register contacts with forms and workflows, and follow up</title>
     <link>https://hubspot.samcbarth.com/articles/gotowebinar-integration/</link>
     <guid>https://hubspot.samcbarth.com/articles/gotowebinar-integration/</guid>
     <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot&#39;s GoToWebinar integration syncs webinars and registers contacts.</description>
+    <description>Install the GoToWebinar app, turn on webinar sync and auto-sync, register contacts with HubSpot forms or a workflow action, the required-field rule, and what syncs back.</description>
     <category>Marketing Hub</category>
     <category>Integrations</category>
     <category>Events</category>
