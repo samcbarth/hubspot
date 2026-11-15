@@ -204,11 +204,11 @@
     <category>Records</category>
   </item>
   <item>
-    <title>New pipeline stages no longer get Date entered and Time in stage properties by default</title>
+    <title>HubSpot calculated properties: calculation formulas, rollups, and stage calculated properties that are off by default</title>
     <link>https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/</link>
     <guid>https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/</guid>
     <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>HubSpot now leaves stage calculated properties off for new pipelines and stages. How to check which stages have them and turn them on before you need the report.</description>
+    <description>Build calculation and rollup properties, avoid blank results and millisecond surprises, switch on stage calculated properties before deals move, and what the API returned when creating one.</description>
     <category>Smart CRM</category>
     <category>Sales Hub</category>
     <category>Pipelines</category>
@@ -264,27 +264,6 @@
     <category>Data Hub</category>
     <category>Duplicates</category>
     <category>Data quality</category>
-  </item>
-  <item>
-    <title>Calculation properties: build a custom equation in HubSpot</title>
-    <link>https://hubspot.samcbarth.com/articles/calculation-properties/</link>
-    <guid>https://hubspot.samcbarth.com/articles/calculation-properties/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How to create a calculation property with a custom equation, the output types it supports, and where it is available.</description>
-    <category>Smart CRM</category>
-    <category>Data Hub</category>
-    <category>Properties</category>
-  </item>
-  <item>
-    <title>Rollup properties: count, sum or find the latest value across associated records</title>
-    <link>https://hubspot.samcbarth.com/articles/rollup-properties/</link>
-    <guid>https://hubspot.samcbarth.com/articles/rollup-properties/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot rollup properties calculate min, max, count, sum, average, earliest and latest values from associated records, and how to set one up.</description>
-    <category>Smart CRM</category>
-    <category>Data Hub</category>
-    <category>Properties</category>
-    <category>Associations</category>
   </item>
   <item>
     <title>HubSpot API rate limits: the real numbers, the 429 response, and how to stay under them</title>

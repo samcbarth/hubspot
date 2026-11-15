@@ -13,16 +13,16 @@
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <!--/head-->
-<title>New pipeline stages no longer get Date entered and Time in stage properties by default - HubSpot Field Notes</title>
-<meta name="description" content="HubSpot now leaves stage calculated properties off for new pipelines and stages. How to check which stages have them and turn them on before you need the report.">
+<title>HubSpot calculated properties: calculation formulas, rollups, and stage calculated properties that are off by default - HubSpot Field Notes</title>
+<meta name="description" content="Build calculation and rollup properties, avoid blank results and millisecond surprises, switch on stage calculated properties before deals move, and what the API returned when creating one.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/">
-<meta property="og:title" content="New pipeline stages no longer get Date entered and Time in stage properties by default">
-<meta property="og:description" content="HubSpot now leaves stage calculated properties off for new pipelines and stages. How to check which stages have them and turn them on before you need the report.">
+<meta property="og:title" content="HubSpot calculated properties: calculation formulas, rollups, and stage calculated properties that are off by default">
+<meta property="og:description" content="Build calculation and rollup properties, avoid blank results and millisecond surprises, switch on stage calculated properties before deals move, and what the API returned when creating one.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-11-15">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -30,10 +30,10 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "New pipeline stages no longer get Date entered and Time in stage properties by default",
-      "description": "HubSpot now leaves stage calculated properties off for new pipelines and stages. How to check which stages have them and turn them on before you need the report.",
+      "headline": "HubSpot calculated properties: calculation formulas, rollups, and stage calculated properties that are off by default",
+      "description": "Build calculation and rollup properties, avoid blank results and millisecond surprises, switch on stage calculated properties before deals move, and what the API returned when creating one.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-11-15",
       "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "name": "Sam Barth" },
       "image": "https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/og.png",
@@ -43,20 +43,21 @@
     },
     {
       "@type": "HowTo",
-      "name": "Turn on stage calculated properties for a pipeline",
-      "totalTime": "PT4M",
+      "name": "HubSpot calculated properties: calculation formulas, rollups, and stage calculated properties that are off by default",
+      "totalTime": "PT10M",
       "step": [
-        {"@type": "HowToStep", "name": "Open pipelines", "text": "Go to Settings, Objects, Deals, Pipelines."},
-        {"@type": "HowToStep", "name": "Check the count", "text": "Read the Stage calculated properties count above the pipeline list."},
-        {"@type": "HowToStep", "name": "Open the pipeline", "text": "Click the pipeline name to see its stages."},
-        {"@type": "HowToStep", "name": "Toggle per stage", "text": "Switch on Enable stage calculated properties for each stage you report on."}
+        {"@type": "HowToStep", "name": "Enable stage properties", "text": "Pipeline Configure tab, per stage."},
+        {"@type": "HowToStep", "name": "Create a calculation", "text": "Field type Calculation, custom equation."},
+        {"@type": "HowToStep", "name": "Guard empty inputs", "text": "Wrap with if and is_known."},
+        {"@type": "HowToStep", "name": "Create a rollup", "text": "Field type Rollup, pick type and associated property."},
+        {"@type": "HowToStep", "name": "Test before saving", "text": "Test formula on real records."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "New pipeline stages no longer get Date entered and Time in stage properties by default", "item": "https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/" }
+        { "@type": "ListItem", "position": 2, "name": "HubSpot calculated properties: calculation formulas, rollups, and stage calculated properties that are off by default", "item": "https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/" }
       ]
     }
   ]
@@ -87,14 +88,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Pipelines">Pipelines</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Gotcha</span><span class="badge">Smart CRM</span><span class="badge">Sales Hub</span></div>
-      <h1>New pipeline stages no longer get Date entered and Time in stage properties by default</h1>
-      <p class="dek">If you add a pipeline or stage and later build a time-in-stage report, the data may never have been recorded.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Smart CRM</span><span class="badge">Sales Hub</span></div>
+      <h1>HubSpot calculated properties: calculation formulas, rollups, and stage calculated properties that are off by default</h1>
+      <p class="dek">One empty input blanks a whole calculation, and new pipeline stages track nothing until you switch them on. How HubSpot&#x27;s calculated properties behave.</p>
       <dl class="facts">
-        <div class="fact"><dt>Subscription</dt><dd>Stage calculated properties need a Professional or Enterprise subscription</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Edit property settings or Super Admin</dd></div>
-        <div class="fact"><dt>Time</dt><dd>4 min &middot; Intermediate</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Subscription</dt><dd>Professional or Enterprise for calculation and rollup properties</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Super Admin or edit property settings</dd></div>
+        <div class="fact"><dt>Time</dt><dd>10 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-11-15">November 15, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -102,31 +103,85 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>HubSpot's KB says stage calculated properties (Date entered, Date exited, Latest time in, Cumulative time in) are <strong>turned off by default for new pipelines and pipeline stages</strong>. Each stage now has an Enable stage calculated properties switch in the pipeline's Configure tab. If it was off while deals moved, there is no Date entered value to report on, so switch it on for any stage you plan to measure before deals start moving through it.</p>
+          <p>HubSpot has three kinds of calculated property. <strong>Calculation</strong> properties work out a value from the same record's properties (a custom equation, or time between, since or until a date). <strong>Rollup</strong> properties take the min, max, count, sum, average, earliest or latest date from associated records. Both need a Professional or Enterprise subscription, are read-only, and are created in <strong>Settings, Properties, Create property, Field type</strong>. <strong>Stage calculated properties</strong> (Date entered, Date exited, time in stage) are built in, but are off by default for new pipelines and stages, so switch them on before deals move.</p>
         </div>
 
-        <h2>1. The account count</h2>
-        <p>The deal Pipelines page in my demo portal shows how many stage calculated properties are on across all pipelines: 128 of 4,500.</p>
+        <h2>1. Turn on stage calculated properties</h2>
+        <p>The deal Pipelines page shows how many are on across the account; my demo portal shows 128 of 4,500 (1):</p>
         <figure class="shot"><a href="overview.webp"><img src="overview.webp" alt="Deal pipelines settings showing Stage calculated properties 128 of 4,500 enabled and a Stage calculated properties column" width="800" height="553" loading="lazy"></a><figcaption>The account-wide count (1) and the per-pipeline column (2).</figcaption></figure>
-
-        <h2>2. The per-stage switch</h2>
-        <p>Open a pipeline. The Configure tab lists each stage with an <span class="ui">Enable stage calculated properties</span> switch. This pipeline has 12 enabled.</p>
+        <p>Open a pipeline's <strong>Configure</strong> tab and switch on <strong>Enable stage calculated properties</strong> (2) for every stage you will report on:</p>
         <figure class="shot"><a href="stages.webp"><img src="stages.webp" alt="Onboarding pipeline Configure tab with 12 enabled and switches in the Enable stage calculated properties column" width="800" height="380" loading="lazy"></a><figcaption>The pipeline's enabled count (1) and the switch for each stage (2).</figcaption></figure>
-
-        <h2>3. What you lose when it is off</h2>
         <ul>
-          <li><strong>Date entered</strong> and <strong>Date exited</strong> for the stage.</li>
-          <li><strong>Latest time in</strong> and <strong>Cumulative time in</strong>, which HubSpot calculates from those dates.</li>
+          <li>Each stage gets four: <strong>Date entered</strong>, <strong>Date exited</strong>, <strong>Latest time in</strong> and <strong>Cumulative time in</strong>.</li>
+          <li>Through the API, my demo portal's deal properties included 33 <code>hs_v2_date_entered_*</code> and 32 each of <code>hs_v2_date_exited_*</code>, <code>hs_v2_latest_time_in_*</code> and <code>hs_v2_cumulative_time_in_*</code>. The suffix is the stage ID, see <a href="../deal-pipeline-rules/">deal pipelines</a>.</li>
+          <li>If the switch was off while deals moved, there is no Date entered to report on for that time. HubSpot made it off by default to stop thousands of unused properties being created; integrations that expect these on every stage need checking.</li>
         </ul>
-        <p>HubSpot describes the change as a way to stop thousands of unused properties being created. The cost is that reports and workflows built on those properties have nothing to read for stages that were left off. The developer changelog flags the same change for integrations that expect these properties on every stage. To find stage IDs for these property names, see <a href="../find-pipeline-and-stage-ids/">finding pipeline and stage IDs</a>.</p>
+
+        <h2>2. Calculation properties</h2>
+        <p>Create a property and set <strong>Field type</strong> to <strong>Calculation</strong> (1):</p>
+        <figure class="shot"><a href="fieldtypes.webp"><img src="fieldtypes.webp" alt="Field type dropdown listing Date picker, Calculation, Rollup, Property sync, File, HubSpot user, URL and Email" width="572" height="740" loading="lazy"></a><figcaption>Calculation (1).</figcaption></figure>
+        <ul>
+          <li><strong>Time between</strong> two dates on the same record, with an option to exclude weekends; <strong>Time since</strong> or <strong>Time until</strong> a date (counted from today).</li>
+          <li><strong>Custom equation</strong> with an output type of number, boolean, string, date, date time or enumeration. The output type must match what the editor shows or it will not save.</li>
+          <li><strong>Test formula</strong> previews the result, and <strong>Generate formula</strong> writes one from a prompt.</li>
+        </ul>
+        <figure class="shot"><a href="equation.webp"><img src="equation.webp" alt="Calculation property settings with Custom equation, Output type Number, Formatted number and a formula editor" width="562" height="780" loading="lazy"></a><figcaption>Type (1), output (2), and the formula editor (3).</figcaption></figure>
+        <p>Things that trip people up:</p>
+        <ul>
+          <li><strong>An empty input empties the result.</strong> If any number property in the equation is empty, the whole calculation is empty, even with a constant. Wrap inputs: <code>if(is_known([properties.x]), [properties.x], 0)</code>.</li>
+          <li><strong>Durations are milliseconds.</strong> Time between and date maths return milliseconds; divide by 86400000 for days. HubSpot's own <code>days_to_close</code> deal property in my portal uses <code>max(0, round_down(((closedate - createdate) / 86400000), 0))</code>.</li>
+          <li>Dropdown values are strings and must use the option's <strong>internal</strong> value in double quotes, see <a href="../dropdown-vs-multiple-checkboxes/">property types</a>.</li>
+          <li>Time since and Time until cannot be used in custom report filters or inside other calculations.</li>
+          <li>Up to 70 nested parentheses per formula.</li>
+        </ul>
+
+        <h2>3. What the API showed</h2>
+        <p>On my demo portal I created a deal property with field type <code>calculation_equation</code> and formula <code>amount * 0.1</code>, then deleted it:</p>
+        <ul>
+          <li>Creation returned 201 and echoed the formula.</li>
+          <li>A formula naming a property that does not exist was refused with a 404 that names the missing property.</li>
+          <li>Eight seconds after creation, three existing deals with amounts still had no value; existing records are filled in the background, not instantly.</li>
+          <li>Writing a value to it returned 400 <code>READ_ONLY_VALUE</code>: calculated properties cannot be set.</li>
+        </ul>
+        <p>The portal's deal properties included 31 <code>calculation_equation</code> and 19 <code>calculation_rollup</code> fields, many of them HubSpot's own, such as Amount in company currency.</p>
+
+        <h2>4. Rollup properties</h2>
+        <p>Set Field type to <strong>Rollup</strong>, choose the <strong>rollup type</strong> (Min is the default), the number format, then the associated record type and property:</p>
+        <figure class="shot"><a href="config.webp"><img src="config.webp" alt="Rollup property settings with Rollup type Min, Number format and Choose the associated record type" width="572" height="740" loading="lazy"></a><figcaption>Field type (1), rollup type (2), and associated record type (3).</figcaption></figure>
+        <ul>
+          <li>Types: min, max, count, sum, average, earliest date, latest date. <strong>Count</strong> counts associated records that <strong>have a value</strong> for the chosen property, not all associated records.</li>
+          <li>Limit to <strong>association labels</strong>, for example only contacts labelled Decision maker, and add up to 50 conditions.</li>
+          <li>Emails cannot be a rollup source.</li>
+          <li>Currency rollups on deals use the company currency unless you tick <strong>Use record currency</strong>; that changes display only, not exchange rates.</li>
+        </ul>
+        <p>Rollup plus calculation work together. HubSpot's example: a deal rollup summing line items' Calculated Total Discount, then a calculation dividing it by itself plus Amount to get a discount percentage. See <a href="../deal-default-amount-and-close-date/">deal amounts and line items</a>.</p>
+
+        <h2>5. What is changing for 2027</h2>
+        <ul>
+          <li><strong>Stage properties are opt-in.</strong> New pipelines and stages start with them off; add "switch on stage calculated properties" to your pipeline setup checklist.</li>
+          <li><strong>AI formulas.</strong> Generate formula writes equations from a prompt; always run Test formula on real records before saving.</li>
+          <li><strong>Limits by tier.</strong> The number of calculation properties you can create depends on your subscription; check the technical limits in HubSpot's Products &amp; Services Catalog.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>Why is my calculation property blank?</h3>
+        <p>One of its number inputs is empty, or the property was just created and is still filling in. Wrap inputs with <code>is_known</code>.</p>
+        <h3>Why is my time between value huge?</h3>
+        <p>It is in milliseconds. Divide by 86400000 for days.</p>
+        <h3>Can I edit a calculated property's value?</h3>
+        <p>No. It is read-only in the UI, imports and the API.</p>
+        <h3>No Date entered for a stage?</h3>
+        <p>Stage calculated properties were off for that stage. Turn them on; earlier moves are not recorded.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/properties/create-calculation-properties">HubSpot Knowledge Base: Create calculation and rollup properties</a></li>
           <li><a href="https://knowledge.hubspot.com/properties/stage-calculated-properties">HubSpot Knowledge Base: Use stage calculated properties</a></li>
-          <li><a href="https://knowledge.hubspot.com/properties/hubspots-default-deal-properties">HubSpot Knowledge Base: HubSpot's default deal properties</a></li>
-          <li><a href="https://developers.hubspot.com/changelog/may-2026-rollup">HubSpot developer docs: May 2026 rollup</a></li>
+          <li><a href="https://knowledge.hubspot.com/properties/property-field-types-in-hubspot">HubSpot Knowledge Base: Property field types</a></li>
+          <li><a href="https://developers.hubspot.com/changelog/may-2026-rollup">HubSpot Developer Changelog: May 2026 rollup</a></li>
+          <li><a href="https://developers.hubspot.com/docs/api-reference/legacy/crm/properties/guide">HubSpot Developer Docs: Properties API</a></li>
         </ul>
 
         <div class="vote" data-vote></div>
