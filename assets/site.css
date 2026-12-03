@@ -454,3 +454,8 @@ button, input, select { font: inherit; color: inherit; }
 .popular-list li { padding-left: .2rem; }
 .popular-list a { font-weight: 600; }
 .popular-meta { display: block; color: var(--muted); font-size: .8rem; }
+
+/* Slideshow pills keep their original look (Sam, 2026-12-02). */
+.slide .badge { text-transform: uppercase; letter-spacing: .07em; }
+.featured .eyebrow { text-transform: uppercase; letter-spacing: .12em; }
+.popular { margin: 0 0 2rem; }

@@ -123,6 +123,69 @@ function firstShot(slug) {
   const m = body.match(/<img src="([^"]+\.(?:webp|png|jpe?g))" alt="([^"]*)" width="(\d+)" height="(\d+)"/);
   return m ? { src: m[1], w: +m[3], h: +m[4] } : null;
 }
+/* Slideshow image per guide: a screenshot that shows where in HubSpot the guide happens
+   (nav or settings sidebar visible). Falls back to the article's first screenshot. */
+const FEATURED_SHOTS = {
+  'hubspot-api-rate-limits': 'usage-24h.webp',
+  'resend-email-to-unengaged': 'editor.webp',
+  'transactional-email-add-on': 'email-index.webp',
+  'remove-email-opt-out': 'record-actions.webp',
+  'never-log-list': 'rules.webp',
+  'office-365-add-in-troubleshoot': 'email.webp',
+  'hubspot-sales-extension': 'logsettings.webp',
+  'property-history-api': 'history.webp',
+};
+function articleShot(slug, src) {
+  const p = path.join(ROOT, 'articles', slug, 'index.html');
+  if (!fs.existsSync(p)) return null;
+  const body = fs.readFileSync(p, 'utf8').split('<article class="prose">')[1] || '';
+  const re = /<img src="([^"]+\.(?:webp|png|jpe?g))" alt="([^"]*)" width="(\d+)" height="(\d+)"/g;
+  let m, first = null;
+  while ((m = re.exec(body))) {
+    const shot = { src: m[1], w: +m[3], h: +m[4] };
+    if (!first) first = shot;
+    if (src && m[1] === src) return shot;
+  }
+  if (src) warnings.push(`featured shot ${slug}/${src} not found in article, using first screenshot`);
+  return first;
+}
+function sliderHTML() {
+  const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
+  const order = ['hubspot-api-rate-limits', ...CLUSTERS.map(c => c.host)];
+  const seen = new Set();
+  const picks = [];
+  for (const slug of order) {
+    const a = bySlug[slug];
+    if (!a || a.draft || a.type !== 'guide' || seen.has(slug)) continue;
+    seen.add(slug);
+    const shot = articleShot(slug, FEATURED_SHOTS[slug]);
+    if (!shot) continue;
+    picks.push({ a, shot });
+    if (picks.length >= 8) break;
+  }
+  if (picks.length < 2) return '';
+  const slides = picks.map(({ a, shot }, i) => {
+    const merged = ARTICLES.filter(x => x.mergedInto === a.slug).length;
+    return `<article class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${picks.length}">` +
+      `<div class="slide-text"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">${esc(a.problem)}</span></div>` +
+      `<h3><a href="articles/${esc(a.slug)}/">${esc(a.title)}</a></h3><p>${esc(a.excerpt)}</p>` +
+      `<div class="card-meta"><span>${esc(a.minutes)} min</span>${merged ? `<span>${merged + 1} notes in one guide</span>` : ''}<span>${esc(verifiedLabel(a))}</span></div>` +
+      `<a class="btn btn-primary slide-cta" href="articles/${esc(a.slug)}/" tabindex="-1">Read the guide</a></div>` +
+      `<a class="slide-shot" href="articles/${esc(a.slug)}/" tabindex="-1" aria-hidden="true"><img src="articles/${esc(a.slug)}/${esc(shot.src)}" alt="" width="${shot.w}" height="${shot.h}" loading="${i ? 'lazy' : 'eager'}"></a></article>`;
+  }).join('\n');
+  const dots = picks.map((_, i) => `<button type="button" class="slider-dot" aria-label="Show guide ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('');
+  return `<section class="featured" aria-labelledby="featured-h" data-slider>
+<div class="featured-head"><div><span class="eyebrow">Topic guides</span><h2 id="featured-h">Start with a full guide</h2></div>
+<div class="slider-controls"><button type="button" class="slider-btn" data-prev aria-label="Previous guide">&#8249;</button><button type="button" class="slider-btn" data-pause aria-label="Pause slideshow">&#10074;&#10074;</button><button type="button" class="slider-btn" data-next aria-label="Next guide">&#8250;</button></div></div>
+<div class="slider-track" tabindex="0" aria-label="Featured guides. Use the arrow keys to move.">
+<div class="slider-row">
+${slides}
+</div>
+</div>
+<div class="slider-dots">${dots}</div>
+</section>`;
+}
+
 /* Most-read list on the homepage: a fixed, static list (no slideshow).
    Order comes from real traffic: GA4 top pages plus Bing Webmaster AI Performance
    citations, November 2026. Update POPULAR by hand when the numbers change. */
@@ -135,15 +198,15 @@ const POPULAR = [
   'find-hubspot-portal-id',
 ];
 const POPULAR_AS_OF = 'November 2026';
-function featuredHTML() {
+function popularHTML() {
   const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
   const picks = POPULAR.map(s => bySlug[s]).filter(a => a && !a.draft);
   if (picks.length < 2) return '';
   const items = picks.map(a =>
     `<li><a href="articles/${esc(a.slug)}/">${esc(a.title)}</a>` +
     `<span class="popular-meta">${esc(a.minutes)} min &middot; ${esc(verifiedLabel(a))}</span></li>`).join('\n');
-  return `<section class="featured popular" aria-labelledby="featured-h">
-<h2 id="featured-h">What people look up most</h2>
+  return `<section class="popular" aria-labelledby="popular-h">
+<h2 id="popular-h">What people look up most</h2>
 <p class="popular-note">Based on search traffic and AI assistant citations, ${POPULAR_AS_OF}.</p>
 <ol class="popular-list">
 ${items}
@@ -290,7 +353,7 @@ for (const file of pages()) {
   if (art && !art.draft) html = enrichArticle(html, art, base);
   if (file === 'index.html') {
     html = replaceBlock(html, 'topics', topicsHTML(), file);
-    html = replaceBlock(html, 'featured', featuredHTML(), file);
+    html = replaceBlock(html, 'featured', [sliderHTML(), popularHTML()].filter(Boolean).join(String.fromCharCode(10)), file);
     const cards = published.length ? [...published].sort(byGuideFirst).map(a => cardHTML(a, '')).join('\n') : '<p class="empty">The first field notes are publishing now.</p>';
     html = replaceBlock(html, 'cards', cards, file);
   }
