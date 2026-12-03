@@ -2,7 +2,7 @@
 <html lang="en" data-base="../../">
 <head>
 <!--#head-->
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Sam Barth">
@@ -14,16 +14,16 @@
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and the date the steps were last verified in a live portal.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
 <!--/head-->
-<title>Change dropdown options in a form field - HubSpot Field Notes</title>
-<meta name="description" content="How HubSpot form options come from properties.">
+<title>HubSpot form dropdown options: add, hide or remove options, and why new property options don&#x27;t show on your form - HubSpot Field Notes</title>
+<meta name="description" content="Form dropdown, radio and checkbox options come from the property. Add the option to the property, then add it to each form. How to hide an option from all forms, remove it from one, or archive it.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/form-field-options/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/form-field-options/">
-<meta property="og:title" content="Change dropdown options in a form field">
-<meta property="og:description" content="How HubSpot form options come from properties.">
+<meta property="og:title" content="HubSpot form dropdown options: add, hide or remove options, and why new property options don&#x27;t show on your form">
+<meta property="og:description" content="Form dropdown, radio and checkbox options come from the property. Add the option to the property, then add it to each form. How to hide an option from all forms, remove it from one, or archive it.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/form-field-options/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-12-02">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -31,32 +31,34 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Change dropdown options in a form field",
-      "description": "How HubSpot form options come from properties.",
+      "headline": "HubSpot form dropdown options: add, hide or remove options, and why new property options don't show on your form",
+      "description": "Form dropdown, radio and checkbox options come from the property. Add the option to the property, then add it to each form. How to hide an option from all forms, remove it from one, or archive it.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
-      "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
-      "publisher": { "@type": "Person", "name": "Sam Barth" },
+      "dateModified": "2026-12-02",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/form-field-options/og.png",
       "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/form-field-options/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
       "proficiencyLevel": "Beginner",
       "about": "HubSpot"
     },
     {
       "@type": "HowTo",
-      "name": "Change dropdown options in a form field",
-      "totalTime": "PT2M",
+      "name": "HubSpot form dropdown options: add, hide or remove options, and why new property options don't show on your form",
+      "totalTime": "PT6M",
       "step": [
-        {"@type": "HowToStep", "name": "Add options", "text": "On the property."},
-        {"@type": "HowToStep", "name": "Limit options", "text": "Per form."},
-        {"@type": "HowToStep", "name": "Save", "text": "Live form updates."}
+        {"@type": "HowToStep", "name": "Add the option to the property", "text": "Settings, Properties, edit the property, Field type tab, add the option and save."},
+        {"@type": "HowToStep", "name": "Open the form", "text": "Click the field, or click its name in the Contents panel."},
+        {"@type": "HowToStep", "name": "Add option", "text": "At the bottom of the options table click Add option and select the new option."},
+        {"@type": "HowToStep", "name": "Publish", "text": "Click Review and update."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Change dropdown options in a form field", "item": "https://hubspot.samcbarth.com/articles/form-field-options/" }
+        { "@type": "ListItem", "position": 2, "name": "HubSpot form dropdown options: add, hide or remove options, and why new property options don't show on your form", "item": "https://hubspot.samcbarth.com/articles/form-field-options/" }
       ]
     }
   ]
@@ -87,14 +89,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Forms">Forms</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Gotcha</span><span class="badge">Marketing Hub</span></div>
-      <h1>Change dropdown options in a form field</h1>
-      <p class="dek">Edit the property to add options.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Gotcha</span><span class="badge">Marketing Hub</span></div>
+      <h1>HubSpot form dropdown options: add, hide or remove options, and why new property options don&#x27;t show on your form</h1>
+      <p class="dek">Property option changes don&#x27;t sync to existing forms in the current editor. Where the options live, how to add one to a form, and the difference between deleting, hiding and archiving.</p>
       <dl class="facts">
         <div class="fact"><dt>Subscription</dt><dd>All tiers</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Edit forms and properties</dd></div>
-        <div class="fact"><dt>Time</dt><dd>2 min &middot; Beginner</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Edit access to forms; Edit property settings to change property options</dd></div>
+        <div class="fact"><dt>Time</dt><dd>6 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-02">December 2, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -102,23 +104,63 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>HubSpot's KB: to add options to checkbox, radio or dropdown fields, edit the <strong>property</strong>, which updates every form using it. You can <strong>limit</strong> which options appear on a single form. This article covers legacy forms.</p>
+          <p>Form dropdown, radio and checkbox options come from the property behind the field. To add an option, add it to the property first (<strong>Settings, Properties</strong>, the property, <strong>Field type</strong>), then open the form, click the field and use <strong>Add option</strong> to put it on that form. HubSpot's KB is explicit that property option changes don't sync to existing forms built in the current editor, which is why a new option "doesn't show up." To stop an option appearing in any form, turn off its <strong>In forms</strong> switch on the property. To remove it from one form only, delete it in that form's field options.</p>
         </div>
 
-        <h2>1. In HubSpot</h2>
-        <p>The relevant screen in my demo portal.</p>
-        <figure class="shot"><a href="add.webp"><img src="add.webp" alt="Form editor Add to form panel listing field types" width="800" height="600" loading="lazy"></a><figcaption>Field types (1).</figcaption></figure>
-        <h2>2. Worth knowing</h2>
-        <p>Removing a property option can affect other forms.</p>
-        <h2>3. Related</h2>
-        <p><a href="../form-field-layout/">Form field layout</a>.</p>
+        <h2>1. Where the options come from</h2>
+        <p>In the form editor, click a field. The <strong>Edit field</strong> panel shows the property it is connected to (1) and the field type (2):</p>
+        <figure class="shot"><a href="field.webp"><img src="field.webp" alt="Form editor Edit field panel showing Connected property and the Multiple checkboxes field type" width="800" height="530" loading="lazy"></a><figcaption>Connected property (1) and field type (2). The field type comes from the property and cannot be changed here.</figcaption></figure>
+        <p>Dropdown select, radio select and multiple checkboxes are all enumeration properties: a fixed list of options. Dropdown and radio store one value; multiple checkboxes store several. On a form, dropdown and radio behave the same and only look different.</p>
+        <p>If you click a field in the preview and nothing happens, open the <strong>Contents</strong> panel on the left and click the field name there.</p>
+
+        <h2>2. The field options table</h2>
+        <p>Scroll down in <strong>Edit field</strong> to the options table:</p>
+        <figure class="shot"><a href="options.webp"><img src="options.webp" alt="Field options table with Label and CRM Value columns, drag handles and an edit pencil on each option" width="800" height="530" loading="lazy"></a><figcaption>Label and CRM Value columns (1), drag handles to reorder (2), and the edit icon (3).</figcaption></figure>
+        <ul>
+          <li><strong>Label</strong> is what visitors see. <strong>CRM Value</strong> is the internal value saved on the record, which is what workflows, lists and imports match on.</li>
+          <li>Drag an option by its handle to change the order on this form.</li>
+          <li>Hover an option and click the pencil to edit it, or the delete icon to remove it from this form.</li>
+        </ul>
+        <p>Below the table:</p>
+        <figure class="shot"><a href="settings.webp"><img src="settings.webp" alt="Bottom of the field options with an option label shown as Legal &amp;amp; Compliance, a Sort link, and Set selection limits, Hidden field and Required field switches" width="800" height="530" loading="lazy"></a><figcaption>An option label showing a raw <code>&amp;amp;</code> in the editor (1), Sort (2), and the selection limit, hidden and required switches (3).</figcaption></figure>
+        <p>In this demo portal, the editor panel shows the HubSpot default option "Legal &amp; Compliance" as <code>Legal &amp;amp; Compliance</code>, while the live preview on the right shows it correctly. Check your own form's preview before you publish if an option contains an ampersand.</p>
+
+        <h2>3. Add a new option</h2>
+        <ol>
+          <li>Go to <strong>Settings, Properties</strong>, hover the property and click <strong>Edit</strong>, then open the <strong>Field type</strong> tab.</li>
+          <li>Add the option, give it an internal value, and save. The internal value cannot be changed after you save.</li>
+          <li>Open the form, click the field, and at the bottom of the options table click <strong>Add option</strong>.</li>
+          <li>Tick the new option, click <strong>Add selected options</strong>, then <strong>Review and update</strong> to push the change to the live form.</li>
+        </ol>
+        <figure class="shot"><a href="property.webp"><img src="property.webp" alt="Property Field type tab with Active and Archived options tabs and columns for internal name, In Forms and With value" width="620" height="530" loading="lazy"></a><figcaption>Active and archived options (1), internal names (2), the In Forms switch (3), and how many records have each value (4).</figcaption></figure>
+        <p><strong>Add option</strong> only appears when the property has options that are not already on the form. If every option is already there, you will not see it.</p>
+
+        <h2>4. Hide, archive or delete an option</h2>
+        <ul>
+          <li><strong>One form only:</strong> delete the option in that form's options table. The property and other forms keep it.</li>
+          <li><strong>All forms, keep it on records:</strong> turn off <strong>In forms</strong> on the property.</li>
+          <li><strong>Stop using it everywhere:</strong> archive it on the property. Archiving does not change records that already have the value, and reports and segments still show it. The <strong>With value</strong> column tells you how many records hold it before you decide.</li>
+          <li><strong>Delete it from the property:</strong> select it and click <strong>Delete</strong>. Check With value first. Most default HubSpot properties and their options cannot be edited or deleted; this demo's Buying Role property shows a notice that only some options can be modified.</li>
+        </ul>
+        <p>To show or hide fields based on an earlier answer, see <a href="../form-file-upload-field/">form settings and logic</a>.</p>
+
+        <h2>Common questions</h2>
+        <h3>I added an option to the property. Why isn't it on my form?</h3>
+        <p>Property option changes don't sync to existing forms in the current editor. Open the form, click the field, use <strong>Add option</strong>, and click <strong>Review and update</strong>.</p>
+        <h3>Can I change a field from dropdown to checkboxes on one form?</h3>
+        <p>No. The field type comes from the property. Change the property's field type, or use a different property.</p>
+        <h3>What happens to records that already have an option I archive?</h3>
+        <p>Nothing. They keep the value, and it still shows in reports and segments. It just can't be chosen going forward.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/forms/edit-form-fields">HubSpot Knowledge Base: Edit form fields</a></li>
+          <li><a href="https://knowledge.hubspot.com/properties/manage-enumeration-property-options">HubSpot Knowledge Base: Manage enumeration property options</a></li>
+          <li><a href="https://knowledge.hubspot.com/properties/property-field-types-in-hubspot">HubSpot Knowledge Base: Understand property field types</a></li>
+          <li><a href="https://knowledge.hubspot.com/forms/customize-the-layout-of-your-form-fields">HubSpot Knowledge Base: Customize the layout of form fields</a></li>
           <li><a href="https://community.hubspot.com/t/new-form-builder-not-syncing-dropdown-options/143896">HubSpot Community question: New form builder not syncing dropdown options</a></li>
-          <li><a href="https://knowledge.hubspot.com/forms/add-new-options-to-a-form-field">HubSpot Knowledge Base: Customize form field options</a></li>
         </ul>
 
         <div class="vote" data-vote></div>

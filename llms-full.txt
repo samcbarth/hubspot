@@ -4,6 +4,453 @@
 
 ---
 
+# HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options
+
+URL: https://hubspot.samcbarth.com/articles/ticket-categories/
+Requires: Service Hub Enterprise for the Category property; Smart CRM Professional or Enterprise for conditional options. Permissions: Edit property settings; Help Desk settings access for AI tools. Verified: 2026-12-02.
+
+Edit HubSpot's ticket Category options, turn on AI Category identification in Help Desk settings, and build sub-categories with a custom property and conditional options controlled by Category.
+
+## Short answer
+
+HubSpot's default ticket Category property records the main reason a customer reached out. HubSpot's property list says it needs Service Hub Enterprise. You edit its options like any other property: Settings, Properties, Ticket properties, Category, Field type. HubSpot can also fill it in with AI (Category identification, off by default under Help Desk AI tools). There is no built-in sub-category. Create your own Sub-category property and use Conditional options with Category as the controlling property, so each category only shows its own sub-categories. Conditional options need Smart CRM Professional or Enterprise.
+
+## 1. The Category property
+
+Open Settings, Properties, choose Ticket properties, and edit Category. On the Field type tab you manage its options:
+
+- This demo portal has four options: Product issue, Billing issue, Feature request and General inquiry. Rename, reorder or add your own.
+
+- The internal name is what workflows, reports and the API use, and it can't be changed after you save. Pick it carefully.
+
+- In this portal Category is a multiple checkboxes property, so one ticket can hold more than one category.
+
+- To retire an option without touching old tickets, archive it. Archived values stay on existing records and in reports.
+
+## 2. Let AI set the category
+
+Go to Settings, Inbox & Help Desk, Help Desk, then AI tools. Category identification is off by default:
+
+When it is on, HubSpot reads the first message of a ticket and sets Category from your default and custom options. If an agent changes the value, HubSpot uses that correction to train the model.
+
+## 3. Add sub-categories with conditional options
+
+HubSpot has no Sub-category property, but conditional options give you the same result. You create a dropdown called Sub-category with every sub-category in it, then tell HubSpot which ones to show for each Category value.
+
+- Create a ticket property, for example Sub-category, as a dropdown select, and add all sub-category options.
+
+- Edit Sub-category and open the Conditional options tab.
+
+- Set Controlling property to Category.
+
+- Click each Category value under When controlling property equals, choose Only these options, and tick the sub-categories that belong to it.
+
+- Save.
+
+This is the Conditional options tab, shown here on the Category property itself before a controlling property is chosen:
+
+Conditional options apply when someone creates a record by hand, edits a value on a record, uses the HubSpot Sales extension, or uses a playbook. If Category is empty, every sub-category shows. Only enumeration properties (dropdown, checkboxes, radio) can be controlling properties.
+
+To make Sub-category appear only after Category is filled in, use dependent properties in your forms and ticket create layout. See ticket pipelines and statuses for the rest of ticket setup.
+
+## 4. Report on categories
+
+- Build a custom report on tickets, broken down by Category, to see what customers contact you about.
+
+- Add Sub-category as a second breakdown for the detail behind a busy category.
+
+## Common questions
+
+### Why don't I see the Category property?
+
+HubSpot lists Category and Language as needing Service Hub Enterprise.
+
+### Can sub-categories filter based on the category?
+
+Yes, with conditional options on your own Sub-category property, controlled by Category. That needs Smart CRM Professional or Enterprise.
+
+### Will archiving a category change old tickets?
+
+No. Archiving stops the option being used going forward. Tickets that have it keep it, and reports still show it.
+
+### Does the AI use my custom category options?
+
+Yes. HubSpot says it sets the value from both default and custom options, and learns from manual changes.
+
+## Sources
+
+- [HubSpot Knowledge Base: HubSpot's default ticket properties](https://knowledge.hubspot.com/properties/hubspots-default-ticket-properties)
+
+- [HubSpot Knowledge Base: Limit available options based on a controlling property](https://knowledge.hubspot.com/properties/set-up-conditional-options-for-properties)
+
+- [HubSpot Knowledge Base: Manage enumeration property options](https://knowledge.hubspot.com/properties/manage-enumeration-property-options)
+
+- [HubSpot Community question: Ticket category best practices and sub-categories](https://community.hubspot.com/t/ticket-category-best-practices-and-sub-categories/15687)
+
+---
+
+# HubSpot recurring tasks: set a task to repeat, when the next one appears, and how to delete the whole series
+
+URL: https://hubspot.samcbarth.com/articles/recurring-tasks/
+Requires: Needs an assigned Core, Sales or Service seat. Permissions: Task create and edit access; the assignee also needs a Core, Sales or Service seat. Verified: 2026-12-02.
+
+Tick Set to repeat on a HubSpot task to repeat it every N days, weeks, months or years. The next task appears when the current one is completed, deleted or overdue, and deleting needs the all future tasks option.
+
+## Short answer
+
+When you create or edit a task, tick Set to repeat and choose every N days, weeks, months or years. Each repeat keeps the same title, assignee, notes and associations. The next task is created when the current one is completed, deleted or becomes overdue, so the series keeps going until you turn repeat off. When you delete a repeating task, HubSpot asks whether to delete This task or This task and all future tasks; the default is this task only, which leaves the series running. Creating, using or being assigned a recurring task needs an assigned Core, Sales or Service seat.
+
+## 1. Make a task repeat
+
+Open [Tasks](https://app.hubspot.com/l/contacts/objects/0-27/views/all/list), click Add tasks, Create new, or create a task from a record. Tick Set to repeat (1):
+
+- The interval defaults to every 1 week. Change the number and pick days, weeks, months or years, for example every 2 months.
+
+- Title, assignee, notes and associated records copy to each new task. Set them carefully on the first one.
+
+- You can also tick Set to repeat when editing an existing task.
+
+## 2. When the next task appears
+
+HubSpot creates the next task when the current one is completed, deleted, or becomes overdue. Two things follow from that:
+
+- You never see a backlog of future tasks. Only the current one exists. Your task list and queues stay short.
+
+- Ignoring a task does not stop the series. If it goes overdue, the next one is created anyway. Someone who leaves recurring tasks overdue collects one per interval.
+
+Recurring tasks also need a seat. HubSpot requires an assigned Core, Sales or Service seat to create, use or be assigned one. If Set to repeat is missing, check the user's seat in Users & Teams.
+
+## 3. Stop or delete a series
+
+To stop future repeats but keep the current task, edit it and untick Set to repeat.
+
+To delete, select the task, click More, then Delete:
+
+For a repeating task you then choose what to delete:
+
+If you leave the default, the task is deleted, and because deleting is one of the triggers, the next task in the series is created. Pick This task and all future tasks when you want the series gone. To delete several series at once, select their checkboxes and do the same.
+
+Deleted tasks can be restored for a short time from the confirmation banner, and from the restore options covered in restoring deleted activity.
+
+## 4. Recurring tasks by API
+
+Developers manage repeats with the task series API, separate from the tasks API:
+
+- POST /crm/task-series/2026-09 makes an existing task recurring.
+
+- GET /crm/task-series/2026-09/{taskId} reads its schedule; PATCH changes it.
+
+- DELETE /crm/task-series/2026-09/{taskId} stops it and returns 204. The series then shows repeatStatus: STOPPED_BY_USER.
+
+## 5. When to use a workflow instead
+
+A recurring task repeats on a fixed schedule for one set of records. If the task should depend on something changing, such as a deal reaching a stage or a renewal date coming up, a workflow with a Create task action is the better fit. See workflow enrollment triggers and follow-up task prompts. For working through many tasks in order, see saved views.
+
+## Common questions
+
+### Why is there no Set to repeat checkbox?
+
+The user needs an assigned Core, Sales or Service seat to create, use or be assigned recurring tasks.
+
+### I deleted a recurring task and it came back.
+
+You deleted only that task, which triggers the next one. Delete again and choose This task and all future tasks.
+
+### Can a recurring task repeat on the last day of each month?
+
+The UI offers every N days, weeks, months or years from the first due date. For more specific rules, use a workflow or the task series API.
+
+## Sources
+
+- [HubSpot Knowledge Base: Create tasks](https://knowledge.hubspot.com/tasks/create-tasks)
+
+- [HubSpot Knowledge Base: Edit or delete tasks](https://knowledge.hubspot.com/tasks/edit-or-delete-tasks)
+
+- [HubSpot developer docs: Task series API](https://developers.hubspot.com/docs/api-reference/latest/crm/activities/task-series/guide)
+
+- [HubSpot Community question: Recurring tasks?](https://community.hubspot.com/t/recurring-tasks/22824)
+
+---
+
+# Too many HubSpot email open notifications? Forwards, shared pixels, self-opens and how to turn them down
+
+URL: https://hubspot.samcbarth.com/articles/sales-email-open-notifications/
+Requires: All tiers. Permissions: Any user for personal notifications; Super Admin or account access to change account-wide tracking. Verified: 2026-12-02.
+
+Why one tracked sales email shows many opens: forwards keep the original pixel, CC and BCC share it, IP changes and self-opens. How to block self-opens and IP addresses and turn open notifications down.
+
+## Short answer
+
+HubSpot tracks a one-to-one email open with a tracking image (pixel). More opens than expected usually means one of four things: the email was forwarded (the forward keeps the original pixel, so opens are credited to the original recipient), it went to several recipients (CC and BCC share one pixel), the pixel loaded from changing IP addresses, or you opened it yourself from your sent folder. Block self-opens in the Chrome extension or Outlook add-in, block known IP addresses in your email integration settings, and turn off open notifications in Settings, Notifications, Email if you only want them in reports.
+
+## 1. How an open is counted
+
+A tracked email carries a small image. When the recipient's email client loads it, HubSpot records an open. That one mechanism explains most of the odd numbers:
+
+- Forwarded emails keep the original pixel and tracked links. HubSpot can't tell the email was forwarded, so an open or click by someone else may be credited to the original recipient. For privacy, HubSpot reports it as the original recipient opening the email again.
+
+- Several recipients, including CC and BCC, all get the same pixel. You may get an open notification without knowing which recipient opened it.
+
+- One person, many opens. If the image loads from several IP addresses, for example a server that changes the reader's IP, the notifications can look like several people opened the email.
+
+- Copy and paste. Pasting a previously sent tracked email into a new one can carry its tracking along and produce extra notifications.
+
+- A click without an open. If someone clicks a tracked link without loading the pixel, HubSpot may record an open as well.
+
+Opens can also be missed: plain-text emails, email clients that don't download images automatically, and corporate filters that strip images all stop the pixel loading.
+
+## 2. Tracking is an account setting
+
+Open Settings, Objects, Activities, Email Log & Track tab. Whether anyone can track opens and clicks is set here for the whole account (1). The setting below it (2) forces one default track setting for everyone using the HubSpot Sales extension:
+
+Turning off (1) stops tracking from the CRM, the conversations inbox, the email extensions and sequences.
+
+The same page shows HubSpot's consent notice. Open and click tracking may need the recipient's prior consent in some places, including parts of the EU, and leaving tracking on means you are responsible for checking:
+
+## 3. Stop self-open notifications
+
+- Gmail with the Chrome extension: opening a tracked email in your sent folder does not notify by default. If it does, update Chrome and the extension, check for a conflicting extension, make sure third-party cookies are not blocked, and clear cache and cookies.
+
+- Outlook desktop add-in (Windows): update the add-in and allow cookies. In Internet Options, Privacy, Advanced, select Accept for third-party cookies and tick Always allow session cookies. Without cookies you also get asked to log in every time Outlook opens.
+
+- Office 365 add-in: block your IP address instead (next section).
+
+## 4. Block IP addresses
+
+In your email integration settings you can block open and click notifications from specific IP addresses: your own office computers, colleagues who open your emails, or a specific person. Phones and many home connections use dynamic IP addresses that keep changing, so a block on them may not hold.
+
+## 5. Turn the notifications down
+
+Open Settings, Notifications and expand Email. Email click and Email open are separate rows, each with its own channels:
+
+These preferences apply only to you. Turning off open notifications does not stop tracking; opens still appear on the record timeline and in email reports.
+
+## 6. Reading the signal
+
+- A click is a stronger signal than an open, but only hyperlinked text is tracked. A bare URL like www.example.com typed as the link text is not.
+
+- Never-opened does not mean unread: images may simply be blocked. For marketing email opens and bot clicks, see marketing email deliverability and engagement.
+
+## Common questions
+
+### Why did one contact open my email eight times in an hour?
+
+Most often it was forwarded to colleagues, or the pixel loaded from several IP addresses. HubSpot can't tell a forward apart from the original recipient.
+
+### I get notified when I open my own sent email.
+
+Update the Chrome extension or Outlook add-in and allow cookies. On the Office 365 add-in, block your own IP address.
+
+### Can I turn off tracking for just one email?
+
+Yes. Untick tracking when you compose that email in the CRM, the extension or the add-in. The account setting only controls whether tracking is allowed at all.
+
+### Why didn't my test click register?
+
+Check the link text is descriptive words, not the bare URL. Clicking from your own browser with the extension active can also be filtered as a self-action.
+
+## Sources
+
+- [HubSpot Knowledge Base: Understand HubSpot email open and click tracking](https://knowledge.hubspot.com/connected-email/understand-hubspot-sales-email-open-and-click-tracking)
+
+- [HubSpot Knowledge Base: Block self-open email notifications](https://knowledge.hubspot.com/connected-email/block-self-open-notifications-with-the-hubspot-sales-outlook-add-in-or-chrome-extension)
+
+- [HubSpot Knowledge Base: Manage your HubSpot Sales extension settings](https://knowledge.hubspot.com/connected-email/manage-your-hubspot-sales-extension-settings)
+
+- [HubSpot Knowledge Base: Customize HubSpot Sales Office 365 add-in settings](https://knowledge.hubspot.com/connected-email/customize-your-hubspot-sales-office-365-add-in)
+
+---
+
+# HubSpot form dropdown options: add, hide or remove options, and why new property options don't show on your form
+
+URL: https://hubspot.samcbarth.com/articles/form-field-options/
+Requires: All tiers. Permissions: Edit access to forms; Edit property settings to change property options. Verified: 2026-12-02.
+
+Form dropdown, radio and checkbox options come from the property. Add the option to the property, then add it to each form. How to hide an option from all forms, remove it from one, or archive it.
+
+## Short answer
+
+Form dropdown, radio and checkbox options come from the property behind the field. To add an option, add it to the property first (Settings, Properties, the property, Field type), then open the form, click the field and use Add option to put it on that form. HubSpot's KB is explicit that property option changes don't sync to existing forms built in the current editor, which is why a new option "doesn't show up." To stop an option appearing in any form, turn off its In forms switch on the property. To remove it from one form only, delete it in that form's field options.
+
+## 1. Where the options come from
+
+In the form editor, click a field. The Edit field panel shows the property it is connected to (1) and the field type (2):
+
+Dropdown select, radio select and multiple checkboxes are all enumeration properties: a fixed list of options. Dropdown and radio store one value; multiple checkboxes store several. On a form, dropdown and radio behave the same and only look different.
+
+If you click a field in the preview and nothing happens, open the Contents panel on the left and click the field name there.
+
+## 2. The field options table
+
+Scroll down in Edit field to the options table:
+
+- Label is what visitors see. CRM Value is the internal value saved on the record, which is what workflows, lists and imports match on.
+
+- Drag an option by its handle to change the order on this form.
+
+- Hover an option and click the pencil to edit it, or the delete icon to remove it from this form.
+
+Below the table:
+
+In this demo portal, the editor panel shows the HubSpot default option "Legal & Compliance" as Legal &amp; Compliance, while the live preview on the right shows it correctly. Check your own form's preview before you publish if an option contains an ampersand.
+
+## 3. Add a new option
+
+- Go to Settings, Properties, hover the property and click Edit, then open the Field type tab.
+
+- Add the option, give it an internal value, and save. The internal value cannot be changed after you save.
+
+- Open the form, click the field, and at the bottom of the options table click Add option.
+
+- Tick the new option, click Add selected options, then Review and update to push the change to the live form.
+
+Add option only appears when the property has options that are not already on the form. If every option is already there, you will not see it.
+
+## 4. Hide, archive or delete an option
+
+- One form only: delete the option in that form's options table. The property and other forms keep it.
+
+- All forms, keep it on records: turn off In forms on the property.
+
+- Stop using it everywhere: archive it on the property. Archiving does not change records that already have the value, and reports and segments still show it. The With value column tells you how many records hold it before you decide.
+
+- Delete it from the property: select it and click Delete. Check With value first. Most default HubSpot properties and their options cannot be edited or deleted; this demo's Buying Role property shows a notice that only some options can be modified.
+
+To show or hide fields based on an earlier answer, see form settings and logic.
+
+## Common questions
+
+### I added an option to the property. Why isn't it on my form?
+
+Property option changes don't sync to existing forms in the current editor. Open the form, click the field, use Add option, and click Review and update.
+
+### Can I change a field from dropdown to checkboxes on one form?
+
+No. The field type comes from the property. Change the property's field type, or use a different property.
+
+### What happens to records that already have an option I archive?
+
+Nothing. They keep the value, and it still shows in reports and segments. It just can't be chosen going forward.
+
+## Sources
+
+- [HubSpot Knowledge Base: Edit form fields](https://knowledge.hubspot.com/forms/edit-form-fields)
+
+- [HubSpot Knowledge Base: Manage enumeration property options](https://knowledge.hubspot.com/properties/manage-enumeration-property-options)
+
+- [HubSpot Knowledge Base: Understand property field types](https://knowledge.hubspot.com/properties/property-field-types-in-hubspot)
+
+- [HubSpot Knowledge Base: Customize the layout of form fields](https://knowledge.hubspot.com/forms/customize-the-layout-of-your-form-fields)
+
+- [HubSpot Community question: New form builder not syncing dropdown options](https://community.hubspot.com/t/new-form-builder-not-syncing-dropdown-options/143896)
+
+---
+
+# HubSpot product library: create, import and manage products, and why line items do not update
+
+URL: https://hubspot.samcbarth.com/articles/hubspot-products-library/
+Requires: All tiers. Tiered pricing needs a Revenue Hub subscription.. Permissions: View, Edit or Delete permissions for products, or Super Admin. Verified: 2026-12-02.
+
+Create or import products in HubSpot, set billing frequency and unit cost, deactivate products you no longer sell, and why changing a product does not update line items already on deals.
+
+## Short answer
+
+The product library lives at CRM, Products. Click Add products, then Create a product or Import. A product needs a name and a unit price; SKU, description, billing frequency and unit cost are optional. When you add a product to a deal, quote, invoice, payment link, contract or subscription, HubSpot copies it into a line item with its own record ID. Editing the product later does not change line items that already exist. Tiered pricing needs a Revenue Hub subscription, and tier-priced products can now be imported through Breeze Assistant.
+
+## 1. The Products page
+
+Open [Products](https://app.hubspot.com/l/contacts/objects/0-7/views/all/list). If More is in your top menu, it is under More, CRM, Products.
+
+It works like any other index page: sort by a column header, filter with Advanced filters, and save views. To change one property on many products at once, select their checkboxes and click Edit above the table.
+
+## 2. Create a product
+
+Add products (1) opens two choices (2):
+
+Create a product opens the product builder:
+
+- Name is the only required field in this section. Use the SKU if two products share a similar name; it is also the best column for matching products in an import.
+
+- The description is copied into line items on deals and quotes, so write it for the buyer.
+
+- Billing frequency is One-time by default. A recurring frequency turns the line item into a subscription when someone buys it through a quote or payment link.
+
+- Edit this form (top left) controls which properties show on the creation form.
+
+Scroll down for pricing:
+
+This demo portal shows flat-rate pricing only. With Revenue Hub, the same section offers tiered pricing: volume, graduated and stair-step. You need a Revenue Hub seat to add a tier-priced product to a quote.
+
+## 3. Import products
+
+Import runs through Breeze Assistant. It checks your file and asks for anything missing before it imports. HubSpot recommends these columns:
+
+- Product name, SKU, price and currency, description.
+
+- Price book, if your account uses price books.
+
+- Billing frequency and term, for recurring products.
+
+- For tiered pricing: the pricing model, the quantity range and the price for each tier. Repeat the same SKU on each tier row, for example one row for 0 to 9 units, one for 10 to 49, one for 50 and up.
+
+Importing over existing products updates the library only. Line items already on deals keep their old values (see section 5).
+
+## 4. Edit, clone, deactivate or delete
+
+Click a product name to open its preview, then click Actions:
+
+- Deactivate hides the product from deals, invoices, payment links, quotes and subscriptions. It stays available in reporting and marketing emails. Use this for a product you no longer sell.
+
+- Clone is the fast way to make a variant with a different price or term.
+
+- Permissions are split: viewing, editing (including deactivating) and deleting products each need their own product permission, or Super Admin.
+
+## 5. From product to line item
+
+This is the part that surprises people. Adding a product to a deal creates a line item, a separate record with its own ID. From then on the line item is not connected to the product.
+
+- Change a product's price, name or description and existing line items stay as they were. New line items use the new values.
+
+- To update open deals, edit their line items, or have a developer use the line items API to update them in bulk.
+
+- Custom line items (added without a product) also get their own record ID and belong to that one record.
+
+- If your default deal amount is set to TCV, ACV, ARR or MRR, line items drive the deal's Amount. See the default deal amount setting.
+
+For different prices by region or partner, use price books instead of duplicate products.
+
+## Common questions
+
+### I changed a product's price. Why do my open deals still show the old price?
+
+Line items are copies made when the product was added. Edit the line items on each deal, or update them through the API.
+
+### Will importing my product library overwrite line items on existing deals?
+
+No. The import updates products. Line items already on deals keep their values.
+
+### Can I import line items onto deals by product record ID?
+
+No. A line items import expects line item record IDs, not product IDs. Import the deals first, then import line items with the deal record IDs, or add products to deals in the UI.
+
+### Two products have almost the same name. How do reps pick the right one?
+
+Community users report the product picker on deals and quotes shows the name and price but not the SKU. A common workaround is to put the variant or SKU in the product name, and to deactivate products you no longer sell.
+
+## Sources
+
+- [HubSpot Knowledge Base: Create and manage products](https://knowledge.hubspot.com/products/create-and-manage-products)
+
+- [HubSpot Knowledge Base: Use line items](https://knowledge.hubspot.com/products/edit-products-and-terms-in-the-line-items-editor)
+
+- [HubSpot Community question: Will importing product library overwrite existing line item](https://community.hubspot.com/t5/128172-RevOps-Discussions/Will-importing-product-library-overwrite-existing-line-item/m-p/1144901)
+
+- [HubSpot Community idea: Update line item prices when products are updated](https://community.hubspot.com/t/the-ability-to-update-line-items-prices-when-products-are-updated/16478)
+
+- [HubSpot Community question: Use existing product library for line item import on deals](https://community.hubspot.com/t5/CRM/Use-existing-Product-Library-for-Line-Item-Import-on-Deals/m-p/1084736)
+
+---
+
 # HubSpot account security: locked out of two-factor, passkeys, login sessions, the audit log and user connection audits
 
 URL: https://hubspot.samcbarth.com/articles/locked-out-two-factor-reset/

@@ -2,7 +2,7 @@
 <html lang="en" data-base="../../">
 <head>
 <!--#head-->
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Sam Barth">
@@ -14,16 +14,16 @@
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and the date the steps were last verified in a live portal.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
 <!--/head-->
-<title>Too many email open notifications? Forwarding, copies and self-opens - HubSpot Field Notes</title>
-<meta name="description" content="Why HubSpot Sales open notifications can fire more than expected, how self-opens are handled, and how to test click tracking properly.">
+<title>Too many HubSpot email open notifications? Forwards, shared pixels, self-opens and how to turn them down - HubSpot Field Notes</title>
+<meta name="description" content="Why one tracked sales email shows many opens: forwards keep the original pixel, CC and BCC share it, IP changes and self-opens. How to block self-opens and IP addresses and turn open notifications down.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/sales-email-open-notifications/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/sales-email-open-notifications/">
-<meta property="og:title" content="Too many email open notifications? Forwarding, copies and self-opens">
-<meta property="og:description" content="Why HubSpot Sales open notifications can fire more than expected, how self-opens are handled, and how to test click tracking properly.">
+<meta property="og:title" content="Too many HubSpot email open notifications? Forwards, shared pixels, self-opens and how to turn them down">
+<meta property="og:description" content="Why one tracked sales email shows many opens: forwards keep the original pixel, CC and BCC share it, IP changes and self-opens. How to block self-opens and IP addresses and turn open notifications down.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/sales-email-open-notifications/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-12-02">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -31,33 +31,34 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Too many email open notifications? Forwarding, copies and self-opens",
-      "description": "Why HubSpot Sales open notifications can fire more than expected, how self-opens are handled, and how to test click tracking properly.",
+      "headline": "Too many HubSpot email open notifications? Forwards, shared pixels, self-opens and how to turn them down",
+      "description": "Why one tracked sales email shows many opens: forwards keep the original pixel, CC and BCC share it, IP changes and self-opens. How to block self-opens and IP addresses and turn open notifications down.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
-      "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
-      "publisher": { "@type": "Person", "name": "Sam Barth" },
+      "dateModified": "2026-12-02",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/sales-email-open-notifications/og.png",
       "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/sales-email-open-notifications/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
       "proficiencyLevel": "Beginner",
       "about": "HubSpot"
     },
     {
       "@type": "HowTo",
-      "name": "Too many email open notifications? Forwarding, copies and self-opens",
-      "totalTime": "PT3M",
+      "name": "Too many HubSpot email open notifications? Forwards, shared pixels, self-opens and how to turn them down",
+      "totalTime": "PT6M",
       "step": [
-        {"@type": "HowToStep", "name": "Check forwarding", "text": "Many opens from one email often means it was forwarded."},
-        {"@type": "HowToStep", "name": "Avoid copy-paste", "text": "Pasting a previously sent email can cause extra opens."},
-        {"@type": "HowToStep", "name": "Block self-opens", "text": "Set up self-open blocking for your add-in or extension."},
-        {"@type": "HowToStep", "name": "Test clicks properly", "text": "Click from a browser without the extension installed."}
+        {"@type": "HowToStep", "name": "Understand the pixel", "text": "Opens are recorded when the tracking image loads, so forwards and shared recipients inflate counts."},
+        {"@type": "HowToStep", "name": "Check account tracking", "text": "Settings, Objects, Activities, Email Log and Track."},
+        {"@type": "HowToStep", "name": "Block self-opens", "text": "Update the Chrome extension or Outlook add-in and allow cookies, or block your IP address."},
+        {"@type": "HowToStep", "name": "Adjust notifications", "text": "Settings, Notifications, Email: change the Email open and Email click rows."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Too many email open notifications? Forwarding, copies and self-opens", "item": "https://hubspot.samcbarth.com/articles/sales-email-open-notifications/" }
+        { "@type": "ListItem", "position": 2, "name": "Too many HubSpot email open notifications? Forwards, shared pixels, self-opens and how to turn them down", "item": "https://hubspot.samcbarth.com/articles/sales-email-open-notifications/" }
       ]
     }
   ]
@@ -88,14 +89,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Email">Email</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Gotcha</span><span class="badge">Sales Hub</span></div>
-      <h1>Too many email open notifications? Forwarding, copies and self-opens</h1>
-      <p class="dek">An open notification is a signal, not proof the person read it.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Gotcha</span><span class="badge">Sales Hub</span></div>
+      <h1>Too many HubSpot email open notifications? Forwards, shared pixels, self-opens and how to turn them down</h1>
+      <p class="dek">How HubSpot counts a one-to-one email open, the account setting that controls tracking, and the fixes for self-open and repeat-open notifications.</p>
       <dl class="facts">
         <div class="fact"><dt>Subscription</dt><dd>All tiers</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Any user</dd></div>
-        <div class="fact"><dt>Time</dt><dd>3 min &middot; Beginner</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Any user for personal notifications; Super Admin or account access to change account-wide tracking</dd></div>
+        <div class="fact"><dt>Time</dt><dd>6 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-02">December 2, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -103,26 +104,66 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>HubSpot's KB says more open notifications than expected usually means the email was <strong>forwarded</strong> or you <strong>copied and pasted a previously sent email</strong>. Opening your own tracked email from Gmail's sent folder does not notify by default with the Chrome extension; Outlook and Office 365 users can block self-opens. To test link tracking, click from a browser and client without the extension, or the click may be suppressed.</p>
+          <p>HubSpot tracks a one-to-one email open with a tracking image (pixel). More opens than expected usually means one of four things: the email was <strong>forwarded</strong> (the forward keeps the original pixel, so opens are credited to the original recipient), it went to <strong>several recipients</strong> (CC and BCC share one pixel), the pixel loaded from <strong>changing IP addresses</strong>, or you opened it yourself from your <strong>sent folder</strong>. Block self-opens in the Chrome extension or Outlook add-in, block known IP addresses in your email integration settings, and turn off open notifications in <strong>Settings, Notifications, Email</strong> if you only want them in reports.</p>
         </div>
 
-        <h2>1. Consent comes first</h2>
-        <p>Tracking settings in my demo portal show HubSpot's notice that open and click tracking may need recipient consent in some places.</p>
-        <figure class="shot"><a href="logsettings.webp"><img src="logsettings.webp" alt="Email log and track settings with a Confirm consent before tracking emails notice" width="495" height="780" loading="lazy"></a><figcaption>The tracking consent notice (1).</figcaption></figure>
-        <h2>2. Reading the signal</h2>
+        <h2>1. How an open is counted</h2>
+        <p>A tracked email carries a small image. When the recipient's email client loads it, HubSpot records an open. That one mechanism explains most of the odd numbers:</p>
         <ul>
-          <li>One open: may be a preview pane or image proxy.</li>
-          <li>Many opens from one email: likely forwarded internally.</li>
+          <li><strong>Forwarded emails</strong> keep the original pixel and tracked links. HubSpot can't tell the email was forwarded, so an open or click by someone else may be credited to the original recipient. For privacy, HubSpot reports it as the original recipient opening the email again.</li>
+          <li><strong>Several recipients</strong>, including CC and BCC, all get the same pixel. You may get an open notification without knowing which recipient opened it.</li>
+          <li><strong>One person, many opens.</strong> If the image loads from several IP addresses, for example a server that changes the reader's IP, the notifications can look like several people opened the email.</li>
+          <li><strong>Copy and paste.</strong> Pasting a previously sent tracked email into a new one can carry its tracking along and produce extra notifications.</li>
+          <li><strong>A click without an open.</strong> If someone clicks a tracked link without loading the pixel, HubSpot may record an open as well.</li>
         </ul>
-        <h2>3. Related</h2>
-        <p><a href="../never-log-list/">Email tracking consent</a> and <a href="../never-opened-email-stat/">the never-opened stat</a>.</p>
+        <p>Opens can also be <strong>missed</strong>: plain-text emails, email clients that don't download images automatically, and corporate filters that strip images all stop the pixel loading.</p>
+
+        <h2>2. Tracking is an account setting</h2>
+        <p>Open <strong>Settings, Objects, Activities</strong>, <strong>Email Log &amp; Track</strong> tab. Whether anyone can track opens and clicks is set here for the whole account (1). The setting below it (2) forces one default track setting for everyone using the HubSpot Sales extension:</p>
+        <figure class="shot"><a href="track.webp"><img src="track.webp" alt="Email log and track settings with Allow all users to track emails checked and Apply Default Track setting for all users unchecked" width="586" height="250" loading="lazy"></a><figcaption>Account-wide tracking (1) and the default track setting for extension users (2).</figcaption></figure>
+        <p>Turning off (1) stops tracking from the CRM, the conversations inbox, the email extensions and sequences.</p>
+        <p>The same page shows HubSpot's consent notice. Open and click tracking may need the recipient's prior consent in some places, including parts of the EU, and leaving tracking on means you are responsible for checking:</p>
+        <figure class="shot"><a href="logsettings.webp"><img src="logsettings.webp" alt="Email log and track settings showing the Confirm consent before tracking emails notice" width="495" height="780" loading="lazy"></a><figcaption>The tracking consent notice (1).</figcaption></figure>
+
+        <h2>3. Stop self-open notifications</h2>
+        <ul>
+          <li><strong>Gmail with the Chrome extension:</strong> opening a tracked email in your sent folder does not notify by default. If it does, update Chrome and the extension, check for a conflicting extension, make sure third-party cookies are not blocked, and clear cache and cookies.</li>
+          <li><strong>Outlook desktop add-in (Windows):</strong> update the add-in and allow cookies. In <strong>Internet Options, Privacy, Advanced</strong>, select <strong>Accept</strong> for third-party cookies and tick <strong>Always allow session cookies</strong>. Without cookies you also get asked to log in every time Outlook opens.</li>
+          <li><strong>Office 365 add-in:</strong> block your IP address instead (next section).</li>
+        </ul>
+
+        <h2>4. Block IP addresses</h2>
+        <p>In your email integration settings you can block open and click notifications from specific IP addresses: your own office computers, colleagues who open your emails, or a specific person. Phones and many home connections use dynamic IP addresses that keep changing, so a block on them may not hold.</p>
+
+        <h2>5. Turn the notifications down</h2>
+        <p>Open <strong>Settings, Notifications</strong> and expand <strong>Email</strong>. Email click and Email open are separate rows, each with its own channels:</p>
+        <figure class="shot"><a href="notify.webp"><img src="notify.webp" alt="Notification preferences with the Email topic expanded showing Email click and Email open rows" width="586" height="362" loading="lazy"></a><figcaption>Channel columns (1), the Email click row (2) and the Email open row (3). In this demo both are set to the bell only.</figcaption></figure>
+        <p>These preferences apply only to you. Turning off open notifications does not stop tracking; opens still appear on the record timeline and in email reports.</p>
+
+        <h2>6. Reading the signal</h2>
+        <ul>
+          <li>A click is a stronger signal than an open, but only hyperlinked text is tracked. A bare URL like www.example.com typed as the link text is not.</li>
+          <li>Never-opened does not mean unread: images may simply be blocked. For marketing email opens and bot clicks, see <a href="../resend-email-to-unengaged/">marketing email deliverability and engagement</a>.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>Why did one contact open my email eight times in an hour?</h3>
+        <p>Most often it was forwarded to colleagues, or the pixel loaded from several IP addresses. HubSpot can't tell a forward apart from the original recipient.</p>
+        <h3>I get notified when I open my own sent email.</h3>
+        <p>Update the Chrome extension or Outlook add-in and allow cookies. On the Office 365 add-in, block your own IP address.</p>
+        <h3>Can I turn off tracking for just one email?</h3>
+        <p>Yes. Untick tracking when you compose that email in the CRM, the extension or the add-in. The account setting only controls whether tracking is allowed at all.</p>
+        <h3>Why didn't my test click register?</h3>
+        <p>Check the link text is descriptive words, not the bare URL. Clicking from your own browser with the extension active can also be filtered as a self-action.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
-          <li><a href="https://knowledge.hubspot.com/connected-email/understand-hubspot-sales-email-open-and-click-tracking">HubSpot Knowledge Base: Understand HubSpot Sales email open and click tracking</a></li>
+          <li><a href="https://knowledge.hubspot.com/connected-email/understand-hubspot-sales-email-open-and-click-tracking">HubSpot Knowledge Base: Understand HubSpot email open and click tracking</a></li>
           <li><a href="https://knowledge.hubspot.com/connected-email/block-self-open-notifications-with-the-hubspot-sales-outlook-add-in-or-chrome-extension">HubSpot Knowledge Base: Block self-open email notifications</a></li>
+          <li><a href="https://knowledge.hubspot.com/connected-email/manage-your-hubspot-sales-extension-settings">HubSpot Knowledge Base: Manage your HubSpot Sales extension settings</a></li>
+          <li><a href="https://knowledge.hubspot.com/connected-email/customize-your-hubspot-sales-office-365-add-in">HubSpot Knowledge Base: Customize HubSpot Sales Office 365 add-in settings</a></li>
         </ul>
 
         <div class="vote" data-vote></div>

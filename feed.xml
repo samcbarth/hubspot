@@ -345,6 +345,16 @@
     <category>Activities</category>
   </item>
   <item>
+    <title>Too many HubSpot email open notifications? Forwards, shared pixels, self-opens and how to turn them down</title>
+    <link>https://hubspot.samcbarth.com/articles/sales-email-open-notifications/</link>
+    <guid>https://hubspot.samcbarth.com/articles/sales-email-open-notifications/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>Why one tracked sales email shows many opens: forwards keep the original pixel, CC and BCC share it, IP changes and self-opens. How to block self-opens and IP addresses and turn open notifications down.</description>
+    <category>Sales Hub</category>
+    <category>Email</category>
+    <category>Notifications</category>
+  </item>
+  <item>
     <title>Call recording in HubSpot is on by default: consent and exemptions</title>
     <link>https://hubspot.samcbarth.com/articles/call-recording-consent/</link>
     <guid>https://hubspot.samcbarth.com/articles/call-recording-consent/</guid>
@@ -544,6 +554,15 @@
     <category>Apps</category>
   </item>
   <item>
+    <title>HubSpot recurring tasks: set a task to repeat, when the next one appears, and how to delete the whole series</title>
+    <link>https://hubspot.samcbarth.com/articles/recurring-tasks/</link>
+    <guid>https://hubspot.samcbarth.com/articles/recurring-tasks/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>Tick Set to repeat on a HubSpot task to repeat it every N days, weeks, months or years. The next task appears when the current one is completed, deleted or overdue, and deleting needs the all future tasks option.</description>
+    <category>Sales Hub</category>
+    <category>Tasks</category>
+  </item>
+  <item>
     <title>Set your default dashboard</title>
     <link>https://hubspot.samcbarth.com/articles/set-default-dashboard/</link>
     <guid>https://hubspot.samcbarth.com/articles/set-default-dashboard/</guid>
@@ -712,6 +731,16 @@
     <description>How HubSpot NPS surveys are sent by email or web page, why recipients don&#39;t need to be marketing contacts, and where the automation lives.</description>
     <category>Service Hub</category>
     <category>Surveys</category>
+  </item>
+  <item>
+    <title>HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options</title>
+    <link>https://hubspot.samcbarth.com/articles/ticket-categories/</link>
+    <guid>https://hubspot.samcbarth.com/articles/ticket-categories/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>Edit HubSpot&#39;s ticket Category options, turn on AI Category identification in Help Desk settings, and build sub-categories with a custom property and conditional options controlled by Category.</description>
+    <category>Service Hub</category>
+    <category>Tickets</category>
+    <category>Properties</category>
   </item>
   <item>
     <title>HubSpot&#39;s customer agent: what it answers and when it hands off</title>
@@ -933,6 +962,16 @@
     <description>Seats vs permissions, what View-Only, Core, Sales and Service seats include, permission sets, Super Admin rules, logging in as another user, removing or deleting users, and SCIM provisioning.</description>
     <category>Smart CRM</category>
     <category>Users</category>
+  </item>
+  <item>
+    <title>HubSpot form dropdown options: add, hide or remove options, and why new property options don&#39;t show on your form</title>
+    <link>https://hubspot.samcbarth.com/articles/form-field-options/</link>
+    <guid>https://hubspot.samcbarth.com/articles/form-field-options/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>Form dropdown, radio and checkbox options come from the property. Add the option to the property, then add it to each form. How to hide an option from all forms, remove it from one, or archive it.</description>
+    <category>Marketing Hub</category>
+    <category>Forms</category>
+    <category>Properties</category>
   </item>
   <item>
     <title>HubSpot with Microsoft Teams, SharePoint and OneDrive: admin vs user install, user mapping and file cards</title>
@@ -1188,6 +1227,16 @@
     <category>Service Hub</category>
     <category>Tickets</category>
     <category>Pipelines</category>
+  </item>
+  <item>
+    <title>HubSpot product library: create, import and manage products, and why line items do not update</title>
+    <link>https://hubspot.samcbarth.com/articles/hubspot-products-library/</link>
+    <guid>https://hubspot.samcbarth.com/articles/hubspot-products-library/</guid>
+    <pubDate>Sat, 03 Oct 2026 12:00:00 GMT</pubDate>
+    <description>Create or import products in HubSpot, set billing frequency and unit cost, deactivate products you no longer sell, and why changing a product does not update line items already on deals.</description>
+    <category>Sales Hub</category>
+    <category>Products</category>
+    <category>Deals</category>
   </item>
   <item>
     <title>HubSpot account settings: time zone, fiscal year, betas, notifications, multi-account, and cancelling or deleting</title>

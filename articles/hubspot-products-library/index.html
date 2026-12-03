@@ -2,7 +2,7 @@
 <html lang="en" data-base="../../">
 <head>
 <!--#head-->
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Sam Barth">
@@ -14,16 +14,16 @@
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and the date the steps were last verified in a live portal.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
 <!--/head-->
-<title>The HubSpot product library: create or import products for deals and quotes - HubSpot Field Notes</title>
-<meta name="description" content="The HubSpot Products index page: creating or importing products, product status, pricing models, and how products become line items on deals and quotes.">
+<title>HubSpot product library: create, import and manage products, and why line items do not update - HubSpot Field Notes</title>
+<meta name="description" content="Create or import products in HubSpot, set billing frequency and unit cost, deactivate products you no longer sell, and why changing a product does not update line items already on deals.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/hubspot-products-library/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/hubspot-products-library/">
-<meta property="og:title" content="The HubSpot product library: create or import products for deals and quotes">
-<meta property="og:description" content="The HubSpot Products index page: creating or importing products, product status, pricing models, and how products become line items on deals and quotes.">
+<meta property="og:title" content="HubSpot product library: create, import and manage products, and why line items do not update">
+<meta property="og:description" content="Create or import products in HubSpot, set billing frequency and unit cost, deactivate products you no longer sell, and why changing a product does not update line items already on deals.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/hubspot-products-library/og.png">
 <meta property="article:published_time" content="2026-10-03">
-<meta property="article:modified_time" content="2026-10-03">
+<meta property="article:modified_time" content="2026-12-02">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -31,33 +31,35 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "The HubSpot product library: create or import products for deals and quotes",
-      "description": "The HubSpot Products index page: creating or importing products, product status, pricing models, and how products become line items on deals and quotes.",
+      "headline": "HubSpot product library: create, import and manage products, and why line items do not update",
+      "description": "Create or import products in HubSpot, set billing frequency and unit cost, deactivate products you no longer sell, and why changing a product does not update line items already on deals.",
       "datePublished": "2026-10-03",
-      "dateModified": "2026-10-03",
-      "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
-      "publisher": { "@type": "Person", "name": "Sam Barth" },
+      "dateModified": "2026-12-02",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/hubspot-products-library/og.png",
       "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/hubspot-products-library/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
       "proficiencyLevel": "Beginner",
       "about": "HubSpot"
     },
     {
       "@type": "HowTo",
-      "name": "Add products to the HubSpot product library",
-      "totalTime": "PT5M",
+      "name": "HubSpot product library: create, import and manage products, and why line items do not update",
+      "totalTime": "PT7M",
       "step": [
         {"@type": "HowToStep", "name": "Open Products", "text": "Go to CRM, Products."},
-        {"@type": "HowToStep", "name": "Add products", "text": "Click Add products and choose Create a product or Import."},
-        {"@type": "HowToStep", "name": "Set pricing", "text": "Enter the price, or set tiered pricing if your seat allows."},
-        {"@type": "HowToStep", "name": "Use on deals", "text": "Add the product as a line item on a deal or quote."}
+        {"@type": "HowToStep", "name": "Create or import", "text": "Click Add products, then Create a product or Import."},
+        {"@type": "HowToStep", "name": "Fill the product", "text": "Enter a name and unit price; add SKU, description, billing frequency and unit cost as needed."},
+        {"@type": "HowToStep", "name": "Manage", "text": "Open a product and use Actions to edit, clone, deactivate or delete it."},
+        {"@type": "HowToStep", "name": "Update open deals", "text": "Edit existing line items, because product changes do not update them."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "The HubSpot product library: create or import products for deals and quotes", "item": "https://hubspot.samcbarth.com/articles/hubspot-products-library/" }
+        { "@type": "ListItem", "position": 2, "name": "HubSpot product library: create, import and manage products, and why line items do not update", "item": "https://hubspot.samcbarth.com/articles/hubspot-products-library/" }
       ]
     }
   ]
@@ -88,14 +90,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Products">Products</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">How to</span><span class="badge">Sales Hub</span></div>
-      <h1>The HubSpot product library: create or import products for deals and quotes</h1>
-      <p class="dek">Line items on a deal start as products. Keeping the library tidy keeps deal amounts honest.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Sales Hub</span></div>
+      <h1>HubSpot product library: create, import and manage products, and why line items do not update</h1>
+      <p class="dek">Where the product library lives, what each field does, how importing works now that tiered products can be imported, and the line item behavior that catches people out.</p>
       <dl class="facts">
-        <div class="fact"><dt>Subscription</dt><dd>All tiers; tiered pricing needs a Revenue Hub seat</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Super Admin or Edit permissions for products</dd></div>
-        <div class="fact"><dt>Time</dt><dd>5 min &middot; Beginner</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-03">October 3, 2026</time></dd></div>
+        <div class="fact"><dt>Subscription</dt><dd>All tiers. Tiered pricing needs a Revenue Hub subscription.</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>View, Edit or Delete permissions for products, or Super Admin</dd></div>
+        <div class="fact"><dt>Time</dt><dd>7 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-02">December 2, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -103,32 +105,77 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>The product library is at <span class="ui">CRM</span>, <span class="ui">Products</span>. <strong>Add products</strong> offers <em>Create a product</em> or <em>Import</em>. HubSpot says products can be flat rate or tiered, tier priced products cannot be imported, and a product added to a deal, quote, or invoice becomes a line item specific to that record. My demo has two active products. Line items drive the deal amount if your default amount is TCV, ACV, ARR, or MRR.</p>
+          <p>The product library lives at <strong>CRM, Products</strong>. Click <strong>Add products</strong>, then <strong>Create a product</strong> or <strong>Import</strong>. A product needs a name and a unit price; SKU, description, billing frequency and unit cost are optional. When you add a product to a deal, quote, invoice, payment link, contract or subscription, HubSpot copies it into a <strong>line item</strong> with its own record ID. Editing the product later does not change line items that already exist. Tiered pricing needs a Revenue Hub subscription, and tier-priced products can now be imported through Breeze Assistant.</p>
         </div>
 
         <h2>1. The Products page</h2>
-        <p>Open <a class="hs-link" data-hs="/contacts/{portalId}/objects/0-7/views/all/list" href="https://app.hubspot.com/l/contacts/objects/0-7/views/all/list"><span class="ui">Products</span></a>.</p>
-        <figure class="shot"><a href="products.webp"><img src="products.webp" alt="Products index page with the Add products menu, the quick filters, and the table columns highlighted" width="800" height="553" loading="lazy"></a><figcaption>Add products menu (1), quick filters (2), and columns (3).</figcaption></figure>
+        <p>Open <a class="hs-link" data-hs="/contacts/{portalId}/objects/0-7/views/all/list" href="https://app.hubspot.com/l/contacts/objects/0-7/views/all/list"><span class="ui">Products</span></a>. If <strong>More</strong> is in your top menu, it is under <strong>More, CRM, Products</strong>.</p>
+        <figure class="shot"><a href="products.webp"><img src="products.webp" alt="Products index page with the Add products menu, the quick filters, and the table columns highlighted" width="800" height="553" loading="lazy"></a><figcaption>Add products (1), the Status and Create date filters (2), and the Name, Status, SKU and Unit price columns (3).</figcaption></figure>
+        <p>It works like any other index page: sort by a column header, filter with <strong>Advanced filters</strong>, and save views. To change one property on many products at once, select their checkboxes and click <strong>Edit</strong> above the table.</p>
+
+        <h2>2. Create a product</h2>
+        <p><strong>Add products</strong> (1) opens two choices (2):</p>
+        <figure class="shot"><a href="menu.webp"><img src="menu.webp" alt="Add products button open with Create a product and Import options" width="750" height="214" loading="lazy"></a><figcaption>Add products (1) and its two options (2).</figcaption></figure>
+        <p><strong>Create a product</strong> opens the product builder:</p>
+        <figure class="shot"><a href="builder.webp"><img src="builder.webp" alt="Create product form with Name, SKU, Product description, Product type and Billing frequency fields" width="800" height="528" loading="lazy"></a><figcaption>Name and SKU (1), description (2), product type (3) and billing frequency (4).</figcaption></figure>
         <ul>
-          <li><strong>Add products:</strong> Create a product, or Import.</li>
-          <li><strong>Quick filters:</strong> Status and Create date.</li>
-          <li><strong>Columns:</strong> Name, Status, SKU, Unit price.</li>
+          <li><strong>Name</strong> is the only required field in this section. Use the <strong>SKU</strong> if two products share a similar name; it is also the best column for matching products in an import.</li>
+          <li>The <strong>description</strong> is copied into line items on deals and quotes, so write it for the buyer.</li>
+          <li><strong>Billing frequency</strong> is One-time by default. A recurring frequency turns the line item into a subscription when someone buys it through a quote or payment link.</li>
+          <li><strong>Edit this form</strong> (top left) controls which properties show on the creation form.</li>
+        </ul>
+        <p>Scroll down for pricing:</p>
+        <figure class="shot"><a href="pricing.webp"><img src="pricing.webp" alt="Pricing configuration section with Unit price, Unit cost and Margin fields" width="800" height="360" loading="lazy"></a><figcaption>Billing frequency (1), Unit price (2), Unit cost (3), and Margin (4), which HubSpot calculates.</figcaption></figure>
+        <p>This demo portal shows flat-rate pricing only. With Revenue Hub, the same section offers tiered pricing: volume, graduated and stair-step. You need a Revenue Hub seat to add a tier-priced product to a quote.</p>
+
+        <h2>3. Import products</h2>
+        <p><strong>Import</strong> runs through Breeze Assistant. It checks your file and asks for anything missing before it imports. HubSpot recommends these columns:</p>
+        <ul>
+          <li>Product name, SKU, price and currency, description.</li>
+          <li>Price book, if your account uses price books.</li>
+          <li>Billing frequency and term, for recurring products.</li>
+          <li>For tiered pricing: the pricing model, the quantity range and the price for each tier. Repeat the same SKU on each tier row, for example one row for 0 to 9 units, one for 10 to 49, one for 50 and up.</li>
+        </ul>
+        <p>Importing over existing products updates the library only. Line items already on deals keep their old values (see section 5).</p>
+
+        <h2>4. Edit, clone, deactivate or delete</h2>
+        <p>Click a product name to open its preview, then click <strong>Actions</strong>:</p>
+        <figure class="shot"><a href="actions.webp"><img src="actions.webp" alt="Product preview panel with the Actions menu open showing Edit, Clone, Deactivate, View all properties and Delete" width="750" height="492" loading="lazy"></a><figcaption>Edit and Clone (1), Deactivate (2) and Delete (3).</figcaption></figure>
+        <ul>
+          <li><strong>Deactivate</strong> hides the product from deals, invoices, payment links, quotes and subscriptions. It stays available in reporting and marketing emails. Use this for a product you no longer sell.</li>
+          <li><strong>Clone</strong> is the fast way to make a variant with a different price or term.</li>
+          <li>Permissions are split: viewing, editing (including deactivating) and deleting products each need their own product permission, or Super Admin.</li>
         </ul>
 
-        <h2>2. From product to line item</h2>
+        <h2>5. From product to line item</h2>
+        <p>This is the part that surprises people. Adding a product to a deal creates a <strong>line item</strong>, a separate record with its own ID. From then on the line item is not connected to the product.</p>
         <ul>
-          <li>Adding a product to a deal, quote, invoice, or contract creates a line item with its own record ID. Changing the product later does not rewrite past line items.</li>
-          <li>Tier priced products need a Revenue Hub seat and cannot be imported.</li>
-          <li>HubSpot also supports price books for different pricing, such as partner or regional.</li>
+          <li>Change a product's price, name or description and existing line items stay as they were. New line items use the new values.</li>
+          <li>To update open deals, edit their line items, or have a developer use the line items API to update them in bulk.</li>
+          <li>Custom line items (added without a product) also get their own record ID and belong to that one record.</li>
+          <li>If your default deal amount is set to TCV, ACV, ARR or MRR, line items drive the deal's Amount. See <a href="../deal-default-amount-and-close-date/">the default deal amount setting</a>.</li>
         </ul>
-        <p>How line items affect the Amount depends on <a href="../deal-default-amount-and-close-date/">the default deal amount setting</a>.</p>
+        <p>For different prices by region or partner, use <a href="../price-books/">price books</a> instead of duplicate products.</p>
+
+        <h2>Common questions</h2>
+        <h3>I changed a product's price. Why do my open deals still show the old price?</h3>
+        <p>Line items are copies made when the product was added. Edit the line items on each deal, or update them through the API.</p>
+        <h3>Will importing my product library overwrite line items on existing deals?</h3>
+        <p>No. The import updates products. Line items already on deals keep their values.</p>
+        <h3>Can I import line items onto deals by product record ID?</h3>
+        <p>No. A line items import expects line item record IDs, not product IDs. Import the deals first, then import line items with the deal record IDs, or add products to deals in the UI.</p>
+        <h3>Two products have almost the same name. How do reps pick the right one?</h3>
+        <p>Community users report the product picker on deals and quotes shows the name and price but not the SKU. A common workaround is to put the variant or SKU in the product name, and to deactivate products you no longer sell.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
           <li><a href="https://knowledge.hubspot.com/products/create-and-manage-products">HubSpot Knowledge Base: Create and manage products</a></li>
           <li><a href="https://knowledge.hubspot.com/products/edit-products-and-terms-in-the-line-items-editor">HubSpot Knowledge Base: Use line items</a></li>
+          <li><a href="https://community.hubspot.com/t5/128172-RevOps-Discussions/Will-importing-product-library-overwrite-existing-line-item/m-p/1144901">HubSpot Community question: Will importing product library overwrite existing line item</a></li>
+          <li><a href="https://community.hubspot.com/t/the-ability-to-update-line-items-prices-when-products-are-updated/16478">HubSpot Community idea: Update line item prices when products are updated</a></li>
+          <li><a href="https://community.hubspot.com/t5/CRM/Use-existing-Product-Library-for-Line-Item-Import-on-Deals/m-p/1084736">HubSpot Community question: Use existing product library for line item import on deals</a></li>
         </ul>
 
         <div class="vote" data-vote></div>

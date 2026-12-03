@@ -2,7 +2,7 @@
 <html lang="en" data-base="../../">
 <head>
 <!--#head-->
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Sam Barth">
@@ -14,16 +14,16 @@
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and the date the steps were last verified in a live portal.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
 <!--/head-->
-<title>Ticket categories and sub-categories - HubSpot Field Notes</title>
-<meta name="description" content="How HubSpot's default ticket Category property works, its Enterprise requirement, and using property options for sub-categories.">
+<title>HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options - HubSpot Field Notes</title>
+<meta name="description" content="Edit HubSpot&#x27;s ticket Category options, turn on AI Category identification in Help Desk settings, and build sub-categories with a custom property and conditional options controlled by Category.">
 <link rel="canonical" href="https://hubspot.samcbarth.com/articles/ticket-categories/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hubspot.samcbarth.com/articles/ticket-categories/">
-<meta property="og:title" content="Ticket categories and sub-categories">
-<meta property="og:description" content="How HubSpot's default ticket Category property works, its Enterprise requirement, and using property options for sub-categories.">
+<meta property="og:title" content="HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options">
+<meta property="og:description" content="Edit HubSpot&#x27;s ticket Category options, turn on AI Category identification in Help Desk settings, and build sub-categories with a custom property and conditional options controlled by Category.">
 <meta property="og:image" content="https://hubspot.samcbarth.com/articles/ticket-categories/og.png">
 <meta property="article:published_time" content="2026-10-07">
-<meta property="article:modified_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-12-02">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -31,33 +31,34 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Ticket categories and sub-categories",
-      "description": "How HubSpot's default ticket Category property works, its Enterprise requirement, and using property options for sub-categories.",
+      "headline": "HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options",
+      "description": "Edit HubSpot's ticket Category options, turn on AI Category identification in Help Desk settings, and build sub-categories with a custom property and conditional options controlled by Category.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
-      "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
-      "publisher": { "@type": "Person", "name": "Sam Barth" },
+      "dateModified": "2026-12-02",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/ticket-categories/og.png",
       "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/ticket-categories/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
       "proficiencyLevel": "Beginner",
       "about": "HubSpot"
     },
     {
       "@type": "HowTo",
-      "name": "Ticket categories and sub-categories",
-      "totalTime": "PT3M",
+      "name": "HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options",
+      "totalTime": "PT6M",
       "step": [
-        {"@type": "HowToStep", "name": "Check your tier", "text": "Default Category needs Enterprise."},
-        {"@type": "HowToStep", "name": "Or create your own", "text": "A custom dropdown."},
-        {"@type": "HowToStep", "name": "Sub-categories", "text": "Use conditional property options."},
-        {"@type": "HowToStep", "name": "Require it", "text": "On the create form or pipeline rules."}
+        {"@type": "HowToStep", "name": "Edit Category options", "text": "Settings, Properties, Ticket properties, Category, Field type."},
+        {"@type": "HowToStep", "name": "Turn on AI categories", "text": "Settings, Inbox and Help Desk, Help Desk, AI tools, Category identification."},
+        {"@type": "HowToStep", "name": "Create Sub-category", "text": "Create a ticket dropdown property with all sub-category options."},
+        {"@type": "HowToStep", "name": "Set conditional options", "text": "On Sub-category, Conditional options tab, controlling property Category, choose options per category, save."}
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Ticket categories and sub-categories", "item": "https://hubspot.samcbarth.com/articles/ticket-categories/" }
+        { "@type": "ListItem", "position": 2, "name": "HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options", "item": "https://hubspot.samcbarth.com/articles/ticket-categories/" }
       ]
     }
   ]
@@ -88,14 +89,14 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Tickets">Tickets</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Gotcha</span><span class="badge">Service Hub</span></div>
-      <h1>Ticket categories and sub-categories</h1>
-      <p class="dek">The default Category property needs Service Hub Enterprise.</p>
+      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Service Hub</span></div>
+      <h1>HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options</h1>
+      <p class="dek">Where the Category property lives, what AI Category identification does, and how to add sub-categories that change with the category.</p>
       <dl class="facts">
-        <div class="fact"><dt>Subscription</dt><dd>Service Hub Enterprise for the default Category property</dd></div>
-        <div class="fact"><dt>Permissions</dt><dd>Property settings access</dd></div>
-        <div class="fact"><dt>Time</dt><dd>3 min &middot; Beginner</dd></div>
-        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+        <div class="fact"><dt>Subscription</dt><dd>Service Hub Enterprise for the Category property; Smart CRM Professional or Enterprise for conditional options</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Edit property settings; Help Desk settings access for AI tools</dd></div>
+        <div class="fact"><dt>Time</dt><dd>6 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-02">December 2, 2026</time></dd></div>
       </dl>
       <div data-portal-box></div>
     </header>
@@ -103,24 +104,62 @@
     <div class="article-layout">
       <aside class="toc" data-toc aria-label="On this page"></aside>
       <article class="prose">
-        <div class="tldr">
+<div class="tldr">
           <h2>Short answer</h2>
-          <p>HubSpot's default ticket properties list: the <strong>Category</strong> and Language properties need <strong>Service Hub Enterprise</strong>. For sub-categories, conditional property options can show different values based on another dropdown.</p>
+          <p>HubSpot's default ticket <strong>Category</strong> property records the main reason a customer reached out. HubSpot's property list says it needs <strong>Service Hub Enterprise</strong>. You edit its options like any other property: <strong>Settings, Properties</strong>, Ticket properties, Category, <strong>Field type</strong>. HubSpot can also fill it in with AI (<strong>Category identification</strong>, off by default under Help Desk AI tools). There is no built-in sub-category. Create your own Sub-category property and use <strong>Conditional options</strong> with Category as the controlling property, so each category only shows its own sub-categories. Conditional options need Smart CRM Professional or Enterprise.</p>
         </div>
 
-        <h2>1. Ticket settings</h2>
-        <p>Ticket pipelines in my demo portal.</p>
-        <figure class="shot"><a href="pipelines.webp"><img src="pipelines.webp" alt="Ticket pipelines overview with the Ticket Tags tab and the pipeline count highlighted" width="800" height="553" loading="lazy"></a><figcaption>Ticket Tags (1) and the pipeline count (2).</figcaption></figure>
-        <h2>2. Dependent dropdowns</h2>
-        <p>See <a href="../conditional-property-logic/">conditional property logic</a>.</p>
-        <h2>3. Related</h2>
-        <p><a href="../customize-create-record-form/">Required fields on create</a>.</p>
+        <h2>1. The Category property</h2>
+        <p>Open <strong>Settings, Properties</strong>, choose <strong>Ticket properties</strong>, and edit <strong>Category</strong>. On the <strong>Field type</strong> tab you manage its options:</p>
+        <figure class="shot"><a href="options.webp"><img src="options.webp" alt="Ticket Category property options: Product issue, Billing issue, Feature request and General inquiry with internal names, In Forms and With value columns, and Add option" width="620" height="492" loading="lazy"></a><figcaption>Labels (1), internal names (2), whether each option shows in forms (3), and Add option (4).</figcaption></figure>
+        <ul>
+          <li>This demo portal has four options: Product issue, Billing issue, Feature request and General inquiry. Rename, reorder or add your own.</li>
+          <li>The internal name is what workflows, reports and the API use, and it can't be changed after you save. Pick it carefully.</li>
+          <li>In this portal Category is a <strong>multiple checkboxes</strong> property, so one ticket can hold more than one category.</li>
+          <li>To retire an option without touching old tickets, archive it. Archived values stay on existing records and in reports.</li>
+        </ul>
+
+        <h2>2. Let AI set the category</h2>
+        <p>Go to <strong>Settings, Inbox &amp; Help Desk, Help Desk</strong>, then <strong>AI tools</strong>. <strong>Category identification</strong> is off by default:</p>
+        <figure class="shot"><a href="ai.webp"><img src="ai.webp" alt="Help Desk AI Tools page with Category identification switched off and inactive" width="586" height="450" loading="lazy"></a><figcaption>Category identification (1), turned off for all users in this demo.</figcaption></figure>
+        <p>When it is on, HubSpot reads the first message of a ticket and sets Category from your default and custom options. If an agent changes the value, HubSpot uses that correction to train the model.</p>
+
+        <h2>3. Add sub-categories with conditional options</h2>
+        <p>HubSpot has no Sub-category property, but conditional options give you the same result. You create a dropdown called Sub-category with every sub-category in it, then tell HubSpot which ones to show for each Category value.</p>
+        <ol>
+          <li>Create a ticket property, for example <strong>Sub-category</strong>, as a dropdown select, and add all sub-category options.</li>
+          <li>Edit Sub-category and open the <strong>Conditional options</strong> tab.</li>
+          <li>Set <strong>Controlling property</strong> to Category.</li>
+          <li>Click each Category value under <strong>When controlling property equals</strong>, choose <strong>Only these options</strong>, and tick the sub-categories that belong to it.</li>
+          <li>Save.</li>
+        </ol>
+        <p>This is the Conditional options tab, shown here on the Category property itself before a controlling property is chosen:</p>
+        <figure class="shot"><a href="conditional.webp"><img src="conditional.webp" alt="Conditional property options screen with Controlling property set to None, a When controlling property equals list and a Show these options list" width="620" height="502" loading="lazy"></a><figcaption>Controlling property (1), its values (2), and which options to show for each (3).</figcaption></figure>
+        <p>Conditional options apply when someone creates a record by hand, edits a value on a record, uses the HubSpot Sales extension, or uses a playbook. If Category is empty, every sub-category shows. Only enumeration properties (dropdown, checkboxes, radio) can be controlling properties.</p>
+        <p>To make Sub-category appear only after Category is filled in, use dependent properties in your forms and ticket create layout. See <a href="../ticket-pipeline-statuses/">ticket pipelines and statuses</a> for the rest of ticket setup.</p>
+
+        <h2>4. Report on categories</h2>
+        <ul>
+          <li>Build a custom report on tickets, broken down by Category, to see what customers contact you about.</li>
+          <li>Add Sub-category as a second breakdown for the detail behind a busy category.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>Why don't I see the Category property?</h3>
+        <p>HubSpot lists Category and Language as needing Service Hub Enterprise.</p>
+        <h3>Can sub-categories filter based on the category?</h3>
+        <p>Yes, with conditional options on your own Sub-category property, controlled by Category. That needs Smart CRM Professional or Enterprise.</p>
+        <h3>Will archiving a category change old tickets?</h3>
+        <p>No. Archiving stops the option being used going forward. Tickets that have it keep it, and reports still show it.</p>
+        <h3>Does the AI use my custom category options?</h3>
+        <p>Yes. HubSpot says it sets the value from both default and custom options, and learns from manual changes.</p>
 
         <h2>Sources</h2>
         <ul class="sources">
-          <li><a href="https://community.hubspot.com/t/ticket-category-best-practices-and-sub-categories/15687">HubSpot Community question: Ticket category - best practices and sub-categories</a></li>
           <li><a href="https://knowledge.hubspot.com/properties/hubspots-default-ticket-properties">HubSpot Knowledge Base: HubSpot's default ticket properties</a></li>
+          <li><a href="https://knowledge.hubspot.com/properties/set-up-conditional-options-for-properties">HubSpot Knowledge Base: Limit available options based on a controlling property</a></li>
           <li><a href="https://knowledge.hubspot.com/properties/manage-enumeration-property-options">HubSpot Knowledge Base: Manage enumeration property options</a></li>
+          <li><a href="https://community.hubspot.com/t/ticket-category-best-practices-and-sub-categories/15687">HubSpot Community question: Ticket category best practices and sub-categories</a></li>
         </ul>
 
         <div class="vote" data-vote></div>
