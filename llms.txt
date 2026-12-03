@@ -6,6 +6,22 @@
 - Request a fix: https://hubspot.samcbarth.com/request-a-fix.html
 - Book a free 15 or 30 minute call with Sam: https://hubspot.samcbarth.com/book.html
 
+## Topic hubs
+
+- [HubSpot Marketing email guides](https://hubspot.samcbarth.com/topics/marketing-email/)
+- [HubSpot Sales tools guides](https://hubspot.samcbarth.com/topics/sales-tools/)
+- [HubSpot Deals, leads and commerce guides](https://hubspot.samcbarth.com/topics/deals-leads-and-commerce/)
+- [HubSpot CRM data guides](https://hubspot.samcbarth.com/topics/crm-data/)
+- [HubSpot Automation guides](https://hubspot.samcbarth.com/topics/automation/)
+- [HubSpot Forms and tracking guides](https://hubspot.samcbarth.com/topics/forms-and-tracking/)
+- [HubSpot Reporting guides](https://hubspot.samcbarth.com/topics/reporting/)
+- [HubSpot Website and CMS guides](https://hubspot.samcbarth.com/topics/website-and-cms/)
+- [HubSpot Developers and API guides](https://hubspot.samcbarth.com/topics/developers-and-api/)
+- [HubSpot Integrations guides](https://hubspot.samcbarth.com/topics/integrations/)
+- [HubSpot Account, users and AI guides](https://hubspot.samcbarth.com/topics/account-users-and-ai/)
+
+Full text of every published article: https://hubspot.samcbarth.com/llms-full.txt
+
 ## Commerce Hub
 
 - [Shopify data sync: what comes over and what doesn't](https://hubspot.samcbarth.com/articles/shopify-integration/): What HubSpot's Shopify data sync app syncs, the limits on orders, variants and companies, and the tracking code it installs. (Requires Data Hub Starter and up for custom mappings; verified 2026-10-07)

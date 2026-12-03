@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=3ef621ab38">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and the date the steps were last verified in a live portal.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>HubSpot Forms and tracking guides - HubSpot Field Notes</title>
+<meta name="description" content="HubSpot forms and tracking guides by Sam Barth: Embed HubSpot forms and use the forms API, HubSpot form settings and spam, Install and check the HubSpot tracking code, HubSpot cookies and the consent banner, and more.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/topics/forms-and-tracking/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hubspot.samcbarth.com/topics/forms-and-tracking/">
+<meta property="og:title" content="HubSpot Forms and tracking guides">
+<meta property="og:description" content="HubSpot forms and tracking guides by Sam Barth: Embed HubSpot forms and use the forms API, HubSpot form settings and spam, Install and check the HubSpot tracking code, HubSpot cookies and the consent banner, and more.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://hubspot.samcbarth.com/topics/forms-and-tracking/","url":"https://hubspot.samcbarth.com/topics/forms-and-tracking/","name":"HubSpot Forms and tracking guides","description":"HubSpot forms and tracking guides by Sam Barth: Embed HubSpot forms and use the forms API, HubSpot form settings and spam, Install and check the HubSpot tracking code, HubSpot cookies and the consent banner, and more.","isPartOf":{"@id":"https://hubspot.samcbarth.com/#website"},"author":{"@id":"https://hubspot.samcbarth.com/#sam"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://hubspot.samcbarth.com/articles/embed-form-in-react/","name":"Embed HubSpot forms and use the forms API: embed code, React, form GUID, submissions, and what a 200 really means"},{"@type":"ListItem","position":2,"url":"https://hubspot.samcbarth.com/articles/form-file-upload-field/","name":"HubSpot form settings and spam: submissions marked as spam, reCAPTCHA, blocked domains, file uploads and logic"},{"@type":"ListItem","position":3,"url":"https://hubspot.samcbarth.com/articles/install-tracking-code-wix/","name":"Install and check the HubSpot tracking code: any site, Wix, WordPress, Google Tag Manager and ad pixels"},{"@type":"ListItem","position":4,"url":"https://hubspot.samcbarth.com/articles/google-consent-mode/","name":"HubSpot cookies and the consent banner: default and domain banners, cookie list, Google Consent Mode and GPC"},{"@type":"ListItem","position":5,"url":"https://hubspot.samcbarth.com/articles/gdpr-data-privacy-settings/","name":"HubSpot GDPR settings and deleting contacts: data privacy settings, GDPR delete, bulk delete and inactive contact cleanup"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HubSpot Field Notes","item":"https://hubspot.samcbarth.com/"},{"@type":"ListItem","position":2,"name":"Forms and tracking","item":"https://hubspot.samcbarth.com/topics/forms-and-tracking/"}]}]}</script>
+</head>
+<body>
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <span>Topics</span></nav>
+    <div class="page">
+      <span class="eyebrow">Topic</span>
+      <h1>HubSpot Forms and tracking guides</h1>
+      <p class="lead">5 guides in Forms and tracking. Each lists the subscription tier and permissions you need and the date the steps were last verified in a live portal.</p>
+    </div>
+    <div class="cards">
+<a class="card card-guide" href="../../articles/embed-form-in-react/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Developer</span><span class="badge">Marketing Hub</span></div><h3>Embed HubSpot forms and use the forms API: embed code, React, form GUID, submissions, and what a 200 really means</h3><p>Embed a HubSpot form on any site or in React, find the form GUID, submit data with the forms API including hutk and pageUri, read submissions, and use non-HubSpot forms. Tested: the API returns 200 even when data is dropped.</p><div class="card-meta"><span>11 min</span><span>Intermediate</span><span>Validated 2026-11-16 10:40 ET</span></div></a>
+<a class="card card-guide" href="../../articles/form-file-upload-field/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Fix it</span><span class="badge">Marketing Hub</span></div><h3>HubSpot form settings and spam: submissions marked as spam, reCAPTCHA, blocked domains, file uploads and logic</h3><p>Why form submissions land in spam (Unregistered Site Domain and others) and how to release them, reCAPTCHA and blocked domains, 100 MB file uploads, conditional logic, follow-up emails, and unpublishing forms.</p><div class="card-meta"><span>11 min</span><span>Beginner</span><span>Validated 2026-11-15 18:30 ET</span></div></a>
+<a class="card card-guide" href="../../articles/install-tracking-code-wix/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Marketing Hub</span></div><h3>Install and check the HubSpot tracking code: any site, Wix, WordPress, Google Tag Manager and ad pixels</h3><p>Where to get the HubSpot tracking code, how to install it on any site or Wix, how to check it is working (and spot HubSpot on other sites), plus Google Tag Manager, GA4 and ad pixels on HubSpot pages.</p><div class="card-meta"><span>9 min</span><span>Beginner</span><span>Validated 2026-11-15 22:30 ET</span></div></a>
+<a class="card card-guide" href="../../articles/google-consent-mode/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Marketing Hub</span><span class="badge">Content Hub</span></div><h3>HubSpot cookies and the consent banner: default and domain banners, cookie list, Google Consent Mode and GPC</h3><p>How HubSpot&#39;s default and domain consent banners work, what each HubSpot cookie does and how long it lasts, when Google Consent Mode works through HubSpot and when to set it up yourself, and the Global Privacy Control switch.</p><div class="card-meta"><span>8 min</span><span>Advanced</span><span>Validated 2026-11-15 20:35 ET</span></div></a>
+<a class="card card-guide" href="../../articles/gdpr-data-privacy-settings/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Smart CRM</span><span class="badge">Marketing Hub</span></div><h3>HubSpot GDPR settings and deleting contacts: data privacy settings, GDPR delete, bulk delete and inactive contact cleanup</h3><p>What turning on HubSpot&#39;s data privacy settings changes, the difference between normal, bulk and GDPR deletes, the GDPR delete API call, and how Delete inactive contacts automatically decides who is inactive.</p><div class="card-meta"><span>8 min</span><span>Intermediate</span><span>Validated 2026-11-15 19:45 ET</span></div></a>
+    </div>
+    <nav class="hub-others" aria-label="Other topics"><h2>Other topics</h2><p><a href="../../topics/marketing-email/">Marketing email</a> <a href="../../topics/sales-tools/">Sales tools</a> <a href="../../topics/deals-leads-and-commerce/">Deals, leads and commerce</a> <a href="../../topics/crm-data/">CRM data</a> <a href="../../topics/automation/">Automation</a> <a href="../../topics/reporting/">Reporting</a> <a href="../../topics/website-and-cms/">Website and CMS</a> <a href="../../topics/developers-and-api/">Developers and API</a> <a href="../../topics/integrations/">Integrations</a> <a href="../../topics/account-users-and-ai/">Account, users and AI</a></p></nav>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface on the date each article was verified.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=0c40208c60"></script>
+</body>
+</html>

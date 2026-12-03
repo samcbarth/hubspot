@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=3ef621ab38">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and the date the steps were last verified in a live portal.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>HubSpot Developers and API guides - HubSpot Field Notes</title>
+<meta name="description" content="HubSpot developers and api guides by Sam Barth: HubSpot API rate limits, HubSpot private apps are now legacy apps, OAuth for HubSpot apps, HubSpot developer test accounts, sandboxes, projects and the CLI, and more.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/topics/developers-and-api/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hubspot.samcbarth.com/topics/developers-and-api/">
+<meta property="og:title" content="HubSpot Developers and API guides">
+<meta property="og:description" content="HubSpot developers and api guides by Sam Barth: HubSpot API rate limits, HubSpot private apps are now legacy apps, OAuth for HubSpot apps, HubSpot developer test accounts, sandboxes, projects and the CLI, and more.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://hubspot.samcbarth.com/topics/developers-and-api/","url":"https://hubspot.samcbarth.com/topics/developers-and-api/","name":"HubSpot Developers and API guides","description":"HubSpot developers and api guides by Sam Barth: HubSpot API rate limits, HubSpot private apps are now legacy apps, OAuth for HubSpot apps, HubSpot developer test accounts, sandboxes, projects and the CLI, and more.","isPartOf":{"@id":"https://hubspot.samcbarth.com/#website"},"author":{"@id":"https://hubspot.samcbarth.com/#sam"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://hubspot.samcbarth.com/articles/hubspot-api-rate-limits/","name":"HubSpot API rate limits: the real numbers, the 429 response, and how to stay under them"},{"@type":"ListItem","position":2,"url":"https://hubspot.samcbarth.com/articles/private-apps-moved-to-legacy-apps/","name":"HubSpot private apps are now legacy apps: the creation cutoff, service keys, and what to use instead"},{"@type":"ListItem","position":3,"url":"https://hubspot.samcbarth.com/articles/oauth-client-id-secret/","name":"OAuth for HubSpot apps: client ID and secret, the authorization URL, scopes, and refreshing tokens"},{"@type":"ListItem","position":4,"url":"https://hubspot.samcbarth.com/articles/developer-test-accounts-and-sandboxes/","name":"HubSpot developer test accounts, sandboxes, projects and the CLI: where to build and test safely"},{"@type":"ListItem","position":5,"url":"https://hubspot.samcbarth.com/articles/api-scripts-create-duplicates/","name":"Stop HubSpot API scripts creating duplicates: upsert, search lag, and what merge does to record IDs (tested)"},{"@type":"ListItem","position":6,"url":"https://hubspot.samcbarth.com/articles/owners-api-owner-id/","name":"Owner ID vs user ID: assigning record owners through the API"},{"@type":"ListItem","position":7,"url":"https://hubspot.samcbarth.com/articles/attach-file-to-record-api/","name":"Attach a file to a record with the API"},{"@type":"ListItem","position":8,"url":"https://hubspot.samcbarth.com/articles/webhooks-api-subscriptions/","name":"HubSpot webhooks: subscriptions, batching and retries"},{"@type":"ListItem","position":9,"url":"https://hubspot.samcbarth.com/articles/hubsql-beta-api/","name":"HubSQL beta: what it is, what it is not, and the 403 MISSING_SCOPES fix"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HubSpot Field Notes","item":"https://hubspot.samcbarth.com/"},{"@type":"ListItem","position":2,"name":"Developers and API","item":"https://hubspot.samcbarth.com/topics/developers-and-api/"}]}]}</script>
+</head>
+<body>
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <span>Topics</span></nav>
+    <div class="page">
+      <span class="eyebrow">Topic</span>
+      <h1>HubSpot Developers and API guides</h1>
+      <p class="lead">9 guides in Developers and API. Each lists the subscription tier and permissions you need and the date the steps were last verified in a live portal.</p>
+    </div>
+    <div class="cards">
+<a class="card card-guide" href="../../articles/hubspot-api-rate-limits/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div><h3>HubSpot API rate limits: the real numbers, the 429 response, and how to stay under them</h3><p>Burst and daily API limits by tier and app type, the search API&#39;s five per second and 10,000 result caps, real 429 headers from a live test, retry code, and the 2027 versioning changes.</p><div class="card-meta"><span>12 min</span><span>Intermediate</span><span>Validated 2026-11-14 23:40 ET</span></div></a>
+<a class="card card-guide" href="../../articles/private-apps-moved-to-legacy-apps/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div><h3>HubSpot private apps are now legacy apps: the creation cutoff, service keys, and what to use instead</h3><p>Private apps moved to Legacy Apps and new ones were disabled in production in September and October 2026. How to create and rotate a service key, what it cannot do, the sandbox exception, and when you need an app instead.</p><div class="card-meta"><span>10 min</span><span>Intermediate</span><span>Validated 2026-11-15 15:55 ET</span></div></a>
+<a class="card card-guide" href="../../articles/oauth-client-id-secret/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div><h3>OAuth for HubSpot apps: client ID and secret, the authorization URL, scopes, and refreshing tokens</h3><p>When to use OAuth instead of a service key, where the client ID, secret and redirect URLs are, building the authorization URL with scopes and optional scopes, and refreshing access tokens without 401s.</p><div class="card-meta"><span>8 min</span><span>Intermediate</span><span>Validated 2026-11-16 11:30 ET</span></div></a>
+<a class="card card-guide" href="../../articles/developer-test-accounts-and-sandboxes/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Smart CRM</span></div><h3>HubSpot developer test accounts, sandboxes, projects and the CLI: where to build and test safely</h3><p>Developer test accounts vs standard and development sandboxes, test account limits and expiry, hs project upload, the serverless limit on app cards, and the hubspot Agent CLI with dry runs.</p><div class="card-meta"><span>11 min</span><span>Intermediate</span><span>Validated 2026-11-15 15:10 ET</span></div></a>
+<a class="card card-guide" href="../../articles/api-scripts-create-duplicates/"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div><h3>Stop HubSpot API scripts creating duplicates: upsert, search lag, and what merge does to record IDs (tested)</h3><p>A live test: the API made two companies with the same domain, search could not see them for several seconds, upsert by email updated instead of duplicating, and merging returned a new record ID. Patterns for duplicate-free scripts.</p><div class="card-meta"><span>9 min</span><span>Advanced</span><span>Validated 2026-11-16 00:20 ET</span></div></a>
+<a class="card" href="../../articles/owners-api-owner-id/"><div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div><h3>Owner ID vs user ID: assigning record owners through the API</h3><p>Why HubSpot has separate owner IDs and user IDs, how to look up an owner with the v3 owners API, and how to set hubspot_owner_id on a record.</p><div class="card-meta"><span>4 min</span><span>Intermediate</span><span>Verified 2026-10-07</span></div></a>
+<a class="card" href="../../articles/attach-file-to-record-api/"><div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div><h3>Attach a file to a record with the API</h3><p>How to attach a file to a HubSpot deal, contact or other record via API: upload to Files, then create an associated note.</p><div class="card-meta"><span>4 min</span><span>Advanced</span><span>Verified 2026-10-07</span></div></a>
+<a class="card" href="../../articles/webhooks-api-subscriptions/"><div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div><h3>HubSpot webhooks: subscriptions, batching and retries</h3><p>How app webhook subscriptions deliver events, the batch size and concurrency limits, signature validation, and retry behavior.</p><div class="card-meta"><span>5 min</span><span>Advanced</span><span>Verified 2026-10-07</span></div></a>
+<a class="card" href="../../articles/hubsql-beta-api/"><div class="badges"><span class="badge badge-type">Quick tip</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div><h3>HubSQL beta: what it is, what it is not, and the 403 MISSING_SCOPES fix</h3><p>HubSpot&#39;s HubSQL beta lets you run SQL against CRM data over an API. What it can do, why it cannot connect to your SQL server, and how to fix a 403 for missing scopes.</p><div class="card-meta"><span>6 min</span><span>Advanced</span><span>Validated 2026-10-11 15:05 ET</span></div></a>
+    </div>
+    <nav class="hub-others" aria-label="Other topics"><h2>Other topics</h2><p><a href="../../topics/marketing-email/">Marketing email</a> <a href="../../topics/sales-tools/">Sales tools</a> <a href="../../topics/deals-leads-and-commerce/">Deals, leads and commerce</a> <a href="../../topics/crm-data/">CRM data</a> <a href="../../topics/automation/">Automation</a> <a href="../../topics/forms-and-tracking/">Forms and tracking</a> <a href="../../topics/reporting/">Reporting</a> <a href="../../topics/website-and-cms/">Website and CMS</a> <a href="../../topics/integrations/">Integrations</a> <a href="../../topics/account-users-and-ai/">Account, users and AI</a></p></nav>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface on the date each article was verified.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=0c40208c60"></script>
+</body>
+</html>

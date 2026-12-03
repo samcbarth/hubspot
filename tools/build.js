@@ -103,7 +103,7 @@ function topicsHTML() {
     s.items.push(`<li><a href="articles/${esc(t.host)}/">${esc(t.title)}</a>${host.type === 'guide' ? ' <span class="topic-guide">Guide</span>' : ''}</li>`);
   }
   return `<section class="topics" aria-labelledby="topics-h">\n<h2 id="topics-h">Browse by topic</h2>\n<div class="topic-grid">\n` +
-    sections.map(s => `<div class="topic-group"><h3>${esc(s.name)}</h3><ul>${s.items.join('')}</ul></div>`).join('\n') +
+    sections.map(s => `<div class="topic-group"><h3><a href="topics/${sectionSlug(s.name)}/">${esc(s.name)}</a></h3><ul>${s.items.join('')}</ul></div>`).join('\n') +
     `\n</div>\n</section>`;
 }
 
@@ -152,6 +152,120 @@ ${slides}
 </section>`;
 }
 
+/* ---------- topic hubs, entity schema, meta descriptions ---------- */
+const PERSON_ID = `${SITE}/#sam`;
+const WEBSITE_ID = `${SITE}/#website`;
+const sectionSlug = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const SECTIONS = [];
+for (const t of TOPICS) {
+  let s = SECTIONS.find(x => x.name === t.section);
+  if (!s) SECTIONS.push(s = { name: t.section, slug: sectionSlug(t.section), topics: [] });
+  s.topics.push(t);
+}
+const sectionOfHost = {};
+for (const s of SECTIONS) for (const t of s.topics) sectionOfHost[t.host] = s;
+
+// Short meta descriptions get the article's tier and verified date appended (facts from articles.js, no new copy).
+const META_MIN = 120;
+function metaFor(a) {
+  const base = String(a.excerpt).trim();
+  if (base.length >= META_MIN) return null;
+  const tier = /^check/i.test(String(a.tier)) ? '' : ` Plan: ${String(a.tier).replace(/\.$/, '')}.`;
+  return `${base}${/[.!?]$/.test(base) ? '' : '.'}${tier} Steps verified in a live HubSpot portal on ${a.verified}.`;
+}
+
+function enrichArticle(html, a, base) {
+  const meta = metaFor(a);
+  if (meta) {
+    const cur = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+    // Only touch pages whose description is still the excerpt (or a previous build of it).
+    if (cur != null && (cur === esc(a.excerpt) || cur === a.excerpt || cur.startsWith(esc(a.excerpt).replace(/\.$/, '')))) {
+      const m = esc(meta);
+      html = html.replace(/(<meta name="description" content=")[^"]*"/, `$1${m}"`)
+        .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${m}"`)
+        .replace(/("@type": "TechArticle",[\s\S]*?"description": )"[^"]*"/, (x, p) => `${p}${JSON.stringify(meta)}`);
+    }
+  }
+  // Author/publisher point at the one Person entity; article is part of the WebSite entity.
+  html = html.replace(/"(author|publisher)": \{ "@type": "Person", (?:"@id": "[^"]*", )?"name": "Sam Barth"(, "url": "https:\/\/samcbarth\.com")? \}/g,
+    (x, k) => `"${k}": { "@type": "Person", "@id": "${PERSON_ID}", "name": "Sam Barth", "url": "https://samcbarth.com" }`);
+  if (!html.includes(`"isPartOf": { "@id": "${WEBSITE_ID}" }`)) {
+    html = html.replace(/("mainEntityOfPage": "[^"]*",)/, `$1\n      "isPartOf": { "@id": "${WEBSITE_ID}" },`);
+  }
+  // Topic guides: breadcrumb goes Home > Section hub > Guide, visibly and in JSON-LD.
+  const sec = sectionOfHost[a.slug];
+  if (sec) {
+    const url = `${SITE}/articles/${a.slug}/`;
+    const crumbs = `{ "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "${SITE}/" },\n        { "@type": "ListItem", "position": 2, "name": ${JSON.stringify(sec.name)}, "item": "${SITE}/topics/${sec.slug}/" },\n        { "@type": "ListItem", "position": 3, "name": ${JSON.stringify(a.title)}, "item": "${url}" }`;
+    html = html.replace(/("@type": "BreadcrumbList",\s*"itemListElement": \[\s*)[\s\S]*?(\s*\])/, `$1${crumbs.replace(/\$/g, '$$$$')}$2`);
+    html = html.replace(/<nav class="crumbs" aria-label="Breadcrumb">[\s\S]*?<\/nav>/,
+      `<nav class="crumbs" aria-label="Breadcrumb"><a href="${base}">All articles</a> / <a href="${base}topics/${sec.slug}/">${esc(sec.name)}</a></nav>`);
+  }
+  return html;
+}
+
+function hubPage(sec) {
+  const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
+  const base = '../../';
+  const url = `${SITE}/topics/${sec.slug}/`;
+  const items = sec.topics.map(t => bySlug[t.host]).filter(a => a && !a.draft);
+  const desc = `HubSpot ${sec.name.toLowerCase()} guides by Sam Barth: ${items.slice(0, 4).map(a => a.title.split(':')[0]).join(', ')}${items.length > 4 ? ', and more' : ''}.`.slice(0, 300);
+  const others = SECTIONS.filter(s => s !== sec).map(s => `<a href="${base}topics/${s.slug}/">${esc(s.name)}</a>`).join(' ');
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'CollectionPage', '@id': url, url, name: `HubSpot ${sec.name} guides`, description: desc, isPartOf: { '@id': WEBSITE_ID }, author: { '@id': PERSON_ID },
+        mainEntity: { '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/articles/${a.slug}/`, name: a.title })) } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'HubSpot Field Notes', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: sec.name, item: url }] },
+    ],
+  };
+  const cards = items.map(a => cardHTML(a, base)).join('\n');
+  return `<!DOCTYPE html>
+<html lang="en" data-base="${base}">
+<head>
+<!--#head-->
+<meta name="robots" content="index, follow, max-image-preview:large">
+${partials.head.replace(/\{\{base\}\}/g, base).trim()}
+<!--/head-->
+<title>HubSpot ${esc(sec.name)} guides - HubSpot Field Notes</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="HubSpot ${esc(sec.name)} guides">
+<meta property="og:description" content="${esc(desc)}">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<!--#header-->
+${partials.header.replace(/\{\{base\}\}/g, base).trim()}
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${base}">All articles</a> / <span>Topics</span></nav>
+    <div class="page">
+      <span class="eyebrow">Topic</span>
+      <h1>HubSpot ${esc(sec.name)} guides</h1>
+      <p class="lead">${items.length} guide${items.length === 1 ? "" : "s"} in ${esc(sec.name)}. Each lists the subscription tier and permissions you need and the date the steps were last verified in a live portal.</p>
+    </div>
+    <div class="cards">
+${cards}
+    </div>
+    <nav class="hub-others" aria-label="Other topics"><h2>Other topics</h2><p>${others}</p></nav>
+  </div>
+</main>
+<!--#footer-->
+${partials.footer.replace(/\{\{base\}\}/g, base).trim()}
+<!--/footer-->
+<script src="${base}articles.js"></script>
+<script src="${base}assets/site.js?v=${ASSET_VER['assets/site.js']}"></script>
+</body>
+</html>
+`;
+}
+
 function replaceBlock(html, name, content, file) {
   const re = new RegExp(`(<!--#${name}-->)[\\s\\S]*?(<!--/${name}-->)`);
   if (!re.test(html)) return html;
@@ -173,6 +287,7 @@ for (const file of pages()) {
   html = replaceBlock(html, 'head', robots + partials.head.replace(/\{\{base\}\}/g, base), file);
   html = replaceBlock(html, 'header', partials.header.replace(/\{\{base\}\}/g, base), file);
   html = replaceBlock(html, 'footer', partials.footer.replace(/\{\{base\}\}/g, base), file);
+  if (art && !art.draft) html = enrichArticle(html, art, base);
   if (file === 'index.html') {
     html = replaceBlock(html, 'topics', topicsHTML(), file);
     html = replaceBlock(html, 'featured', featuredHTML(), file);
@@ -180,6 +295,12 @@ for (const file of pages()) {
     html = replaceBlock(html, 'cards', cards, file);
   }
   write(file, html);
+}
+
+/* ---------- topic hub pages ---------- */
+for (const sec of SECTIONS) {
+  fs.mkdirSync(path.join(ROOT, 'topics', sec.slug), { recursive: true });
+  write(`topics/${sec.slug}/index.html`, hubPage(sec));
 }
 
 /* ---------- sitemap ---------- */
@@ -190,6 +311,7 @@ const urls = [
   { loc: `${SITE}/request-a-fix.html`, lastmod: today },
   { loc: `${SITE}/about.html`, lastmod: today },
   { loc: `${SITE}/book.html`, lastmod: today },
+  ...SECTIONS.map(sec => ({ loc: `${SITE}/topics/${sec.slug}/`, lastmod: today })),
   ...published.map(a => ({ loc: `${SITE}/articles/${a.slug}/`, lastmod: a.verified })),
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
@@ -227,8 +349,45 @@ write('llms.txt', `# HubSpot Field Notes
 - Request a fix: ${SITE}/request-a-fix.html
 - Book a free 15 or 30 minute call with Sam: ${SITE}/book.html
 
+## Topic hubs
+
+${SECTIONS.map(sec => `- [HubSpot ${sec.name} guides](${SITE}/topics/${sec.slug}/)`).join('\n')}
+
+Full text of every published article: ${SITE}/llms-full.txt
+
 ${Object.keys(byHub).sort().map(h => `## ${h}\n\n${byHub[h].map(a => `- [${a.title}](${SITE}/articles/${a.slug}/): ${a.excerpt} (Requires ${a.tier}; verified ${a.verified})`).join('\n')}`).join('\n\n')}
 `);
+
+/* ---------- llms-full.txt: plain-text body of every published article ---------- */
+const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
+function proseText(slug) {
+  const html = read(`articles/${slug}/index.html`);
+  let body = (html.split('<article class="prose">')[1] || '').split('</article>')[0];
+  body = body.replace(/<(script|style|figure|svg|button|form)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<h([2-4])[^>]*>([\s\S]*?)<\/h\1>/g, (m, n, t) => `\n\n${'#'.repeat(+n)} ${t}\n\n`)
+    .replace(/<li[^>]*>/g, '\n- ')
+    .replace(/<\/(p|div|ul|ol|table|tr|pre|blockquote)>/g, '\n')
+    .replace(/<br\s*\/?>/g, '\n')
+    .replace(/<a [^>]*href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, '[$2]($1)')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&[a-z#0-9]+;/g, e => ENT[e] || e);
+  return body.split('\n').map(l => l.replace(/[ \t]+/g, ' ').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+write('llms-full.txt', `# HubSpot Field Notes: full text
+
+> Every published article on ${SITE}/ by Sam Barth, HubSpot-certified practitioner. Each article lists the HubSpot subscription tier and permissions required and the date the steps were last verified in a live portal. Independent resource, not an official HubSpot publication. Index: ${SITE}/llms.txt
+
+${[...published].sort(byGuideFirst).map(a => `---
+
+# ${a.title}
+
+URL: ${SITE}/articles/${a.slug}/
+Requires: ${a.tier}. Permissions: ${a.permissions}. Verified: ${a.verified}.${sectionOfHost[a.slug] ? ` Topic: ${sectionOfHost[a.slug].name} (${SITE}/topics/${sectionOfHost[a.slug].slug}/).` : ''}
+
+${a.excerpt}
+
+${proseText(a.slug)}
+`).join('\n')}`);
 
 /* ---------- report ---------- */
 for (const w of warnings) console.warn('warn:', w);

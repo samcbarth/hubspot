@@ -26,3 +26,8 @@ Public site: https://hubspot.samcbarth.com (GitHub Pages from `main`, root folde
 
 ## Safety
 - Never commit tokens, raw screenshots, or unblurred customer data.
+
+## Search and agents
+- `node tools/build.js` also writes `topics/<section>/` hub pages (from `topics.js` sections), `llms-full.txt` (plain text of every published article), and adds the site-wide WebSite/Person schema ids to articles. Short meta descriptions get the plan and verified date appended from `articles.js`.
+- After every push that changes published pages, wait for the deploy, then run `node tools/indexnow.js hubspot --changed` to notify Bing (feeds Copilot and ChatGPT search).
+- Agent citations: Bing Webmaster Tools > AI Performance. Google: Search Console domain property samcbarth.com, filtered to hubspot.samcbarth.com.
