@@ -82,13 +82,21 @@ function pages() {
   return out;
 }
 
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function verifiedLabel(a) {
+  const d = String(a.validated || a.verified || a.published).slice(0, 10).split('-');
+  return `Verified ${MONTHS[+d[1] - 1]} ${+d[2]}, ${d[0]}`;
+}
+// Plan label only when it changes what the reader can do.
+function gateLabel(a) {
+  const m = String(a.tier || '').match(/^(Professional|Enterprise)\b/i);
+  return m ? `<span class="gate">${m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()}</span>` : '';
+}
+
 function cardHTML(a, base) {
-  const hubs = (a.hubs || []).slice(0, 2).map(h => `<span class="badge">${esc(h)}</span>`).join('');
   return `<a class="card${a.type === 'guide' ? ' card-guide' : ''}" href="${base}articles/${esc(a.slug)}/">` +
-    `<div class="badges"><span class="badge badge-type">${a.type === 'tip' ? 'Quick tip' : 'Guide'}</span>` +
-    `<span class="badge badge-problem">${esc(a.problem)}</span>${hubs}</div>` +
     `<h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p>` +
-    `<div class="card-meta"><span>${esc(a.minutes)} min</span><span>${esc(a.difficulty)}</span><span>${a.validated ? `Validated ${esc(a.validated)}` : `Verified ${esc(a.verified)}`}</span></div></a>`;
+    `<div class="card-meta"><span>${esc(a.minutes)} min</span><span>${esc(a.difficulty)}</span><span>${esc(verifiedLabel(a))}</span>${gateLabel(a)}</div></a>`;
 }
 
 function topicsHTML() {
@@ -100,14 +108,14 @@ function topicsHTML() {
     if (!host || host.draft) { errors.push(`topics.js: "${t.title}" host ${t.host} is not published`); continue; }
     let s = sections.find(x => x.name === t.section);
     if (!s) sections.push(s = { name: t.section, items: [] });
-    s.items.push(`<li><a href="articles/${esc(t.host)}/">${esc(t.title)}</a>${host.type === 'guide' ? ' <span class="topic-guide">Guide</span>' : ''}</li>`);
+    s.items.push(`<li><a href="articles/${esc(t.host)}/">${esc(t.title)}</a></li>`);
   }
   return `<section class="topics" aria-labelledby="topics-h">\n<h2 id="topics-h">Browse by topic</h2>\n<div class="topic-grid">\n` +
     sections.map(s => `<div class="topic-group"><h3><a href="topics/${sectionSlug(s.name)}/">${esc(s.name)}</a></h3><ul>${s.items.join('')}</ul></div>`).join('\n') +
     `\n</div>\n</section>`;
 }
 
-/* Featured guides slider: guides in build-priority order (plans/clusters.json). */
+/* First screenshot in an article body (used by hub pages). */
 function firstShot(slug) {
   const p = path.join(ROOT, 'articles', slug, 'index.html');
   if (!fs.existsSync(p)) return null;
@@ -115,42 +123,34 @@ function firstShot(slug) {
   const m = body.match(/<img src="([^"]+\.(?:webp|png|jpe?g))" alt="([^"]*)" width="(\d+)" height="(\d+)"/);
   return m ? { src: m[1], w: +m[3], h: +m[4] } : null;
 }
+/* Most-read list on the homepage: a fixed, static list (no slideshow).
+   Order comes from real traffic: GA4 top pages plus Bing Webmaster AI Performance
+   citations, November 2026. Update POPULAR by hand when the numbers change. */
+const POPULAR = [
+  'hubspot-api-rate-limits',
+  'stage-calculated-properties-off-by-default',
+  'nurture-agent-credits',
+  'locked-out-two-factor-reset',
+  'active-vs-static-segments',
+  'find-hubspot-portal-id',
+];
+const POPULAR_AS_OF = 'November 2026';
 function featuredHTML() {
   const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
-  const order = ['hubspot-api-rate-limits', ...CLUSTERS.map(c => c.host)];
-  const seen = new Set();
-  const picks = [];
-  for (const slug of order) {
-    const a = bySlug[slug];
-    if (!a || a.draft || a.type !== 'guide' || seen.has(slug)) continue;
-    seen.add(slug);
-    const shot = firstShot(slug);
-    if (!shot) continue;
-    picks.push({ a, shot });
-    if (picks.length >= 8) break;
-  }
+  const picks = POPULAR.map(s => bySlug[s]).filter(a => a && !a.draft);
   if (picks.length < 2) return '';
-  const slides = picks.map(({ a, shot }, i) => {
-    const merged = ARTICLES.filter(x => x.mergedInto === a.slug).length;
-    return `<article class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${picks.length}">` +
-      `<div class="slide-text"><div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">${esc(a.problem)}</span></div>` +
-      `<h3><a href="articles/${esc(a.slug)}/">${esc(a.title)}</a></h3><p>${esc(a.excerpt)}</p>` +
-      `<div class="card-meta"><span>${esc(a.minutes)} min</span>${merged ? `<span>${merged + 1} notes in one guide</span>` : ''}<span>Validated ${esc(a.validated || a.verified)}</span></div>` +
-      `<a class="btn btn-primary slide-cta" href="articles/${esc(a.slug)}/" tabindex="-1">Read the guide</a></div>` +
-      `<a class="slide-shot" href="articles/${esc(a.slug)}/" tabindex="-1" aria-hidden="true"><img src="articles/${esc(a.slug)}/${esc(shot.src)}" alt="" width="${shot.w}" height="${shot.h}" loading="${i ? 'lazy' : 'eager'}"></a></article>`;
-  }).join('\n');
-  const dots = picks.map((_, i) => `<button type="button" class="slider-dot" aria-label="Show guide ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('');
-  return `<section class="featured" aria-labelledby="featured-h" data-slider>
-<div class="featured-head"><div><span class="eyebrow">Topic guides</span><h2 id="featured-h">Start with a full guide</h2></div>
-<div class="slider-controls"><button type="button" class="slider-btn" data-prev aria-label="Previous guide">&#8249;</button><button type="button" class="slider-btn" data-pause aria-label="Pause slideshow">&#10074;&#10074;</button><button type="button" class="slider-btn" data-next aria-label="Next guide">&#8250;</button></div></div>
-<div class="slider-track" tabindex="0" aria-label="Featured guides. Use the arrow keys to move.">
-<div class="slider-row">
-${slides}
-</div>
-</div>
-<div class="slider-dots">${dots}</div>
+  const items = picks.map(a =>
+    `<li><a href="articles/${esc(a.slug)}/">${esc(a.title)}</a>` +
+    `<span class="popular-meta">${esc(a.minutes)} min &middot; ${esc(verifiedLabel(a))}</span></li>`).join('\n');
+  return `<section class="featured popular" aria-labelledby="featured-h">
+<h2 id="featured-h">What people look up most</h2>
+<p class="popular-note">Based on search traffic and AI assistant citations, ${POPULAR_AS_OF}.</p>
+<ol class="popular-list">
+${items}
+</ol>
 </section>`;
 }
+
 
 /* ---------- topic hubs, entity schema, meta descriptions ---------- */
 const PERSON_ID = `${SITE}/#sam`;

@@ -518,7 +518,7 @@ When meetings or emails are not logging, check users before blaming the integrat
 
 Comparing each person's calendar with the meetings logged in HubSpot on a regular schedule catches gaps before someone asks why the history is empty. See connecting your inbox and meetings.
 
-## 7. What is changing for 2027
+## 7. Passkeys and export audits
 
 - Passkeys. HubSpot logins support passkeys stored by your device or password manager, alongside 2FA.
 
@@ -633,7 +633,7 @@ For how splits show in forecasts, see the sales forecast.
 
 - HubSpot sets no "good score" threshold by stage and says scores should not be the only factor in decisions.
 
-## 6. What is changing for 2027
+## 6. Revenue Hub and AI on deals
 
 - Revenue Hub. Pricing features that feed line items, such as tiered pricing and price books, sit in Revenue Hub. See quotes, products and payments.
 
@@ -758,7 +758,7 @@ Automations bypass pipeline rules except approvals. Moving to a closed stage set
 
 You cannot delete a pipeline that still has records or is used in other tools or integrations. Move records out first with a bulk edit from a view. Custom pipeline limits are shared across objects and do not count each object's default pipeline. Ticket stages are called statuses but work the same way, see ticket pipelines.
 
-## 7. What is changing for 2027
+## 7. AI deal progression
 
 - AI deal progression. In Agent Hub, Deal progression (2) under Win deals (1) reviews all calls and meetings on a deal, updates CRM data and suggests next steps. It needs a Sales or Service seat on Professional or Enterprise, and some features use HubSpot credits.
 
@@ -865,7 +865,7 @@ For record owners rather than meetings, use the Rotate record to owner workflow 
 
 With a connected calendar, Sales, Calendar shows past meetings, upcoming ones to prepare for, and scheduling in one place. Without a connection it shows a Connect calendar prompt:
 
-## 6. What is changing for 2027
+## 6. Notetaker, workspace and rotations
 
 - Notetaker in meeting settings. The meetings settings now include a Notetaker Bot tab next to configurations and rotations. See recording and the notetaker.
 
@@ -976,7 +976,7 @@ These sources and their drill-downs feed the Original and Latest Traffic Source 
 
 Emails sent from non-HubSpot tools without link tracking, or HubSpot emails with source tracking turned off, show up as Direct traffic. For campaigns with contacts but no sessions, see campaigns and attribution.
 
-## 4. What is changing for 2027
+## 4. UTMs for AI Referrals and campaigns
 
 - AI Referrals use UTMs too. For the AI Referrals source, Drill-Down 2 holds utm_campaign, so a tagged link that reaches people through an AI assistant still carries its campaign name. See traffic sources.
 
@@ -1082,7 +1082,7 @@ grant_type=refresh_token
 
 Access tokens are subject to the normal API limits. See API rate limits.
 
-## 5. What is changing for 2027
+## 5. Projects, service keys and March 2027
 
 - Projects for new apps. New apps are built as developer platform projects; see developer projects and test accounts.
 
@@ -1189,7 +1189,7 @@ HubSpot syncs recordings and transcripts for Teams meetings, not Teams Phone cal
 
 Test first whether your Teams Phone calls produce recording or transcript entries in Graph at all. That decides whether this route works. This section is research; I did not build the pipeline.
 
-## 6. What is changing for 2027
+## 6. Number labeling and transcripts
 
 - Carriers distrust registered numbers. HubSpot warns that registered numbers face more spam labeling and blocking. HubSpot-provided or ported numbers avoid that.
 
@@ -1329,7 +1329,7 @@ If the tracking code is on the page and the non-HubSpot forms setting is on, Hub
 
 - To replace one with a real HubSpot form: Actions, Copy to HubSpot, edit, publish and embed it.
 
-## 7. What is changing for 2027
+## 7. Legacy forms and the March 2027 API change
 
 - Legacy forms docs. HubSpot's developer docs now label the old embed reference as legacy forms. New forms use the updated editor's embed code, so copy it fresh rather than reusing old snippets.
 
@@ -1455,7 +1455,7 @@ If contact owners change and no workflow did it, check Settings, Objects, Contac
 
 Turn the second one off if support or ops users take ownership of leads by emailing them, or if a rotate workflow should assign owners. Turning it off does not change owners already set; check the contact's owner history.
 
-## 6. What is changing for 2027
+## 6. Python, AI code and March 2027
 
 - Python in custom code is in beta next to Node.js.
 
@@ -1564,7 +1564,7 @@ Admins set defaults in Settings, Objects, Activities, Email Log & Track: whether
 
 - The attachment is over 50 MB (the email logs, the attachment does not).
 
-## 6. What is changing for 2027
+## 6. Open tracking and Chrome release tracks
 
 - Opens are less reliable. Privacy features and scanners trigger open events, so judge sales emails on replies and clicks. See how opens are counted.
 
@@ -1715,7 +1715,7 @@ return { statusCode: 200, body: { ok: true, q: context.params } };
 
 - RSS Listing module shows HubSpot or external blog posts on page or post templates, added in the layout editor. It needs Design tools permission. RSS emails are a separate feature, see marketing emails.
 
-## 8. What is changing for 2027
+## 8. Recent CLI and tooling changes
 
 - AI-assisted building is supported. The developer MCP server, agent context files and example prompts are part of HubSpot's official tooling. Keep a CLAUDE.md or AGENTS.md in every theme folder.
 
@@ -1871,7 +1871,7 @@ A free-text query searches each object's default searchable properties; for comp
 
 - Never rely on a search right after a create.
 
-## 6. What is changing for 2027
+## 6. Before March 2027: dated API versions
 
 - Dated versions. Batch upsert, merge and search all have date-based versions alongside v3. Move scripts to them before v4 and the 2025-09 versions lose support in March 2027. See API versioning.
 
@@ -1968,7 +1968,7 @@ Test the flow in a sandbox account with Stripe's test values; sandbox transactio
 
 - Subscriptions automate recurring payments or invoices with line items, taxes, discounts and fees. Invoices can be due on receipt or on net terms. These are subscriptions you sell to buyers, not your own HubSpot plan.
 
-## 6. What is changing for 2027
+## 6. Revenue Hub and legacy quotes
 
 - Revenue Hub is the commerce tier. Price books, tiered pricing, and e-signatures on newer quotes moved behind Revenue Hub subscriptions and seats. Check seat assignments before rolling these out.
 
@@ -2106,7 +2106,7 @@ Industry (companies) is a dropdown with a fixed list. Through the API my demo po
 
 Time zone (contacts) is a dropdown set by hand from fixed options that do not update for daylight saving, so some contacts are an hour off part of the year. IP time zone is set automatically from the contact's IP address and works for segments and reports. Show both on the record for reps who call.
 
-## 5. What is changing for 2027
+## 5. Validate data at entry
 
 - Data quality at entry. Validation rules (unique values, phone validation, formatting) prevent bad data instead of cleaning it later. Set them on new properties from the start. See duplicates.
 
@@ -2223,7 +2223,7 @@ Companies from the API. Manual creation warns when the domain matches an existin
 
 Imports. Rows without an email, domain or Record ID become new records. See imports. Scripts that create instead of upsert do the same, see upserting through the API.
 
-## 5. What is changing for 2027
+## 5. Data Hub and validation rules
 
 - Data Hub owns the heavy tools. Bulk merge, custom rules and alerts sit in Data Hub Professional and Enterprise. Review pair by pair stays in Professional and Enterprise of other hubs.
 
@@ -2336,7 +2336,7 @@ The Microsoft SharePoint and OneDrive app attaches and organizes files on record
 
 - You can connect SharePoint or OneDrive first and add the other later.
 
-## 6. What is changing for 2027
+## 6. User installs and Microsoft access
 
 - User-level installs. People can connect Teams for themselves without a Microsoft admin, for notifications, tasks and tickets, and meeting links. Everything else needs the admin-level install.
 
@@ -2460,7 +2460,7 @@ Pixels and tags such as the Facebook pixel, Google conversion tag and LinkedIn I
 
 See ads lead syncing and audiences.
 
-## 7. What is changing for 2027
+## 7. Data center hosts and consent
 
 - Data center hosts. Tracking code hosts follow your account's data center, such as js-na2.hs-scripts.com. A detection script that only looks for js.hs-scripts.com misses those accounts; search for hs-scripts.com/ instead.
 
@@ -2566,7 +2566,7 @@ Any valid service key or app token works. See service keys.
 
 Is it a secret? No. It is in your tracking code and page URLs. It identifies the account but does not grant access. Keys and tokens are what you keep private.
 
-## 6. What is changing for 2027
+## 6. Data centers and API versions
 
 - Data centers vary. Accounts are hosted in different locations such as na1, na2 and eu1, so scripts should read uiDomain from the account info API instead of assuming app.hubspot.com.
 
@@ -2685,7 +2685,7 @@ Settings, Marketing, Ads, Ad accounts, Connect account, Reddit Ads. Log in to Re
 
 Hover the account and use Actions to see details such as auto-tracking and primary users. Reddit as a social publishing channel is a separate connection.
 
-## 6. What is changing for 2027
+## 6. New ad networks and consent
 
 - More networks. Reddit joined Meta, LinkedIn, Google and Microsoft in the ads tool, as a beta.
 
@@ -2810,7 +2810,7 @@ One-time sends are looser:
 
 To change or stop a schedule: for a report, hover it and choose Actions, Manage recurring shares; for a dashboard, Share, Manage recurring emails. You need Super Admin or ownership. Delete it at least two hours before it is due: HubSpot captures the data two hours ahead, and a schedule deleted inside that window still sends. If someone does not get them, check that they allowlist HubSpot's sending addresses and have share notifications on.
 
-## 6. What is changing for 2027
+## 6. Newer report options
 
 - Create report with AI sits next to the builders in the Create menu. Check what it builds against the table above, since the builder it picks decides refresh speed and row limits.
 
@@ -2930,7 +2930,7 @@ If your script pages at 100 for normal reads, drop to 50 when you add history. P
 
 - Reporting on time in stage or ownership changes when no calculated property exists.
 
-## 6. What is changing for 2027
+## 6. Dated API versions and source tracking
 
 - Dated API versions. propertiesWithHistory worked on the 2026-09 batch read endpoint in my test. Move scripts to the dated URLs, since v4 and 2025-09 become unsupported in March 2027. See API versioning.
 
@@ -3035,7 +3035,7 @@ Global Privacy Control lets visitors send a privacy preference from their browse
 
 Banner interactions are logged on contact records. Notify-style banner interactions appear in segments and reports only with the new banner editor.
 
-## 6. What is changing for 2027
+## 6. Banner editor migration
 
 - Old banner editor migration. Accounts from before November 2022 are being moved to the new editor. Check your banners after the move, including domain overrides and the GPC switch.
 
@@ -3150,7 +3150,7 @@ Filter contacts where Original or Latest Traffic Source is AI Referrals and brea
 
 A useful view: Recent conversion date in the last 7 days for fresh leads, and First conversion to see which form brought people in. Page properties only fill in if the tracking code is on the page, see installing the tracking code.
 
-## 7. What is changing for 2027
+## 7. AI Referrals and Record Source
 
 - AI Referrals is a real channel to report on. It is now one of the ten source values, with the AI platform in Drill-Down 1. Add it to source reports and lead source dashboards.
 
@@ -3255,7 +3255,7 @@ Under Privacy & Consent, Additional settings, Delete inactive contacts automatic
 
 - Deleted contacts drop out of reports, so HubSpot recommends checking the reporting impact first.
 
-## 5. What is changing for 2027
+## 5. Privacy API and retention
 
 - The GDPR delete endpoint is on HubSpot's legacy v3 docs. HubSpot's date-based API versions are replacing them. v3 keeps working for now, but plan new privacy integrations on the dated URLs. See API versioning.
 
@@ -3376,7 +3376,7 @@ Admins see each user's presets, teams, skills and preferences on the user record
 
 SCIM creates, updates and removes HubSpot users from your identity provider. Okta and Google have guided setups. Other providers, such as Microsoft Entra ID, use a custom SCIM integration. To assign paid seats through Google, buy the seats in HubSpot first, create a permission set that includes a paid seat, then set the user's custom attribute in Google.
 
-## 9. What is changing for 2027
+## 9. Seats and offboarding
 
 - Core seats cover more. The May 2026 change gave Core seat users templates and snippets. Review who really needs a paid Sales or Service seat at renewal.
 
@@ -3497,7 +3497,7 @@ This is the undo for a bad import or a workflow that overwrote a field on thousa
 
 Act fast. After 14 days this tool cannot help, and you are left with property history on each record. See property history.
 
-## 5. What is changing for 2027
+## 5. Backup & Restore updates
 
 - Backup & Restore is a settings area now, not a hidden action. HubSpot is adding to it: a public beta exports a CSV summary of each completed or partly failed restore job.
 
@@ -3598,7 +3598,7 @@ The forms list has Actions (1) for export, clone, unpublish and delete (Edit for
 
 Unpublish stops submissions but keeps the form, its submissions and analytics. Share links and embeds show "This form is no longer accepting submissions", and you can republish any time. It is the right move for an event registration after the event. Delete only when you are sure you do not need the data.
 
-## 7. What is changing for 2027
+## 7. Legacy forms and spam rules
 
 - Legacy forms are reference only. HubSpot's KB marks the legacy editor articles as reference for existing forms and recommends the updated editor for new forms. Some features, such as dependent fields, have new-editor equivalents (conditional logic) with different tier rules.
 
@@ -3709,7 +3709,7 @@ A lead record cannot exist on its own: it always has a primary association with 
 
 - To hand scored contacts to sales, a workflow can enroll contacts whose combined score reaches A1 or A2 and create a lead with the Create record action, so they show up in the sales workspace.
 
-## 6. What is changing for 2027
+## 6. Deal scores and AI scoring
 
 - Scoring covers deals. Scores work on contacts, companies and deals. HubSpot's own example is a deal score built from the company's industry and whether associated contacts are decision makers who recently met your sales team.
 
@@ -3834,7 +3834,7 @@ HubSpot's developer docs say the Claude, ChatGPT, Copilot and Gemini connectors 
 
 Creating one gives you a client ID and secret, preset scopes and a redirect URL flow; my demo portal has none yet. For the OAuth side, see OAuth for HubSpot apps.
 
-## 6. What is changing for 2027
+## 6. Governance and credits
 
 - App Governance. Super Admins approve AI connectors and set their data permissions under Connected Apps, Approved apps. Plan who may connect before rolling out.
 
@@ -3939,7 +3939,7 @@ Sales, Sales Workspace shows Summary, Companies, Leads, Deals, Tasks, Schedule a
 
 For calendar connection and meetings, see meetings; for working tasks from Gmail or Outlook, see the sales extension.
 
-## 5. What is changing for 2027
+## 5. The updated task workspace
 
 - The updated workspace is the default, and HubSpot shows a notice that more improvements are coming before a full migration. Teams that rely on View as [user] should set up saved views now.
 
@@ -4052,7 +4052,7 @@ With Marketing Hub Starter and above, only marketing contacts count toward your 
 
 Opted-out and bounced contacts are the obvious first group to switch off.
 
-## 8. What is changing for 2027
+## 8. One-click unsubscribe and channels
 
 - One-click unsubscribe is required by Gmail and Outlook.com for bulk senders. Keep the unsubscribe link and preferences page in every marketing email footer. See deliverability.
 
@@ -4173,7 +4173,7 @@ Set Field type to Rollup, choose the rollup type (Min is the default), the numbe
 
 Rollup plus calculation work together. HubSpot's example: a deal rollup summing line items' Calculated Total Discount, then a calculation dividing it by itself plus Amount to get a discount percentage. See deal amounts and line items.
 
-## 5. What is changing for 2027
+## 5. Setup checklist and AI formulas
 
 - Stage properties are opt-in. New pipelines and stages start with them off; add "switch on stage calculated properties" to your pipeline setup checklist.
 
@@ -4284,7 +4284,7 @@ For anything beyond BlogPosting, such as Organization, LocalBusiness, Product or
 
 That pattern is from HubSpot's developer blog. Validate the result with Google's Rich Results Test before publishing,.
 
-## 5. What is changing for 2027
+## 5. Rich results and brand context
 
 - Fewer rich results. Google stopped showing How-to rich results in September 2023, announced in June 2025 it was phasing out several lesser-used structured data features, and in May 2026 added a deprecation notice to the FAQ rich result. Schema still helps search engines understand the page, but do not add FAQ or HowTo markup expecting a visual result.
 
@@ -4405,7 +4405,7 @@ Nurture agent (Marketing Hub Professional or Enterprise) rewrites the subject li
 
 Before you turn it on, estimate each automated email's monthly sends, multiply by the share you personalize, and compare that with your allocation.
 
-## 6. What is changing for 2027
+## 6. Pay-as-you-go credits
 
 - Pay-as-you-go is the default for credit packs bought from Sept. 16, 2026, so overages appear as a separate monthly invoice instead of a permanent upgrade.
 
@@ -4554,7 +4554,7 @@ Custom objectsEntities
 
 Before you turn on two-way sync for either CRM, decide which system owns each field. See duplicates and merging for cleaning up after.
 
-## 8. What is changing for 2027
+## 8. Sync monitoring and API budget
 
 - App syncs live with imports. Data integration puts Dynamics and other app syncs next to file imports under Monitor your imports & syncs. See the imports guide.
 
@@ -4667,7 +4667,7 @@ The form does not copy questions from the GoToWebinar registration page. Add any
 
 With Salesforce connected, attendance data matches on email. HubSpot recommends setting the email field mapping to Use most recent value, or a changed email can break the match, see CRM integrations.
 
-## 6. What is changing for 2027
+## 6. Marketing events and the new form editor
 
 - Marketing events collect webinars from GoToWebinar, Zoom and others in one place for reporting.
 
@@ -4766,7 +4766,7 @@ Blog posts get variations the same way, and multi-language blogs keep localized 
 
 - Performance on a page shows all languages combined or one at a time.
 
-## 6. What is changing for 2027
+## 6. Before you turn on AI translation
 
 - AI translation is a Content Hub feature under your AI settings. Review HubSpot's AI settings before turning it on, see privacy settings.
 
@@ -4877,7 +4877,7 @@ There is a combined limit of 100 project-based apps, service keys and MCP connec
 
 The old developer API key is a different thing. It lives in a developer account and is only used where an endpoint's docs ask for the hapikey parameter.
 
-## 6. What is changing for 2027
+## 6. What to do now
 
 - No new private apps in production. Anyone following an older tutorial that says "create a private app" will not find the button. Point them to service keys.
 
@@ -4992,7 +4992,7 @@ Changing type needs Edit Segment permission. Check the member count right after 
 
 Actions, Split segment (Marketing Hub Enterprise) creates up to 10 static segments by percentage, evenly or custom; leftover records are spread across the splits. The splits are static, so new members of the source do not join them. For one sample of a set size, use a random sample instead.
 
-## 6. What is changing for 2027
+## 6. Lists are now segments
 
 - "Lists" are "Segments". The KB, the menu and the UI say segments; the API still calls them lists and uses processing types.
 
@@ -5117,7 +5117,7 @@ A snippet is a reusable block of text with a shortcut. In an email, note, chat o
 
 Limits: 2,500 characters per snippet (double-byte languages hit it sooner), 3 snippets on free accounts and 5,000 per account on Starter and above. Personalization tokens only fill in on a record's Email tab. Snippets also work in your own inbox through the Chrome extension or Outlook add-in.
 
-## 8. What is changing for 2027
+## 8. Templates, AI in the composer and the Outlook add-in
 
 - Templates and snippets for Core seats. HubSpot's May 2026 release gave Core seat users full access to email templates and snippets without a Sales or Service seat, and raised the per-account template limit to 10,000.
 
@@ -5269,7 +5269,7 @@ That screenshot shows 0.15.1; today hubspot --version on the same machine prints
 
 Deletes also need a digest from a prior dry run, and hubspot history keeps a local log of destructive operations. Add HubSpot's agent skills with npx skills add hubspot/agent-cli-skills. Super Admins can control who connects it under Settings, Integrations, Connected Apps, Approved apps.
 
-## 6. What is changing for 2027
+## 6. Developer account changes in 2026
 
 - One developer home. Since March 9, 2026 every legacy developer account has been a standard account, and apps, test accounts and keys live under Development.
 
@@ -5418,7 +5418,7 @@ A common job is filling owners from a spreadsheet without touching anything else
 
 Event attendance imports from the event itself, not Data integration. Open the marketing event and use Actions, Import event contacts. The CSV needs Email, Registered, Attended and Cancelled columns, and you choose the date format and time zone for the activity during the import. It needs Marketing Hub Starter or above. For recurring events, decide whether each session is its own event before you import.
 
-## 10. What is changing for 2027
+## 10. Where imports live now
 
 - Imports sit with integrations now. Data integration puts file imports and app syncs in one place, under Monitor your imports & syncs. Old screenshots and guides that start at Contacts, Import are out of date.
 
@@ -5539,7 +5539,7 @@ It is not the same as teams inside one account or the separate Asset Copying pag
 
 Cancelling and deleting need Super Admin or billing admin. Deletion cannot be undone: export what you need and tell everyone using the account first.
 
-## 6. What is changing for 2027
+## 6. Product Updates and credits
 
 - Product Updates is the beta hub. Updates are tailored to your account's activity and can be reviewed with Breeze Assistant.
 
@@ -5684,7 +5684,7 @@ Each connected domain has security settings in Domains & URLs:
 
 Replacing a brand domain (example.com becomes newname.com) needs the Domain settings permission. Afterwards, check the settings that hold the old domain, such as the blog root URL. HubSpot's KB lists what to update after the replacement. If you are only changing the ending (.com to .io), HubSpot says you do not need a replacement: connect the domain with the new ending.
 
-## 9. What is changing for 2027
+## 9. Shorter certificates from March 2027
 
 - Certificates get shorter. Under CA/Browser Forum ballot SC-081, public TLS certificates issued since March 15, 2026 last at most 200 days. From March 15, 2027 the maximum is 100 days, and from March 15, 2029 it is 47 days. HubSpot's automatic certificates already renew on their own. The work falls on anything you manage yourself: a Custom SSL certificate, and the certificate on a reverse proxy.
 
@@ -5817,7 +5817,7 @@ Settings, Content, Private Content is set per domain:
 
 Member passwords must be at least 12 characters, and nobody in HubSpot can look up a contact's password.
 
-## 6. What is changing for 2027
+## 6. Content Hub and access groups
 
 - Content Hub owns it. Memberships for pages and blogs are tied to Content Hub; legacy CMS Hub Professional accounts have to move to get them.
 
@@ -5932,7 +5932,7 @@ HubSpot states plainly that it is not CMMC or FedRAMP compliant. Get your legal 
 
 To connect: Settings, General, Email, Connect personal email, enter the address, then Connect to Outlook 365 GCC High. If HubSpot does not detect the provider, choose Microsoft Outlook (GCC High) yourself.
 
-## 7. What is changing for 2027
+## 7. Moving off the desktop add-in
 
 - Plan your move off the desktop add-in. It is in maintenance mode and tied to classic Outlook for Windows. As your company moves people to new Outlook, they need a Microsoft 365-hosted mailbox and the Office 365 add-in. Mailboxes not on Microsoft 365 lose the add-in route entirely, so check where yours are hosted.
 
@@ -6079,7 +6079,7 @@ Receipts, invoices, account signups and password changes are transactional: rela
 
 It is not a loophole. Keep the content to the transaction. A promotion inside a receipt still needs marketing consent, and marketing email on a dedicated IP needs the separate dedicated IP add-on.
 
-## 10. What is changing for 2027
+## 10. AI emails, editor changes and mailbox rules
 
 - AI-written emails. HubSpot's Fall 2026 Spotlight introduced nurture emails written for each recipient. It runs on HubSpot credits, see nurture agent credits. The testing and approval steps above matter more, not less, when the copy is generated.
 
@@ -6272,7 +6272,7 @@ One thing I noticed: the six API exports I ran that morning did not appear in th
 
 Super Admins can also turn on a notification for large exports, with a threshold of up to 275,000 records, so they hear about it when someone exports most of the database.
 
-## 7. What is changing for 2027
+## 7. The exports API and who can export
 
 - The exports API has a date-based version. The current docs use /crm/exports/2026-09/export/async. The older /crm/v3/exports/export/async path is now under HubSpot's legacy docs. v3 endpoints keep working for now, and HubSpot says their support timeline will be announced later, so new scripts should use the dated path. See API rate limits and versioning.
 
@@ -6633,7 +6633,7 @@ Deduplicate on record ID, because records that share the boundary timestamp come
 
 The API limit increase add-on raises the burst limit to 250 per 10 seconds and adds 1,000,000 calls a day per add-on, with a maximum of two. It helps when a well-behaved integration genuinely needs the volume, such as a nightly sync of a very large database. It does not fix a script with no throttling: that script will hit 250 almost as fast as it hit 190.
 
-## 8. What is changing for 2027
+## 8. What changes in March 2027
 
 The limits themselves have no announced change. The bigger shift is versioning. Since March 30, 2026, HubSpot's REST APIs use date-based versions, so /crm/v3/objects/contacts has a counterpart at /crm/objects/2026-09/contacts. New versions ship every March and September, and each is supported for 18 months.
 

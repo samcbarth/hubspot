@@ -81,13 +81,19 @@
       (a.type === 'guide' ? fresh(b).localeCompare(fresh(a)) : String(b.published).localeCompare(String(a.published)));
   });
 
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function verifiedLabel(a) {
+    var d = String(a.validated || a.verified || a.published).slice(0, 10).split('-');
+    return 'Verified ' + MONTHS[+d[1] - 1] + ' ' + (+d[2]) + ', ' + d[0];
+  }
+  function gateLabel(a) {
+    var m = String(a.tier || '').match(/^(Professional|Enterprise)\b/i);
+    return m ? '<span class="gate">' + m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() + '</span>' : '';
+  }
   function cardHTML(a) {
-    var hubs = (a.hubs || []).slice(0, 2).map(function (h) { return '<span class="badge">' + esc(h) + '</span>'; }).join('');
     return '<a class="card' + (a.type === 'guide' ? ' card-guide' : '') + '" href="' + base + 'articles/' + esc(a.slug) + '/">' +
-      '<div class="badges"><span class="badge badge-type">' + (a.type === 'tip' ? 'Quick tip' : 'Guide') + '</span>' +
-      '<span class="badge badge-problem">' + esc(a.problem) + '</span>' + hubs + '</div>' +
       '<h3>' + esc(a.title) + '</h3><p>' + esc(a.excerpt) + '</p>' +
-      '<div class="card-meta"><span>' + esc(a.minutes) + ' min</span><span>' + esc(a.difficulty) + '</span><span>' + (a.validated ? 'Validated ' + esc(a.validated) : 'Verified ' + esc(a.verified)) + '</span></div></a>';
+      '<div class="card-meta"><span>' + esc(a.minutes) + ' min</span><span>' + esc(a.difficulty) + '</span><span>' + esc(verifiedLabel(a)) + '</span>' + gateLabel(a) + '</div></a>';
   }
 
   /* ---------- Home: search + filters ---------- */

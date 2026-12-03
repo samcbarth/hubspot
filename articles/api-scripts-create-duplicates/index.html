@@ -8,7 +8,7 @@
 <meta name="author" content="Sam Barth">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=3ef621ab38">
+<link rel="stylesheet" href="../../assets/site.css?v=911c361115">
 <link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
@@ -91,7 +91,6 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../topics/developers-and-api/">Developers and API</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span><span class="badge">Developer</span></div>
       <h1>Stop HubSpot API scripts creating duplicates: upsert, search lag, and what merge does to record IDs (tested)</h1>
       <p class="dek">Tested on a live portal: API-created companies skip domain dedupe, new records take seconds to reach search, and a merge hands back a brand new ID.</p>
       <dl class="facts">
@@ -186,7 +185,7 @@
           <li>Never rely on a search right after a create.</li>
         </ol>
 
-        <h2>6. What is changing for 2027</h2>
+        <h2>6. Before March 2027: dated API versions</h2>
         <ul>
           <li><strong>Dated versions.</strong> Batch upsert, merge and search all have date-based versions alongside v3. Move scripts to them before v4 and the 2025-09 versions lose support in March 2027. See <a href="../hubspot-api-rate-limits/">API versioning</a>.</li>
           <li><strong>Service keys for scripts.</strong> New one-account scripts use service keys now that legacy private app creation is off in production. See <a href="../private-apps-moved-to-legacy-apps/">service keys</a>.</li>
@@ -251,6 +250,6 @@
 </footer>
 <!--/footer-->
 <script src="../../articles.js"></script>
-<script src="../../assets/site.js?v=0c40208c60"></script>
+<script src="../../assets/site.js?v=bb7b26e5f6"></script>
 </body>
 </html>

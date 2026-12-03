@@ -8,7 +8,7 @@
 <meta name="author" content="Sam Barth">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=3ef621ab38">
+<link rel="stylesheet" href="../../assets/site.css?v=911c361115">
 <link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
@@ -91,7 +91,6 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../topics/website-and-cms/">Website and CMS</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">How to</span><span class="badge">Content Hub</span><span class="badge">Marketing Hub</span></div>
       <h1>HubSpot domains and SSL: connecting, certificate provisioning, reverse proxies and custom SSL</h1>
       <p class="dek">HubSpot&#x27;s certificates come from Google Trust Services and renew themselves, as long as your DNS keeps pointing at HubSpot. Here is everything around that, checked against a live HubSpot-hosted site.</p>
       <dl class="facts">
@@ -180,7 +179,7 @@
         <h2>8. Replacing a brand domain</h2>
         <p>Replacing a brand domain (example.com becomes newname.com) needs the Domain settings permission. Afterwards, check the settings that hold the old domain, such as the blog root URL. HubSpot's KB lists what to update after the replacement. If you are only changing the ending (.com to .io), HubSpot says you do not need a replacement: connect the domain with the new ending.</p>
 
-        <h2>9. What is changing for 2027</h2>
+        <h2>9. Shorter certificates from March 2027</h2>
         <ul>
           <li><strong>Certificates get shorter.</strong> Under CA/Browser Forum ballot SC-081, public TLS certificates issued since March 15, 2026 last at most 200 days. From March 15, 2027 the maximum is 100 days, and from March 15, 2029 it is 47 days. HubSpot's automatic certificates already renew on their own. The work falls on anything you manage yourself: a Custom SSL certificate, and the certificate on a reverse proxy.</li>
           <li><strong>Keep the CNAME pointed at HubSpot.</strong> With renewals every few weeks, a DNS change that breaks the CNAME shows up as an expired certificate much sooner than it used to.</li>
@@ -252,6 +251,6 @@
 </footer>
 <!--/footer-->
 <script src="../../articles.js"></script>
-<script src="../../assets/site.js?v=0c40208c60"></script>
+<script src="../../assets/site.js?v=bb7b26e5f6"></script>
 </body>
 </html>

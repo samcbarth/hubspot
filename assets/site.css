@@ -437,3 +437,20 @@ button, input, select { font: inherit; color: inherit; }
 .hub-others { padding: 1rem 0 3rem; }
 .hub-others h2 { font-size: 1.1rem; margin-bottom: .5rem; }
 .hub-others p { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+
+/* Plainer labels (2026-12-02): small caps-and-tracking labels only on section headers. */
+.eyebrow, .badge, .fact dt, .toc h2, .callout-title, .tldr h2 { text-transform: none; letter-spacing: 0; }
+.fact dt { font-size: .8rem; }
+.toc h2 { font-size: .85rem; }
+.callout-title { font-size: .9rem; }
+.tldr h2 { font-size: .95rem !important; }
+.card-guide::before { content: none; }
+.gate { color: var(--orange); border: 1px solid var(--orange-line); border-radius: 4px; padding: 0 .35rem; }
+
+/* Most-read list (replaces the slideshow) */
+.popular h2 { font-size: 1.35rem; margin: 0 0 .2rem; }
+.popular-note { color: var(--muted); font-size: .85rem; margin: 0 0 .8rem; }
+.popular-list { margin: 0; padding-left: 1.4rem; display: grid; gap: .55rem; }
+.popular-list li { padding-left: .2rem; }
+.popular-list a { font-weight: 600; }
+.popular-meta { display: block; color: var(--muted); font-size: .8rem; }

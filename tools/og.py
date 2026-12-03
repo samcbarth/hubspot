@@ -78,13 +78,21 @@ def articles():
     return json.loads(res.stdout)
 
 
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def verified_label(a):
+    y, m, d = str(a.get("validated") or a["verified"])[:10].split("-")
+    return f"Verified {MONTHS[int(m) - 1]} {int(d)}, {y}"
+
+
 def main():
     only = sys.argv[1] if len(sys.argv) > 1 else None
     for a in articles():
         if only and a["slug"] != only:
             continue
         kicker = ("Quick tip" if a["type"] == "tip" else "Guide") + "  /  " + a["problem"]
-        card(a["title"], kicker, f'{a["tier"]}  |  ' + (f'Validated {a["validated"]}' if a.get("validated") else f'Verified {a["verified"]}'), ROOT / "articles" / a["slug"] / "og.png")
+        card(a["title"], kicker, f'{a["tier"]}  |  ' + verified_label(a), ROOT / "articles" / a["slug"] / "og.png")
     if not only:
         card("The HubSpot fixes I keep explaining, written down.", "Fixes, how-tos, hidden tricks",
              "hubspot.samcbarth.com", ROOT / "assets" / "img" / "og-home.png")

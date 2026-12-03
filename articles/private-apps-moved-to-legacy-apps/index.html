@@ -8,7 +8,7 @@
 <meta name="author" content="Sam Barth">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=3ef621ab38">
+<link rel="stylesheet" href="../../assets/site.css?v=911c361115">
 <link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
@@ -91,7 +91,6 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../topics/developers-and-api/">Developers and API</a></nav>
     <header class="article-head">
-      <div class="badges"><span class="badge badge-type">Guide</span><span class="badge badge-problem">Developer</span><span class="badge">Smart CRM</span></div>
       <h1>HubSpot private apps are now legacy apps: the creation cutoff, service keys, and what to use instead</h1>
       <p class="dek">Existing private app tokens still work, but you cannot make new ones in production. Service keys replace them for REST API work, and test accounts keep a back door.</p>
       <dl class="facts">
@@ -171,7 +170,7 @@
         <p>There is a combined limit of 100 project-based apps, service keys and MCP connectors per account, and service keys have the same API limits as privately distributed apps. See <a href="../hubspot-api-rate-limits/">API rate limits</a>.</p>
         <p>The old <strong>developer API key</strong> is a different thing. It lives in a developer account and is only used where an endpoint's docs ask for the <code>hapikey</code> parameter.</p>
 
-        <h2>6. What is changing for 2027</h2>
+        <h2>6. What to do now</h2>
         <ul>
           <li><strong>No new private apps in production.</strong> Anyone following an older tutorial that says "create a private app" will not find the button. Point them to service keys.</li>
           <li><strong>Inventory existing private apps now.</strong> No retirement date has been announced. List every private app, its scopes, and what depends on it, so a future migration is planned rather than urgent.</li>
@@ -243,6 +242,6 @@
 </footer>
 <!--/footer-->
 <script src="../../articles.js"></script>
-<script src="../../assets/site.js?v=0c40208c60"></script>
+<script src="../../assets/site.js?v=bb7b26e5f6"></script>
 </body>
 </html>
