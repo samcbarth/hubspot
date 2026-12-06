@@ -1,6 +1,6 @@
 # HubSpot Field Notes: full text
 
-> Every published article on https://hubspot.samcbarth.com/ by Sam Barth, HubSpot-certified practitioner. Each article lists the HubSpot subscription tier and permissions required and the date the steps were last verified in a live portal. Independent resource, not an official HubSpot publication. Index: https://hubspot.samcbarth.com/llms.txt
+> Every published article on https://hubspot.samcbarth.com/ by Sam Barth, HubSpot-certified practitioner. Each article lists the HubSpot subscription tier and permissions required and, where the steps have been walked through in a live portal, the date they were verified. Independent resource, not an official HubSpot publication. Index: https://hubspot.samcbarth.com/llms.txt
 
 ---
 
@@ -2693,6 +2693,18 @@ Hover the account and use Actions to see details such as auto-tracking and prima
 
 - Consent conditions. HubSpot recommends segments that include a legal basis for processing, and Google and Facebook apply Customer Match and EU consent conditions. Record legal basis on contacts you plan to advertise to.
 
+## 7. What breaks most often in client portals
+
+When a client tells me lead ads stopped syncing, it is usually one of these.
+
+- User permissions changed. The biggest issue I see is a permissions update between users. When that happens, the connection needs to be updated.
+
+- Form titles do not match up. Check that the lead form titles show up properly in both Meta and HubSpot.
+
+- The connection was not made in Meta first. The connection has to be set up inside the Meta account initially.
+
+- Nothing is watching for the form. Build a view or a list that watches for that specific form using the original source drill-down properties, so every lead it sends has somewhere to land that you can check.
+
 ## Common questions
 
 ### Facebook leads are not showing up in HubSpot.
@@ -3716,6 +3728,16 @@ A lead record cannot exist on its own: it always has a primary association with 
 - AI-built scores. Start with AI drafts rules, and AI scoring (Enterprise) learns from your converted contacts.
 
 - Leads are the sales workspace's unit of work. The sales workspace's Leads tab runs on lead records, so teams that only use lifecycle stages do not get those views.
+
+## 7. How I set up scoring for clients
+
+Most of the client portals I set up use both an engagement score and a fit score.
+
+- Fit comes from the ideal customer profile. It varies by client, but it usually means prioritizing higher-budget and higher-revenue companies, companies with a large number of employees, and the specific industries the client wants to win.
+
+- Engagement has to add up to the MQL to SQL handoff. An MQL usually just needs to have read enough content. An SQL usually needs something like a real meeting with a person. Set the thresholds so that what the score calls a lead matches what sales actually considers a lead.
+
+That split is the point of the setup. Marketing gets a clear list of who to push toward a meeting, and sales gets the people they should keep working as opportunities.
 
 ## Common questions
 
@@ -6644,6 +6666,14 @@ The limits themselves have no announced change. The bigger shift is versioning. 
 - Many v3 endpoints have identical contracts in 2026-09, so the migration is often just the URL. Check the request body and response for each endpoint before you switch.
 
 If you are writing new rate-limit handling now, build it against the date-based URLs so you only touch the code once. Legacy private apps are part of the same move: see private apps moved to legacy apps.
+
+## 9. From client work: a Zen Planner sync at franchise scale
+
+I ran into these limits on an integration between Zen Planner, a membership management system, and HubSpot for a national kids' gym franchise. Class schedules had to stay accurate in both systems, so the sync ran every day.
+
+The volume is what made it hard. Hundreds of locations each had tens of thousands of records, so a run could touch up to 1 million records. At one call per record, that is the entire Enterprise daily cap of 1,000,000 calls, before the 10-second burst limit even comes into it.
+
+The fix was reworking the scripts around caching. We built up an internal database that the sync reads from first, so it only goes to the HubSpot API a select number of times instead of once for every record.
 
 ## Common questions
 

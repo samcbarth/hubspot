@@ -43,6 +43,7 @@ for (const a of ARTICLES) {
   if (!['Fix it', 'How to', 'Hidden trick', 'Gotcha', 'Developer'].includes(a.problem)) errors.push(`${a.slug}: bad problem "${a.problem}"`);
   for (const d of ['verified', 'published']) if (!/^\d{4}-\d{2}-\d{2}$/.test(a[d] || '')) errors.push(`${a.slug}: ${d} must be YYYY-MM-DD`);
   if (a.validated != null && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} ET$/.test(a.validated)) errors.push(`${a.slug}: validated must be "YYYY-MM-DD HH:MM ET"`);
+  if (a.updated != null && !/^\d{4}-\d{2}-\d{2}$/.test(a.updated)) errors.push(`${a.slug}: updated must be YYYY-MM-DD`);
   const page = `articles/${a.slug}/index.html`;
   if (!fs.existsSync(path.join(ROOT, page))) { errors.push(`${a.slug}: missing ${page}`); continue; }
   const html = read(page);
@@ -83,9 +84,15 @@ function pages() {
 }
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+// An article counts as verified only once its checks are done (validated set). Without that, show
+// the publish date and never claim the steps were walked through in a portal.
+const isVerified = a => !!a.validated;
+// The date a page last really changed: publish, a real verification, or a content update (updated).
+const lastmodOf = a => [a.published, isVerified(a) ? a.verified : '', a.updated || ''].filter(Boolean).sort().pop();
 function verifiedLabel(a) {
-  const d = String(a.validated || a.verified || a.published).slice(0, 10).split('-');
-  return `Verified ${MONTHS[+d[1] - 1]} ${+d[2]}, ${d[0]}`;
+  const v = isVerified(a);
+  const d = String(v ? a.validated : a.published).slice(0, 10).split('-');
+  return `${v ? 'Verified' : 'Published'} ${MONTHS[+d[1] - 1]} ${+d[2]}, ${d[0]}`;
 }
 // Plan label only when it changes what the reader can do.
 function gateLabel(a) {
@@ -234,7 +241,9 @@ function metaFor(a) {
   const base = String(a.excerpt).trim();
   if (base.length >= META_MIN) return null;
   const tier = /^check/i.test(String(a.tier)) ? '' : ` Plan: ${String(a.tier).replace(/\.$/, '')}.`;
-  return `${base}${/[.!?]$/.test(base) ? '' : '.'}${tier} Steps verified in a live HubSpot portal on ${a.verified}.`;
+  const when = isVerified(a) ? ` Steps verified in a live HubSpot portal on ${a.verified}.` : '';
+  if (!tier && !when) return null;
+  return `${base}${/[.!?]$/.test(base) ? '' : '.'}${tier}${when}`;
 }
 
 function enrichArticle(html, a, base) {
@@ -249,6 +258,15 @@ function enrichArticle(html, a, base) {
         .replace(/("@type": "TechArticle",[\s\S]*?"description": )"[^"]*"/, (x, p) => `${p}${JSON.stringify(meta)}`);
     }
   }
+  // Dates: unverified articles show Published instead of Last verified, and dateModified is the real last change.
+  if (!isVerified(a)) {
+    const d = String(a.published).split('-');
+    const human = `${['January','February','March','April','May','June','July','August','September','October','November','December'][+d[1] - 1]} ${+d[2]}, ${d[0]}`;
+    html = html.replace(/<div class="fact"><dt>(?:Last verified|Validated)<\/dt><dd>[\s\S]*?<\/dd><\/div>/, `<div class="fact"><dt>Published</dt><dd><time datetime="${a.published}">${human}</time></dd></div>`);
+    // Drop a verified claim an earlier build appended to the description.
+    html = html.replace(/ Steps verified in a live HubSpot portal on \d{4}-\d{2}-\d{2}\./g, '');
+  }
+  html = html.replace(/("dateModified": )"[^"]*"/, `$1"${lastmodOf(a)}"`);
   // Author/publisher point at the one Person entity; article is part of the WebSite entity.
   html = html.replace(/"(author|publisher)": \{ "@type": "Person", (?:"@id": "[^"]*", )?"name": "Sam Barth"(, "url": "https:\/\/samcbarth\.com")? \}/g,
     (x, k) => `"${k}": { "@type": "Person", "@id": "${PERSON_ID}", "name": "Sam Barth", "url": "https://samcbarth.com" }`);
@@ -311,7 +329,7 @@ ${partials.header.replace(/\{\{base\}\}/g, base).trim()}
     <div class="page">
       <span class="eyebrow">Topic</span>
       <h1>HubSpot ${esc(sec.name)} guides</h1>
-      <p class="lead">${items.length} guide${items.length === 1 ? "" : "s"} in ${esc(sec.name)}. Each lists the subscription tier and permissions you need and the date the steps were last verified in a live portal.</p>
+      <p class="lead">${items.length} guide${items.length === 1 ? "" : "s"} in ${esc(sec.name)}. Each lists the subscription tier and permissions you need and, where the steps have been walked through in a live portal, the date they were verified.</p>
     </div>
     <div class="cards">
 ${cards}
@@ -386,14 +404,14 @@ function staticLastmod(loc, file) {
 // Topic hubs: the newest verified date among the published articles they list.
 function hubLastmod(sec) {
   const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
-  const dates = sec.topics.map(t => bySlug[t.host]).filter(a => a && !a.draft).map(a => a.verified).filter(Boolean).sort();
+  const dates = sec.topics.map(t => bySlug[t.host]).filter(a => a && !a.draft).map(lastmodOf).filter(Boolean).sort();
   return dates.pop() || prevLastmod[`${SITE}/topics/${sec.slug}/`] || today;
 }
 const urls = [
-  { loc: `${SITE}/`, lastmod: published[0] ? published.map(a => a.verified).sort().pop() : today },
+  { loc: `${SITE}/`, lastmod: published[0] ? published.map(lastmodOf).sort().pop() : today },
   ...['link-builder.html', 'request-a-fix.html', 'about.html', 'book.html'].map(f => ({ loc: `${SITE}/${f}`, lastmod: staticLastmod(`${SITE}/${f}`, f) })),
   ...SECTIONS.map(sec => ({ loc: `${SITE}/topics/${sec.slug}/`, lastmod: hubLastmod(sec) })),
-  ...published.map(a => ({ loc: `${SITE}/articles/${a.slug}/`, lastmod: a.verified })),
+  ...published.map(a => ({ loc: `${SITE}/articles/${a.slug}/`, lastmod: lastmodOf(a) })),
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
@@ -424,7 +442,7 @@ const byHub = {};
 for (const a of published) for (const h of a.hubs) (byHub[h] = byHub[h] || []).push(a);
 write('llms.txt', `# HubSpot Field Notes
 
-> Step-by-step HubSpot fixes, how-tos, and gotchas by Sam Barth, a HubSpot-certified practitioner. Each article lists the subscription tier and permissions required and the date the steps were last verified in a live HubSpot portal. Independent resource, not an official HubSpot publication.
+> Step-by-step HubSpot fixes, how-tos, and gotchas by Sam Barth, a HubSpot-certified practitioner. Each article lists the subscription tier and permissions required and, where the steps have been walked through in a live HubSpot portal, the date they were verified. Independent resource, not an official HubSpot publication.
 
 - Link builder for direct links into any HubSpot portal: ${SITE}/link-builder.html
 - Request a fix: ${SITE}/request-a-fix.html
@@ -436,7 +454,7 @@ ${SECTIONS.map(sec => `- [HubSpot ${sec.name} guides](${SITE}/topics/${sec.slug}
 
 Full text of every published article: ${SITE}/llms-full.txt
 
-${Object.keys(byHub).sort().map(h => `## ${h}\n\n${byHub[h].map(a => `- [${a.title}](${SITE}/articles/${a.slug}/): ${a.excerpt} (Requires ${a.tier}; verified ${a.verified})`).join('\n')}`).join('\n\n')}
+${Object.keys(byHub).sort().map(h => `## ${h}\n\n${byHub[h].map(a => `- [${a.title}](${SITE}/articles/${a.slug}/): ${a.excerpt} (Requires ${a.tier}${isVerified(a) ? `; verified ${a.verified}` : ''})`).join('\n')}`).join('\n\n')}
 `);
 
 /* ---------- llms-full.txt: plain-text body of every published article ---------- */
@@ -456,7 +474,7 @@ function proseText(slug) {
 }
 write('llms-full.txt', `# HubSpot Field Notes: full text
 
-> Every published article on ${SITE}/ by Sam Barth, HubSpot-certified practitioner. Each article lists the HubSpot subscription tier and permissions required and the date the steps were last verified in a live portal. Independent resource, not an official HubSpot publication. Index: ${SITE}/llms.txt
+> Every published article on ${SITE}/ by Sam Barth, HubSpot-certified practitioner. Each article lists the HubSpot subscription tier and permissions required and, where the steps have been walked through in a live portal, the date they were verified. Independent resource, not an official HubSpot publication. Index: ${SITE}/llms.txt
 
 ${[...published].sort(byGuideFirst).map(a => `---
 

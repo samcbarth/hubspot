@@ -8,11 +8,11 @@
 <meta name="author" content="Sam Barth">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=c8abb53912">
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
 <link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and the date the steps were last verified in a live portal.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
 <!--/head-->
 <title>HubSpot ads: lead ad syncing, audiences, lookalikes, LinkedIn targeting and Reddit Ads - HubSpot Field Notes</title>
 <meta name="description" content="Connect ad accounts, sync Facebook and LinkedIn lead ads (and fix leads that never arrive), build website, segment, company and lookalike audiences, use them in LinkedIn Campaign Manager, and connect Reddit Ads.">
@@ -34,7 +34,7 @@
       "headline": "HubSpot ads: lead ad syncing, audiences, lookalikes, LinkedIn targeting and Reddit Ads",
       "description": "Connect ad accounts, sync Facebook and LinkedIn lead ads (and fix leads that never arrive), build website, segment, company and lookalike audiences, use them in LinkedIn Campaign Manager, and connect Reddit Ads.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-06",
       "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/facebook-lead-ads-sync/og.png",
@@ -177,6 +177,15 @@
           <li><strong>Consent conditions.</strong> HubSpot recommends segments that include a legal basis for processing, and Google and Facebook apply Customer Match and EU consent conditions. Record legal basis on contacts you plan to advertise to.</li>
         </ul>
 
+        <h2>7. What breaks most often in client portals</h2>
+        <p>When a client tells me lead ads stopped syncing, it is usually one of these.</p>
+        <ul>
+          <li><strong>User permissions changed.</strong> The biggest issue I see is a permissions update between users. When that happens, the connection needs to be updated.</li>
+          <li><strong>Form titles do not match up.</strong> Check that the lead form titles show up properly in both Meta and HubSpot.</li>
+          <li><strong>The connection was not made in Meta first.</strong> The connection has to be set up inside the Meta account initially.</li>
+          <li><strong>Nothing is watching for the form.</strong> Build a view or a list that watches for that specific form using the original source drill-down properties, so every lead it sends has somewhere to land that you can check.</li>
+        </ul>
+
         <h2>Common questions</h2>
         <h3>Facebook leads are not showing up in HubSpot.</h3>
         <p>Wait two hours, then check Leads Access in Meta, that HubSpot is the selected CRM for the page, and the sync timeframe. Reconnect with All leads to pull history.</p>
@@ -225,7 +234,7 @@
   <div class="wrap footer-inner">
     <div>
       <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
-      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface on the date each article was verified.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
     </div>
     <div class="footer-links">
       <a href="../../">All articles</a>
@@ -240,6 +249,6 @@
 </footer>
 <!--/footer-->
 <script src="../../articles.js"></script>
-<script src="../../assets/site.js?v=bb7b26e5f6"></script>
+<script src="../../assets/site.js?v=aa83170c0a"></script>
 </body>
 </html>

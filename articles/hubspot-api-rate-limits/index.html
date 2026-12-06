@@ -8,11 +8,11 @@
 <meta name="author" content="Sam Barth">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=c8abb53912">
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
 <link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and the date the steps were last verified in a live portal.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
 <!--/head-->
 <title>HubSpot API rate limits: the real numbers, the 429 response, and how to stay under them - HubSpot Field Notes</title>
 <meta name="description" content="Burst and daily API limits by tier and app type, the search API's five per second and 10,000 result caps, real 429 headers from a live test, retry code, and the 2027 versioning changes.">
@@ -34,7 +34,7 @@
       "headline": "HubSpot API rate limits: the real numbers, the 429 response, and how to stay under them",
       "description": "Burst and daily API limits by tier and app type, the search API's five per second and 10,000 result caps, real 429 headers from a live test, retry code, and the 2027 versioning changes.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-11-14",
+      "dateModified": "2026-12-06",
       "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/hubspot-api-rate-limits/og.png",
@@ -210,6 +210,11 @@ def hubspot_get(url, token, tries=5):
         </ul>
         <p>If you are writing new rate-limit handling now, build it against the date-based URLs so you only touch the code once. Legacy private apps are part of the same move: see <a href="../private-apps-moved-to-legacy-apps/">private apps moved to legacy apps</a>.</p>
 
+        <h2>9. From client work: a Zen Planner sync at franchise scale</h2>
+        <p>I ran into these limits on an integration between Zen Planner, a membership management system, and HubSpot for a national kids' gym franchise. Class schedules had to stay accurate in both systems, so the sync ran every day.</p>
+        <p>The volume is what made it hard. Hundreds of locations each had tens of thousands of records, so a run could touch up to 1 million records. At one call per record, that is the entire Enterprise daily cap of 1,000,000 calls, before the 10-second burst limit even comes into it.</p>
+        <p>The fix was reworking the scripts around caching. We built up an internal database that the sync reads from first, so it only goes to the HubSpot API a select number of times instead of once for every record.</p>
+
         <h2>Common questions</h2>
         <h3>Why do I get 429s when I am nowhere near the daily limit?</h3>
         <p>Because the burst limit is what you hit. 190 calls in 10 seconds is 19 a second. A loop with no delay, or a few parallel workers, passes that immediately. Check <code>policyName</code>: if it says <code>TEN_SECONDLY_ROLLING</code>, add throttling.</p>
@@ -258,7 +263,7 @@ def hubspot_get(url, token, tries=5):
   <div class="wrap footer-inner">
     <div>
       <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
-      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface on the date each article was verified.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
     </div>
     <div class="footer-links">
       <a href="../../">All articles</a>
@@ -273,6 +278,6 @@ def hubspot_get(url, token, tries=5):
 </footer>
 <!--/footer-->
 <script src="../../articles.js"></script>
-<script src="../../assets/site.js?v=bb7b26e5f6"></script>
+<script src="../../assets/site.js?v=aa83170c0a"></script>
 </body>
 </html>

@@ -83,8 +83,10 @@
 
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function verifiedLabel(a) {
-    var d = String(a.validated || a.verified || a.published).slice(0, 10).split('-');
-    return 'Verified ' + MONTHS[+d[1] - 1] + ' ' + (+d[2]) + ', ' + d[0];
+    // Only articles with validated set count as verified; the rest show their publish date.
+    var v = !!a.validated;
+    var d = String(v ? a.validated : a.published).slice(0, 10).split('-');
+    return (v ? 'Verified ' : 'Published ') + MONTHS[+d[1] - 1] + ' ' + (+d[2]) + ', ' + d[0];
   }
   function gateLabel(a) {
     var m = String(a.tier || '').match(/^(Professional|Enterprise)\b/i);

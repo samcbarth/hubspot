@@ -8,11 +8,11 @@
 <meta name="author" content="Sam Barth">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=c8abb53912">
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
 <link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
 <script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and the date the steps were last verified in a live portal.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
 <!--/head-->
 <title>HubSpot lead scoring and the leads object: engagement, fit and A1 to C3 scores, and lead pipelines - HubSpot Field Notes</title>
 <meta name="description" content="How HubSpot&#x27;s lead scoring tool builds engagement, fit and combined scores, score limits, decay and AI scoring, and how the separate leads object and its pipeline work with scores.">
@@ -34,7 +34,7 @@
       "headline": "HubSpot lead scoring and the leads object: engagement, fit and A1 to C3 scores, and lead pipelines",
       "description": "How HubSpot's lead scoring tool builds engagement, fit and combined scores, score limits, decay and AI scoring, and how the separate leads object and its pipeline work with scores.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-06",
       "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/lead-scoring-setup/og.png",
@@ -160,6 +160,14 @@
           <li><strong>Leads are the sales workspace's unit of work.</strong> The sales workspace's Leads tab runs on lead records, so teams that only use lifecycle stages do not get those views.</li>
         </ul>
 
+        <h2>7. How I set up scoring for clients</h2>
+        <p>Most of the client portals I set up use both an engagement score and a fit score.</p>
+        <ul>
+          <li><strong>Fit comes from the ideal customer profile.</strong> It varies by client, but it usually means prioritizing higher-budget and higher-revenue companies, companies with a large number of employees, and the specific industries the client wants to win.</li>
+          <li><strong>Engagement has to add up to the MQL to SQL handoff.</strong> An MQL usually just needs to have read enough content. An SQL usually needs something like a real meeting with a person. Set the thresholds so that what the score calls a lead matches what sales actually considers a lead.</li>
+        </ul>
+        <p>That split is the point of the setup. Marketing gets a clear list of who to push toward a meeting, and sales gets the people they should keep working as opportunities.</p>
+
         <h2>Common questions</h2>
         <h3>What does C1 mean?</h3>
         <p>Low fit (C), high engagement (1). Very active, but not your target profile.</p>
@@ -204,7 +212,7 @@
   <div class="wrap footer-inner">
     <div>
       <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
-      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface on the date each article was verified.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
     </div>
     <div class="footer-links">
       <a href="../../">All articles</a>
@@ -219,6 +227,6 @@
 </footer>
 <!--/footer-->
 <script src="../../articles.js"></script>
-<script src="../../assets/site.js?v=bb7b26e5f6"></script>
+<script src="../../assets/site.js?v=aa83170c0a"></script>
 </body>
 </html>

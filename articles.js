@@ -2520,6 +2520,7 @@ var ARTICLES = [
   },
   {
     slug: "lead-scoring-setup",
+    updated: "2026-12-06",
     title: "HubSpot lead scoring and the leads object: engagement, fit and A1 to C3 scores, and lead pipelines",
     excerpt: "How HubSpot's lead scoring tool builds engagement, fit and combined scores, score limits, decay and AI scoring, and how the separate leads object and its pipeline work with scores.",
     type: "guide",
@@ -3721,6 +3722,7 @@ var ARTICLES = [
   },
   {
     slug: "facebook-lead-ads-sync",
+    updated: "2026-12-06",
     title: "HubSpot ads: lead ad syncing, audiences, lookalikes, LinkedIn targeting and Reddit Ads",
     excerpt: "Connect ad accounts, sync Facebook and LinkedIn lead ads (and fix leads that never arrive), build website, segment, company and lookalike audiences, use them in LinkedIn Campaign Manager, and connect Reddit Ads.",
     type: "guide",
@@ -4131,6 +4133,7 @@ var ARTICLES = [
   },
   {
     slug: "hubspot-api-rate-limits",
+    updated: "2026-12-06",
     title: "HubSpot API rate limits: the real numbers, the 429 response, and how to stay under them",
     excerpt: "Burst and daily API limits by tier and app type, the search API's five per second and 10,000 result caps, real 429 headers from a live test, retry code, and the 2027 versioning changes.",
     type: "guide",
