@@ -3545,6 +3545,7 @@ var ARTICLES = [
   },
   {
     slug: "association-history",
+    draft: true,
     title: "Find out when a HubSpot record was associated or unlinked",
     excerpt: "How to use View association history and Review associations on a HubSpot record to see when associations were created, changed or removed, and to bulk remove them.",
     type: "tip",
@@ -4355,6 +4356,7 @@ var ARTICLES = [
   },
   {
     slug: "visitor-identification-api",
+    draft: true,
     title: "Identify logged-in visitors in HubSpot chat with the visitor identification API",
     excerpt: "How to pass an already-authenticated user to the HubSpot chat widget with a server-generated token, so chats land on the right contact.",
     type: "tip",
@@ -4514,6 +4516,7 @@ var ARTICLES = [
   },
   {
     slug: "blog-authors-and-tags",
+    draft: true,
     title: "Manage HubSpot blog authors and tags",
     excerpt: "Where HubSpot keeps blog authors and tags, how to add them to posts, and how tags shape your blog's listing pages.",
     type: "tip",
@@ -5653,6 +5656,7 @@ var ARTICLES = [
   },
   {
     slug: "sequences-out-of-office-replies",
+    draft: true,
     title: "Out-of-office replies and sequences: when contacts stay enrolled",
     excerpt: "Which automated replies HubSpot sequences ignore, the known case that still unenrolls contacts, and what unenrolling does and doesn't undo.",
     type: "tip",
@@ -5703,6 +5707,7 @@ var ARTICLES = [
   },
   {
     slug: "filter-by-association-labels",
+    draft: true,
     title: "Filter segments and reports by association label",
     excerpt: "Where HubSpot lets you use association labels as filters, the subscription needed for segments, and how labels work in custom reports.",
     type: "tip",
@@ -7106,6 +7111,7 @@ var ARTICLES = [
   },
   {
     slug: "mobile-business-card-scanner",
+    draft: true,
     title: "Scan business cards into HubSpot",
     excerpt: "How the HubSpot mobile app imports contacts from business cards and QR codes, and which devices support it.",
     type: "tip",
@@ -7230,6 +7236,7 @@ var ARTICLES = [
   },
   {
     slug: "enroll-in-sequence-workflow",
+    draft: true,
     title: "Enroll contacts in a sequence with a workflow",
     excerpt: "How the Enroll in a sequence workflow action works, which tier has it, the daily send limit and the one-sequence rule.",
     type: "tip",
@@ -7943,6 +7950,7 @@ var ARTICLES = [
   },
   {
     slug: "related-blog-posts",
+    draft: true,
     title: "Show related blog posts by tag",
     excerpt: "How HubSpot's related_blog_posts HubL tag lists posts by tag, author or blog, and why it isn't an editable module.",
     type: "tip",
@@ -7995,6 +8003,7 @@ var ARTICLES = [
   },
   {
     slug: "facebook-messenger-inbox",
+    draft: true,
     title: "Bring Facebook Messenger into the HubSpot inbox",
     excerpt: "How connecting Facebook Messenger as an inbox channel adds a chatflow to your Facebook Business Page and routes messages to HubSpot.",
     type: "tip",
@@ -8257,6 +8266,7 @@ var ARTICLES = [
   },
   {
     slug: "clone-records",
+    draft: true,
     title: "Clone a deal or other record",
     excerpt: "How to clone a HubSpot record, who can do it, the Enterprise requirement for custom objects, and how to find cloned records later.",
     type: "tip",
@@ -8273,6 +8283,7 @@ var ARTICLES = [
   },
   {
     slug: "replace-file-keep-url",
+    draft: true,
     title: "Replace a file and keep the same URL",
     excerpt: "How to replace a file in HubSpot's files tool so links keep working, and the caching delay before the new version shows.",
     type: "tip",
@@ -8577,6 +8588,7 @@ var ARTICLES = [
   },
   {
     slug: "ticket-notifications",
+    draft: true,
     title: "Get notified about new or assigned tickets",
     excerpt: "How HubSpot user notifications work for tickets and other activity, the daily email cap, and what can't be customized.",
     type: "tip",
@@ -8629,6 +8641,7 @@ var ARTICLES = [
   },
   {
     slug: "nps-surveys",
+    draft: true,
     title: "Customer loyalty (NPS) surveys",
     excerpt: "How HubSpot NPS surveys are sent by email or web page, why recipients don't need to be marketing contacts, and where the automation lives.",
     type: "tip",
@@ -8896,6 +8909,7 @@ var ARTICLES = [
   },
   {
     slug: "customer-agent-ai",
+    draft: true,
     title: "HubSpot's customer agent: what it answers and when it hands off",
     excerpt: "How HubSpot's AI customer agent answers from your content, performs actions, hands off to people, and what reply recommendations cost.",
     type: "tip",
@@ -10962,6 +10976,7 @@ var ARTICLES = [
   },
   {
     slug: "dashboard-filters",
+    draft: true,
     title: "Filter a whole dashboard",
     excerpt: "How HubSpot dashboard filters apply, data source rules, and quick filters.",
     type: "tip",
@@ -11284,6 +11299,7 @@ var ARTICLES = [
   },
   {
     slug: "call-transcripts-quality",
+    draft: true,
     title: "How HubSpot improves call transcripts",
     excerpt: "How HubSpot uses account data to improve transcription and what that means for privacy.",
     type: "tip",
@@ -11497,6 +11513,7 @@ var ARTICLES = [
   },
   {
     slug: "google-drive-integration",
+    draft: true,
     title: "Connect Google Drive to HubSpot",
     excerpt: "How the Google Drive integration works per user and its file access rules.",
     type: "tip",
@@ -12215,6 +12232,7 @@ var ARTICLES = [
   },
   {
     slug: "social-link-shortening",
+    draft: true,
     title: "Why HubSpot shortens links in social posts",
     excerpt: "How automatic link shortening works in HubSpot social and its effect on X posts.",
     type: "tip",
@@ -12625,6 +12643,7 @@ var ARTICLES = [
   },
   {
     slug: "dynamic-sequences",
+    draft: true,
     title: "Dynamic sequences: tasks only for engaged contacts",
     excerpt: "How HubSpot dynamic sequences combine automated emails with tasks for contacts who engage.",
     type: "tip",
@@ -13630,6 +13649,7 @@ var ARTICLES = [
   },
   {
     slug: "blog-featured-image",
+    draft: true,
     title: "Set a featured image for blog listings and social shares",
     excerpt: "How HubSpot featured images work on blog listing pages and social previews.",
     type: "tip",
@@ -14773,6 +14793,7 @@ var ARTICLES = [
   },
   {
     slug: "hosted-email-inbox",
+    draft: true,
     title: "Connect a group, alias or shared mailbox to the inbox",
     excerpt: "When to use HubSpot's hosted email for the conversations inbox.",
     type: "tip",

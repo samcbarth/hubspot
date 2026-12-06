@@ -368,13 +368,31 @@ for (const sec of SECTIONS) {
 
 /* ---------- sitemap ---------- */
 const today = new Date().toISOString().slice(0, 10);
+// lastmod must only move when a page really changes. Bumping every page on every build tells
+// Google the dates are meaningless, so it stops trusting them.
+// Static pages: date of the last git commit that touched the file, else the date already in sitemap.xml.
+const prevLastmod = {};
+try {
+  const prev = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  for (const m of prev.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) prevLastmod[m[1]] = m[2];
+} catch (e) { console.warn(`sitemap: could not read previous sitemap.xml (${e.message}); static pages fall back to git dates or today.`); }
+function staticLastmod(loc, file) {
+  try {
+    const d = require('child_process').execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  } catch (e) { console.warn(`sitemap: git log failed for ${file} (${e.message}); using previous lastmod.`); }
+  return prevLastmod[loc] || today;
+}
+// Topic hubs: the newest verified date among the published articles they list.
+function hubLastmod(sec) {
+  const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
+  const dates = sec.topics.map(t => bySlug[t.host]).filter(a => a && !a.draft).map(a => a.verified).filter(Boolean).sort();
+  return dates.pop() || prevLastmod[`${SITE}/topics/${sec.slug}/`] || today;
+}
 const urls = [
   { loc: `${SITE}/`, lastmod: published[0] ? published.map(a => a.verified).sort().pop() : today },
-  { loc: `${SITE}/link-builder.html`, lastmod: today },
-  { loc: `${SITE}/request-a-fix.html`, lastmod: today },
-  { loc: `${SITE}/about.html`, lastmod: today },
-  { loc: `${SITE}/book.html`, lastmod: today },
-  ...SECTIONS.map(sec => ({ loc: `${SITE}/topics/${sec.slug}/`, lastmod: today })),
+  ...['link-builder.html', 'request-a-fix.html', 'about.html', 'book.html'].map(f => ({ loc: `${SITE}/${f}`, lastmod: staticLastmod(`${SITE}/${f}`, f) })),
+  ...SECTIONS.map(sec => ({ loc: `${SITE}/topics/${sec.slug}/`, lastmod: hubLastmod(sec) })),
   ...published.map(a => ({ loc: `${SITE}/articles/${a.slug}/`, lastmod: a.verified })),
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);

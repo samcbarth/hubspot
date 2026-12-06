@@ -163,16 +163,6 @@
     <category>Records</category>
   </item>
   <item>
-    <title>Find out when a HubSpot record was associated or unlinked</title>
-    <link>https://hubspot.samcbarth.com/articles/association-history/</link>
-    <guid>https://hubspot.samcbarth.com/articles/association-history/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How to use View association history and Review associations on a HubSpot record to see when associations were created, changed or removed, and to bulk remove them.</description>
-    <category>Smart CRM</category>
-    <category>Associations</category>
-    <category>Records</category>
-  </item>
-  <item>
     <title>HubSpot calculated properties: calculation formulas, rollups, and stage calculated properties that are off by default</title>
     <link>https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/</link>
     <guid>https://hubspot.samcbarth.com/articles/stage-calculated-properties-off-by-default/</guid>
@@ -294,16 +284,6 @@
     <category>Account settings</category>
   </item>
   <item>
-    <title>Identify logged-in visitors in HubSpot chat with the visitor identification API</title>
-    <link>https://hubspot.samcbarth.com/articles/visitor-identification-api/</link>
-    <guid>https://hubspot.samcbarth.com/articles/visitor-identification-api/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How to pass an already-authenticated user to the HubSpot chat widget with a server-generated token, so chats land on the right contact.</description>
-    <category>Smart CRM</category>
-    <category>Inbox</category>
-    <category>API</category>
-  </item>
-  <item>
     <title>HubSpot property history: see who changed a value, export history, and read it through the API (50-record limit)</title>
     <link>https://hubspot.samcbarth.com/articles/property-history-api/</link>
     <guid>https://hubspot.samcbarth.com/articles/property-history-api/</guid>
@@ -312,16 +292,6 @@
     <category>Smart CRM</category>
     <category>API</category>
     <category>Properties</category>
-  </item>
-  <item>
-    <title>Manage HubSpot blog authors and tags</title>
-    <link>https://hubspot.samcbarth.com/articles/blog-authors-and-tags/</link>
-    <guid>https://hubspot.samcbarth.com/articles/blog-authors-and-tags/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>Where HubSpot keeps blog authors and tags, how to add them to posts, and how tags shape your blog&#39;s listing pages.</description>
-    <category>Content Hub</category>
-    <category>Marketing Hub</category>
-    <category>Website</category>
   </item>
   <item>
     <title>Connect a WordPress site to HubSpot with the official plugin</title>
@@ -407,15 +377,6 @@
     <category>Email</category>
   </item>
   <item>
-    <title>Out-of-office replies and sequences: when contacts stay enrolled</title>
-    <link>https://hubspot.samcbarth.com/articles/sequences-out-of-office-replies/</link>
-    <guid>https://hubspot.samcbarth.com/articles/sequences-out-of-office-replies/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>Which automated replies HubSpot sequences ignore, the known case that still unenrolls contacts, and what unenrolling does and doesn&#39;t undo.</description>
-    <category>Sales Hub</category>
-    <category>Email</category>
-  </item>
-  <item>
     <title>HubSpot property types: dropdown vs checkboxes, labels vs internal names, unique values, URL, Industry and Time zone</title>
     <link>https://hubspot.samcbarth.com/articles/dropdown-vs-multiple-checkboxes/</link>
     <guid>https://hubspot.samcbarth.com/articles/dropdown-vs-multiple-checkboxes/</guid>
@@ -433,16 +394,6 @@
     <category>Sales Hub</category>
     <category>Smart CRM</category>
     <category>Tasks</category>
-  </item>
-  <item>
-    <title>Filter segments and reports by association label</title>
-    <link>https://hubspot.samcbarth.com/articles/filter-by-association-labels/</link>
-    <guid>https://hubspot.samcbarth.com/articles/filter-by-association-labels/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>Where HubSpot lets you use association labels as filters, the subscription needed for segments, and how labels work in custom reports.</description>
-    <category>Smart CRM</category>
-    <category>Associations</category>
-    <category>Reports</category>
   </item>
   <item>
     <title>HubSpot form settings and spam: submissions marked as spam, reCAPTCHA, blocked domains, file uploads and logic</title>
@@ -573,26 +524,6 @@
     <category>Dashboards</category>
   </item>
   <item>
-    <title>Scan business cards into HubSpot</title>
-    <link>https://hubspot.samcbarth.com/articles/mobile-business-card-scanner/</link>
-    <guid>https://hubspot.samcbarth.com/articles/mobile-business-card-scanner/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How the HubSpot mobile app imports contacts from business cards and QR codes, and which devices support it.</description>
-    <category>Smart CRM</category>
-    <category>Mobile</category>
-    <category>Import</category>
-  </item>
-  <item>
-    <title>Enroll contacts in a sequence with a workflow</title>
-    <link>https://hubspot.samcbarth.com/articles/enroll-in-sequence-workflow/</link>
-    <guid>https://hubspot.samcbarth.com/articles/enroll-in-sequence-workflow/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How the Enroll in a sequence workflow action works, which tier has it, the daily send limit and the one-sequence rule.</description>
-    <category>Sales Hub</category>
-    <category>Sequences</category>
-    <category>Workflows</category>
-  </item>
-  <item>
     <title>HubSpot meetings links: calendar sync, video links, group and round robin pages, rotations and offboarding</title>
     <link>https://hubspot.samcbarth.com/articles/video-conferencing-meetings/</link>
     <guid>https://hubspot.samcbarth.com/articles/video-conferencing-meetings/</guid>
@@ -644,27 +575,6 @@
     <category>Reporting</category>
   </item>
   <item>
-    <title>Show related blog posts by tag</title>
-    <link>https://hubspot.samcbarth.com/articles/related-blog-posts/</link>
-    <guid>https://hubspot.samcbarth.com/articles/related-blog-posts/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot&#39;s related_blog_posts HubL tag lists posts by tag, author or blog, and why it isn&#39;t an editable module.</description>
-    <category>Content Hub</category>
-    <category>Blog</category>
-    <category>HubL</category>
-  </item>
-  <item>
-    <title>Bring Facebook Messenger into the HubSpot inbox</title>
-    <link>https://hubspot.samcbarth.com/articles/facebook-messenger-inbox/</link>
-    <guid>https://hubspot.samcbarth.com/articles/facebook-messenger-inbox/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How connecting Facebook Messenger as an inbox channel adds a chatflow to your Facebook Business Page and routes messages to HubSpot.</description>
-    <category>Service Hub</category>
-    <category>Marketing Hub</category>
-    <category>Inbox</category>
-    <category>Chat</category>
-  </item>
-  <item>
     <title>Sync Google Contacts with HubSpot</title>
     <link>https://hubspot.samcbarth.com/articles/google-contacts-sync/</link>
     <guid>https://hubspot.samcbarth.com/articles/google-contacts-sync/</guid>
@@ -696,43 +606,6 @@
     <category>Notifications</category>
   </item>
   <item>
-    <title>Clone a deal or other record</title>
-    <link>https://hubspot.samcbarth.com/articles/clone-records/</link>
-    <guid>https://hubspot.samcbarth.com/articles/clone-records/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How to clone a HubSpot record, who can do it, the Enterprise requirement for custom objects, and how to find cloned records later.</description>
-    <category>Smart CRM</category>
-    <category>Records</category>
-  </item>
-  <item>
-    <title>Replace a file and keep the same URL</title>
-    <link>https://hubspot.samcbarth.com/articles/replace-file-keep-url/</link>
-    <guid>https://hubspot.samcbarth.com/articles/replace-file-keep-url/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How to replace a file in HubSpot&#39;s files tool so links keep working, and the caching delay before the new version shows.</description>
-    <category>Content Hub</category>
-    <category>Marketing Hub</category>
-    <category>Files</category>
-  </item>
-  <item>
-    <title>Get notified about new or assigned tickets</title>
-    <link>https://hubspot.samcbarth.com/articles/ticket-notifications/</link>
-    <guid>https://hubspot.samcbarth.com/articles/ticket-notifications/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot user notifications work for tickets and other activity, the daily email cap, and what can&#39;t be customized.</description>
-    <category>Service Hub</category>
-    <category>Notifications</category>
-  </item>
-  <item>
-    <title>Customer loyalty (NPS) surveys</title>
-    <link>https://hubspot.samcbarth.com/articles/nps-surveys/</link>
-    <guid>https://hubspot.samcbarth.com/articles/nps-surveys/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot NPS surveys are sent by email or web page, why recipients don&#39;t need to be marketing contacts, and where the automation lives.</description>
-    <category>Service Hub</category>
-    <category>Surveys</category>
-  </item>
-  <item>
     <title>HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options</title>
     <link>https://hubspot.samcbarth.com/articles/ticket-categories/</link>
     <guid>https://hubspot.samcbarth.com/articles/ticket-categories/</guid>
@@ -741,16 +614,6 @@
     <category>Service Hub</category>
     <category>Tickets</category>
     <category>Properties</category>
-  </item>
-  <item>
-    <title>HubSpot&#39;s customer agent: what it answers and when it hands off</title>
-    <link>https://hubspot.samcbarth.com/articles/customer-agent-ai/</link>
-    <guid>https://hubspot.samcbarth.com/articles/customer-agent-ai/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot&#39;s AI customer agent answers from your content, performs actions, hands off to people, and what reply recommendations cost.</description>
-    <category>Service Hub</category>
-    <category>AI</category>
-    <category>Chat</category>
   </item>
   <item>
     <title>Use the HubSpot mobile app offline</title>
@@ -772,26 +635,6 @@
     <category>Calling</category>
   </item>
   <item>
-    <title>Filter a whole dashboard</title>
-    <link>https://hubspot.samcbarth.com/articles/dashboard-filters/</link>
-    <guid>https://hubspot.samcbarth.com/articles/dashboard-filters/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot dashboard filters apply, data source rules, and quick filters.</description>
-    <category>Smart CRM</category>
-    <category>Dashboards</category>
-  </item>
-  <item>
-    <title>How HubSpot improves call transcripts</title>
-    <link>https://hubspot.samcbarth.com/articles/call-transcripts-quality/</link>
-    <guid>https://hubspot.samcbarth.com/articles/call-transcripts-quality/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot uses account data to improve transcription and what that means for privacy.</description>
-    <category>Sales Hub</category>
-    <category>Service Hub</category>
-    <category>Calling</category>
-    <category>Conversation intelligence</category>
-  </item>
-  <item>
     <title>Report on custom events</title>
     <link>https://hubspot.samcbarth.com/articles/analyze-custom-behavioral-events/</link>
     <guid>https://hubspot.samcbarth.com/articles/analyze-custom-behavioral-events/</guid>
@@ -800,24 +643,6 @@
     <category>Marketing Hub</category>
     <category>Custom events</category>
     <category>Reports</category>
-  </item>
-  <item>
-    <title>Connect Google Drive to HubSpot</title>
-    <link>https://hubspot.samcbarth.com/articles/google-drive-integration/</link>
-    <guid>https://hubspot.samcbarth.com/articles/google-drive-integration/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How the Google Drive integration works per user and its file access rules.</description>
-    <category>Smart CRM</category>
-    <category>Integrations</category>
-  </item>
-  <item>
-    <title>Why HubSpot shortens links in social posts</title>
-    <link>https://hubspot.samcbarth.com/articles/social-link-shortening/</link>
-    <guid>https://hubspot.samcbarth.com/articles/social-link-shortening/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How automatic link shortening works in HubSpot social and its effect on X posts.</description>
-    <category>Marketing Hub</category>
-    <category>Social</category>
   </item>
   <item>
     <title>Connect HubSpot to Zapier</title>
@@ -829,15 +654,6 @@
     <category>Integrations</category>
   </item>
   <item>
-    <title>Dynamic sequences: tasks only for engaged contacts</title>
-    <link>https://hubspot.samcbarth.com/articles/dynamic-sequences/</link>
-    <guid>https://hubspot.samcbarth.com/articles/dynamic-sequences/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot dynamic sequences combine automated emails with tasks for contacts who engage.</description>
-    <category>Sales Hub</category>
-    <category>Sequences</category>
-  </item>
-  <item>
     <title>HubSpot quotes, products and payments: price books, tiered pricing, legacy quotes, payment links and invoices</title>
     <link>https://hubspot.samcbarth.com/articles/price-books/</link>
     <guid>https://hubspot.samcbarth.com/articles/price-books/</guid>
@@ -845,16 +661,6 @@
     <description>What Sales Hub and Revenue Hub each cover for products, price books, tiered pricing and quotes, quote approvals and e-signatures, legacy quote rules, payment links with HubSpot payments or Stripe, and invoice and subscription limits.</description>
     <category>Sales Hub</category>
     <category>Products</category>
-  </item>
-  <item>
-    <title>Set a featured image for blog listings and social shares</title>
-    <link>https://hubspot.samcbarth.com/articles/blog-featured-image/</link>
-    <guid>https://hubspot.samcbarth.com/articles/blog-featured-image/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>How HubSpot featured images work on blog listing pages and social previews.</description>
-    <category>Content Hub</category>
-    <category>Marketing Hub</category>
-    <category>Blog</category>
   </item>
   <item>
     <title>Understand a campaign&#39;s influenced contacts</title>
@@ -914,15 +720,6 @@
     <category>Service Hub</category>
     <category>Integrations</category>
     <category>Surveys</category>
-  </item>
-  <item>
-    <title>Connect a group, alias or shared mailbox to the inbox</title>
-    <link>https://hubspot.samcbarth.com/articles/hosted-email-inbox/</link>
-    <guid>https://hubspot.samcbarth.com/articles/hosted-email-inbox/</guid>
-    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
-    <description>When to use HubSpot&#39;s hosted email for the conversations inbox.</description>
-    <category>Service Hub</category>
-    <category>Inbox</category>
   </item>
   <item>
     <title>Embed HubSpot content on another site</title>
