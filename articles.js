@@ -1306,6 +1306,7 @@ var ARTICLES = [
   },
   {
     slug: "customize-lifecycle-stages",
+    draft: true,
     title: "Customize HubSpot lifecycle stages: add, rename, and what contacts and companies share",
     excerpt: "Where lifecycle stages are customized in HubSpot, what contacts and companies share, the warning for integrations, and what blocks deleting a stage.",
     type: "guide",
@@ -1322,6 +1323,7 @@ var ARTICLES = [
   },
   {
     slug: "lifecycle-stage-automation-deals",
+    draft: true,
     title: "HubSpot lifecycle stage automation: Opportunity when a deal is created, Customer when it is won",
     excerpt: "The Automate tab for lifecycle stages in HubSpot: sync lifecycle stages from the primary company, set a stage when a deal is created, and set a stage when a deal is won.",
     type: "tip",
@@ -1756,6 +1758,7 @@ var ARTICLES = [
   },
   {
     slug: "inbox-allow-and-deny-list",
+    draft: true,
     title: "HubSpot inbox allow and deny list: control what gets marked as spam",
     excerpt: "The Allow & Deny List in HubSpot inbox and help desk settings: always allow or always mark as spam by email or domain, the automatic spam categories, and the rules that cannot be overridden.",
     type: "tip",
@@ -1879,6 +1882,7 @@ var ARTICLES = [
   },
   {
     slug: "recurring-meetings-not-logging",
+    draft: true,
     title: "Recurring client meetings not logging in HubSpot: what to check, in order",
     excerpt: "Why standing client meetings may never reach the contact record, what HubSpot's calendar sync does with recurring events, and what we found when we checked one user's series.",
     type: "guide",
@@ -2075,6 +2079,7 @@ var ARTICLES = [
   },
   {
     slug: "audit-company-lifecycle-stages",
+    draft: true,
     title: "Audit company lifecycle stages against invoices and won deals",
     excerpt: "Company lifecycle stages drift. How to check them against paid invoices and closed won deals, and why moving a stage backwards takes a manual step.",
     type: "guide",
@@ -2398,6 +2403,7 @@ var ARTICLES = [
   },
   {
     slug: "log-sms-to-contact-timeline-api",
+    draft: true,
     title: "Log an SMS to a HubSpot contact's timeline with the API: the association you cannot skip",
     excerpt: "How to create an SMS communication record on a contact with the CRM API, the association type that makes it show on the timeline, and the phone matching trap in automation tools.",
     type: "tip",
@@ -2714,6 +2720,7 @@ var ARTICLES = [
   },
   {
     slug: "marketing-studio-campaigns",
+    draft: true,
     title: "HubSpot campaigns in Marketing Studio: create a campaign and attach its assets",
     excerpt: "Where HubSpot campaigns live now, what a campaign holds, how to add existing assets, and the AI setting Marketing Studio needs.",
     type: "tip",
@@ -3794,6 +3801,7 @@ var ARTICLES = [
   },
   {
     slug: "agent-hub-context",
+    draft: true,
     title: "Agent Hub context: what HubSpot's AI knows about your business, and how to correct it",
     excerpt: "Where HubSpot keeps the business context its AI tools use, the difference between context and knowledge vaults, and how to add or fix it.",
     type: "tip",
@@ -4169,6 +4177,7 @@ var ARTICLES = [
   },
   {
     slug: "associations-v4-api-labels",
+    draft: true,
     title: "Association labels through the v4 API: find the type ID, then associate",
     excerpt: "How to look up association label type IDs and create labeled associations in bulk with HubSpot's v4 associations API.",
     type: "tip",
@@ -5106,6 +5115,7 @@ var ARTICLES = [
   },
   {
     slug: "custom-events-api",
+    draft: true,
     title: "Custom events: track product and app activity in HubSpot",
     excerpt: "Where HubSpot's Event Management lives, the event types it shows, how to send custom event occurrences by API, and the legacy events cut-off.",
     type: "tip",
