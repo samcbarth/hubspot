@@ -7,7 +7,7 @@ Order: clicks, then impressions, from Search Console Sep 23 to Dec 4, 2026. Topi
 
 | # | Article | Clicks | Impressions | Avg position | Validated | Topic guide | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | replace-brand-domain | 2 | 59 | 20.0 | yes | yes | todo |
+| 1 | replace-brand-domain | 2 | 59 | 20.0 | yes | yes | done 2026-12-07 |
 | 2 | restore-deleted-activity | 2 | 58 | 8.4 | yes | yes | todo |
 | 3 | teams-integration-user-permissions | 2 | 41 | 16.5 | yes | yes | todo |
 | 4 | property-history-api | 2 | 41 | 8.5 | yes | yes | todo |

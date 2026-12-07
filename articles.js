@@ -6024,6 +6024,7 @@ var ARTICLES = [
   },
   {
     slug: "replace-brand-domain",
+    updated: "2026-12-07",
     title: "HubSpot domains and SSL: connecting, certificate provisioning, reverse proxies and custom SSL",
     excerpt: "Domain limits by tier, how HubSpot's free SSL is issued and renewed, pre-provisioning a live HTTPS site, reverse proxy requirements, custom SSL, security headers, and the 2027 certificate lifetime change.",
     type: "guide",

@@ -34,7 +34,7 @@
       "headline": "HubSpot domains and SSL: connecting, certificate provisioning, reverse proxies and custom SSL",
       "description": "Domain limits by tier, how HubSpot's free SSL is issued and renewed, pre-provisioning a live HTTPS site, reverse proxy requirements, custom SSL, security headers, and the 2027 certificate lifetime change.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-07",
       "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/replace-brand-domain/og.png",
@@ -185,6 +185,24 @@
           <li><strong>Keep the CNAME pointed at HubSpot.</strong> With renewals every few weeks, a DNS change that breaks the CNAME shows up as an expired certificate much sooner than it used to.</li>
           <li><strong>Check CAA records.</strong> If someone adds CAA records for another certificate authority and leaves out <code>pki.goog</code>, the next renewal fails.</li>
         </ul>
+
+        <h2>10. From client work: DNS is the real job</h2>
+        <p>Almost every client I work with uses HubSpot and has a website, and I have set up domains for nearly all of them. The HubSpot side is rarely the hard part. The hard part is getting the client to understand DNS records and where their web hosting lives. Most of them are on GoDaddy. I have also worked with Squarespace.</p>
+        <p>Many companies have more than one domain: a subdomain they want to use, or a separate domain for cold sends and cold outreach so it does not hit their main website domain. For each one I work with the client to get the records in place:</p>
+        <ul>
+          <li>SPF and DMARC records</li>
+          <li>The SSL records</li>
+          <li>Any CNAME or TXT records HubSpot asks for</li>
+          <li>Name servers listed out properly</li>
+        </ul>
+        <p>What goes wrong most often:</p>
+        <ul>
+          <li><strong>The client cannot find it.</strong> Nobody knows who holds the domain login or where DNS is managed.</li>
+          <li><strong>Wrong DNS host.</strong> The name servers point somewhere else, so records get added in a place that does nothing.</li>
+          <li><strong>Duplicate SPF.</strong> The domain already has an SPF record and a second one gets added instead of merging them.</li>
+          <li><strong>Cold outreach from the main domain.</strong> Cold sends went out from the main domain before a separate one was set up.</li>
+        </ul>
+        <p>My usual approach is to send the client the exact records, and the client or their IT adds them.</p>
 
         <h2>Common questions</h2>
         <h3>My SSL has been "pending" for hours. What do I check?</h3>

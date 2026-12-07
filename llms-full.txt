@@ -5714,6 +5714,32 @@ Replacing a brand domain (example.com becomes newname.com) needs the Domain sett
 
 - Check CAA records. If someone adds CAA records for another certificate authority and leaves out pki.goog, the next renewal fails.
 
+## 10. From client work: DNS is the real job
+
+Almost every client I work with uses HubSpot and has a website, and I have set up domains for nearly all of them. The HubSpot side is rarely the hard part. The hard part is getting the client to understand DNS records and where their web hosting lives. Most of them are on GoDaddy. I have also worked with Squarespace.
+
+Many companies have more than one domain: a subdomain they want to use, or a separate domain for cold sends and cold outreach so it does not hit their main website domain. For each one I work with the client to get the records in place:
+
+- SPF and DMARC records
+
+- The SSL records
+
+- Any CNAME or TXT records HubSpot asks for
+
+- Name servers listed out properly
+
+What goes wrong most often:
+
+- The client cannot find it. Nobody knows who holds the domain login or where DNS is managed.
+
+- Wrong DNS host. The name servers point somewhere else, so records get added in a place that does nothing.
+
+- Duplicate SPF. The domain already has an SPF record and a second one gets added instead of merging them.
+
+- Cold outreach from the main domain. Cold sends went out from the main domain before a separate one was set up.
+
+My usual approach is to send the client the exact records, and the client or their IT adds them.
+
 ## Common questions
 
 ### My SSL has been "pending" for hours. What do I check?
