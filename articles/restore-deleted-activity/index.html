@@ -34,7 +34,7 @@
       "headline": "Restore deleted data in HubSpot: records, activities, and rolling back CRM changes",
       "description": "The three HubSpot undo tools and their windows: restore deleted records (90 days, 10,000 at a time), restore deleted activity on a record (90 days), and Restore CRM changes to roll back workflow, import or manual edits (14 days).",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-08",
       "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/restore-deleted-activity/og.png",
@@ -167,6 +167,17 @@
           <li><strong>More objects are covered.</strong> Leads, orders, marketing events and custom objects are on the list, so restore works for newer sales objects as well as the classic four.</li>
           <li><strong>Exports are your long-term backup.</strong> The restore windows are 14 and 90 days. For anything older, keep scheduled exports, see <a href="../export-records-from-a-view/">exports</a>.</li>
         </ul>
+
+        <h2>6. From client work: deleting instead of merging</h2>
+        <p>I see this a lot when clients clean up their data in HubSpot. Most of the time they delete records when they should be merging them. One golf company with millions of records deleted more than 10,000 records in a single day.</p>
+        <p>In the past we often fixed this by hand, updating the remaining records from the context and information the client gave us. Some cases need a check with the client first: which record should be primary, and which information to keep.</p>
+        <p>Most of the time we can just restore the records. My process:</p>
+        <ul>
+          <li><strong>Restore the deleted records</strong> from Actions, Restore records.</li>
+          <li><strong>Confirm with the client</strong> which record is primary and what information to keep.</li>
+          <li><strong>Merge</strong> the restored record into the primary.</li>
+        </ul>
+        <p><strong>Merge, do not delete.</strong> Merging keeps the activity from both records together, which is much better in the long run.</p>
 
         <h2>Common questions</h2>
         <h3>A workflow overwrote a field on thousands of contacts. Can I undo it?</h3>

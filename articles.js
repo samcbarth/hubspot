@@ -3518,6 +3518,7 @@ var ARTICLES = [
   },
   {
     slug: "restore-deleted-activity",
+    updated: "2026-12-08",
     title: "Restore deleted data in HubSpot: records, activities, and rolling back CRM changes",
     excerpt: "The three HubSpot undo tools and their windows: restore deleted records (90 days, 10,000 at a time), restore deleted activity on a record (90 days), and Restore CRM changes to roll back workflow, import or manual edits (14 days).",
     type: "guide",

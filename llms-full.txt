@@ -3517,6 +3517,22 @@ Act fast. After 14 days this tool cannot help, and you are left with property hi
 
 - Exports are your long-term backup. The restore windows are 14 and 90 days. For anything older, keep scheduled exports, see exports.
 
+## 6. From client work: deleting instead of merging
+
+I see this a lot when clients clean up their data in HubSpot. Most of the time they delete records when they should be merging them. One golf company with millions of records deleted more than 10,000 records in a single day.
+
+In the past we often fixed this by hand, updating the remaining records from the context and information the client gave us. Some cases need a check with the client first: which record should be primary, and which information to keep.
+
+Most of the time we can just restore the records. My process:
+
+- Restore the deleted records from Actions, Restore records.
+
+- Confirm with the client which record is primary and what information to keep.
+
+- Merge the restored record into the primary.
+
+Merge, do not delete. Merging keeps the activity from both records together, which is much better in the long run.
+
 ## Common questions
 
 ### A workflow overwrote a field on thousands of contacts. Can I undo it?
