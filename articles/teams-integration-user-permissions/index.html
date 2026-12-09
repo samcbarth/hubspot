@@ -34,7 +34,7 @@
       "headline": "HubSpot with Microsoft Teams, SharePoint and OneDrive: admin vs user install, user mapping and file cards",
       "description": "Admin-level vs user-level Microsoft Teams installs, mapping each HubSpot user to Teams, what the integration does, why it works for some users and not others, and setting up SharePoint and OneDrive files on records.",
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-09",
       "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/teams-integration-user-permissions/og.png",
@@ -165,6 +165,22 @@
           <li><strong>User-level installs.</strong> People can connect Teams for themselves without a Microsoft admin, for notifications, tasks and tickets, and meeting links. Everything else needs the admin-level install.</li>
           <li><strong>Microsoft-side access decides a lot.</strong> Admin consent, Entra group assignment and per-user prompts all have to line up, and they are fixed in Microsoft, not HubSpot. The same applies to Outlook, see <a href="../office-365-add-in-troubleshoot/">HubSpot with Outlook</a>.</li>
         </ul>
+
+        <h2>7. From client work: getting IT to open it up in Microsoft</h2>
+        <p>I have set up the Teams integration for countless companies that run on Microsoft Office. The biggest thing is getting beyond the data sync settings you can configure in the HubSpot UI. When a user cannot get Teams connected to their meetings link, it is usually blocked on the Microsoft side.</p>
+        <p>Two layers of permissions have to be opened up, and both happen in Microsoft, not HubSpot:</p>
+        <ul>
+          <li><strong>Admin permissions.</strong> An admin opens up the permissions for HubSpot in the Microsoft Teams admin center and the Microsoft Apps admin center. It is not just the Teams settings.</li>
+          <li><strong>User permissions.</strong> Each user then opens up the permissions on their own account. That happens inside Microsoft Teams, where they log in and do everything from there.</li>
+        </ul>
+        <p>My process:</p>
+        <ul>
+          <li><strong>Connect in HubSpot first.</strong> Once that is done, you will see the connection already made on the Microsoft side.</li>
+          <li><strong>Get on the phone with their IT department.</strong> You need someone with access to the Microsoft Teams admin center and the Microsoft Apps admin center to open up the permissions for HubSpot.</li>
+          <li><strong>Have each user open up the permissions</strong> on their own account in Microsoft Teams.</li>
+          <li><strong>Check that each HubSpot piece is checked off.</strong> For example: meetings and transcript notes are synced, and your meetings link uses your Teams virtual call room.</li>
+        </ul>
+        <p>A lot of the cybersecurity companies I work with right now use Microsoft, and they want to make sure they do not give access to apps they do not want to. Plan for the IT call from the start.</p>
 
         <h2>Common questions</h2>
         <h3>We approved the app but a user still cannot add Teams links.</h3>

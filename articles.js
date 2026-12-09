@@ -1829,6 +1829,7 @@ var ARTICLES = [
   },
   {
     slug: "teams-integration-user-permissions",
+    updated: "2026-12-09",
     title: "HubSpot with Microsoft Teams, SharePoint and OneDrive: admin vs user install, user mapping and file cards",
     excerpt: "Admin-level vs user-level Microsoft Teams installs, mapping each HubSpot user to Teams, what the integration does, why it works for some users and not others, and setting up SharePoint and OneDrive files on records.",
     type: "guide",
