@@ -2970,6 +2970,22 @@ If your script pages at 100 for normal reads, drop to 50 when you add history. P
 
 - Know your sources. When workflows, integrations and AI tools all edit the same records, sourceType and sourceId in the history are how you tell them apart.
 
+## 7. From client work: tracing changes back to an integration
+
+This happens all the time. Clients see a property value change and don't know why or what happened to it. Property history is where I start: click into the property on the record and you can see when the value was updated and where the update came from.
+
+A lot of the time the cause is an errant integration that's been connected. We've traced changes back to tools like SyncSmart, Make and Zapier, and to native integrations too.
+
+ConnectWise is an example where this comes up a lot. You can have the native data sync integration, and then also control it from an iPaaS like SyncSmart. That gives you several places where different mappings can be set up, and a lot of places where it can go wrong.
+
+My process:
+
+- Confirm where the change comes from in the property history on the record.
+
+- Isolate it inside that connection. There's usually a connection platform that lets you control the mappings, so find the mapping that writes to that property there.
+
+- Check the data sync settings. Many HubSpot integrations are built as data sync apps. That framework gave developers a basic UI for companies to configure their native integrations with HubSpot, and it's often where the mapping lives.
+
 ## Common questions
 
 ### How do I see who changed a property?

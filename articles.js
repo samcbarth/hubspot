@@ -4387,6 +4387,7 @@ var ARTICLES = [
   },
   {
     slug: "property-history-api",
+    updated: "2026-12-11",
     title: "HubSpot property history: see who changed a value, export history, and read it through the API (50-record limit)",
     excerpt: "Property history on a record, exporting history for many records, and the propertiesWithHistory API parameter, with the real response format and the 50-record cap on list and batch reads found in a live test.",
     type: "guide",

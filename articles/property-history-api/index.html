@@ -34,7 +34,7 @@
       "headline": "HubSpot property history: see who changed a value, export history, and read it through the API (50-record limit)",
       "description": "Property history on a record, exporting history for many records, and the propertiesWithHistory API parameter, with the real response format and the 50-record cap on list and batch reads found in a live test.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-11",
       "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/property-history-api/og.png",
@@ -166,6 +166,17 @@
         <ul>
           <li><strong>Dated API versions.</strong> <code>propertiesWithHistory</code> worked on the <code>2026-09</code> batch read endpoint in my test. Move scripts to the dated URLs, since v4 and 2025-09 become unsupported in March 2027. See <a href="../hubspot-api-rate-limits/">API versioning</a>.</li>
           <li><strong>Know your sources.</strong> When workflows, integrations and AI tools all edit the same records, <code>sourceType</code> and <code>sourceId</code> in the history are how you tell them apart.</li>
+        </ul>
+
+        <h2>7. From client work: tracing changes back to an integration</h2>
+        <p>This happens all the time. Clients see a property value change and don't know why or what happened to it. Property history is where I start: click into the property on the record and you can see when the value was updated and where the update came from.</p>
+        <p>A lot of the time the cause is an errant integration that's been connected. We've traced changes back to tools like SyncSmart, Make and Zapier, and to native integrations too.</p>
+        <p>ConnectWise is an example where this comes up a lot. You can have the native data sync integration, and then also control it from an iPaaS like SyncSmart. That gives you several places where different mappings can be set up, and a lot of places where it can go wrong.</p>
+        <p>My process:</p>
+        <ul>
+          <li><strong>Confirm where the change comes from</strong> in the property history on the record.</li>
+          <li><strong>Isolate it inside that connection.</strong> There's usually a connection platform that lets you control the mappings, so find the mapping that writes to that property there.</li>
+          <li><strong>Check the data sync settings.</strong> Many HubSpot integrations are built as data sync apps. That framework gave developers a basic UI for companies to configure their native integrations with HubSpot, and it's often where the mapping lives.</li>
         </ul>
 
         <h2>Common questions</h2>
