@@ -19,6 +19,8 @@ Public site: https://hubspot.samcbarth.com (GitHub Pages from `main`, root folde
 
 ## Structure
 - `articles.js` is the index (home cards, search, filters, related, sitemap, feed, llms.txt).
+- `drafts/<slug>/` holds old unpublished drafts, kept out of the live crawl (`Disallow: /drafts/` in robots.txt, noindex). To publish one: `git mv drafts/<slug> articles/<slug>`, set `draft: false`, rebuild. The build fails if a published page links to an unpublished draft.
+- Related field notes cards are rendered by the build from `articles.js` (published only), so crawlers see them.
 - `partials/` holds head, header, footer. `node tools/build.js` syncs them into every page between `<!--#name-->` markers. Never edit inside those markers by hand.
 - `assets/site.js` CONFIG holds the HubSpot portal, form IDs, meetings link, GA4 slot, and vote endpoint.
 - `assets/hubspot-links.js` is the link builder library.

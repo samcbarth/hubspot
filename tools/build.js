@@ -7,6 +7,8 @@
  * - Writes static article cards into index.html for crawlers.
  * - Generates sitemap.xml, feed.xml, llms.txt from articles.js.
  * - Fails on broken article wiring (missing page, image, field, or slug mismatch).
+ * - Old unpublished drafts live in drafts/<slug>/ (blocked in robots.txt) so Google only
+ *   crawls published pages. New drafts under review can still sit in articles/<slug>/.
  */
 'use strict';
 const fs = require('fs');
@@ -29,6 +31,8 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const ASSET_VER = Object.fromEntries(['assets/site.css', 'assets/site.js'].map(f => [f, require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 10)]));
 const versionAssets = html => html.replace(/(assets\/site\.(?:css|js))(?:\?v=[a-f0-9]+)?"/g, (m, f) => `${f}?v=${ASSET_VER[f]}"`);
 const write = (p, s) => fs.writeFileSync(path.join(ROOT, p), s);
+// Where an article's page lives: drafts/<slug>/ for parked drafts, articles/<slug>/ otherwise.
+const dirOf = a => (a.draft && !a.mergedInto && fs.existsSync(path.join(ROOT, 'drafts', a.slug, 'index.html'))) ? `drafts/${a.slug}` : `articles/${a.slug}`;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- validate articles.js ---------- */
@@ -44,8 +48,9 @@ for (const a of ARTICLES) {
   for (const d of ['verified', 'published']) if (!/^\d{4}-\d{2}-\d{2}$/.test(a[d] || '')) errors.push(`${a.slug}: ${d} must be YYYY-MM-DD`);
   if (a.validated != null && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} ET$/.test(a.validated)) errors.push(`${a.slug}: validated must be "YYYY-MM-DD HH:MM ET"`);
   if (a.updated != null && !/^\d{4}-\d{2}-\d{2}$/.test(a.updated)) errors.push(`${a.slug}: updated must be YYYY-MM-DD`);
-  const page = `articles/${a.slug}/index.html`;
+  const page = `${dirOf(a)}/index.html`;
   if (!fs.existsSync(path.join(ROOT, page))) { errors.push(`${a.slug}: missing ${page}`); continue; }
+  if (!a.draft && fs.existsSync(path.join(ROOT, 'drafts', a.slug))) errors.push(`${a.slug}: published but drafts/${a.slug}/ still exists (move it to articles/)`);
   const html = read(page);
   if (a.mergedInto) {
     // Merged into a topic guide: the page is a redirect stub to the host.
@@ -61,9 +66,14 @@ for (const a of ARTICLES) {
   if (/[—]/.test(html)) errors.push(`${page}: contains an em dash`);
   const files = new Set([...html.matchAll(/(?:src|href)="([^"#?:]+\.(?:webp|png|jpe?g|gif|svg|csv|json|zip))"/g)].map(m => m[1]));
   for (const f of files) {
-    if (!fs.existsSync(path.join(ROOT, 'articles', a.slug, f))) (a.draft ? warnings : errors).push(`${page}: missing file ${f}`);
+    if (!fs.existsSync(path.join(ROOT, dirOf(a), f))) (a.draft ? warnings : errors).push(`${page}: missing file ${f}`);
   }
   if (!a.draft && !fs.existsSync(path.join(ROOT, 'articles', a.slug, 'og.png'))) warnings.push(`${a.slug}: no og.png (run python tools/og.py)`);
+  // Published pages must not link to unpublished ones (drafts are noindex or not served).
+  if (!a.draft) for (const m of html.matchAll(/href="\.\.\/([a-z0-9-]+)\/"/g)) {
+    const t = ARTICLES.find(x => x.slug === m[1]);
+    if (t && t.draft && !t.mergedInto) errors.push(`${page}: links to unpublished draft ${m[1]}`);
+  }
 }
 
 /* ---------- partials ---------- */
@@ -75,10 +85,12 @@ const partials = {
 
 function pages() {
   const out = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
-  const dir = path.join(ROOT, 'articles');
-  if (fs.existsSync(dir)) for (const s of fs.readdirSync(dir)) {
-    const p = `articles/${s}/index.html`;
-    if (fs.existsSync(path.join(ROOT, p))) out.push(p);
+  for (const d of ['articles', 'drafts']) {
+    const dir = path.join(ROOT, d);
+    if (fs.existsSync(dir)) for (const s of fs.readdirSync(dir)) {
+      const p = `${d}/${s}/index.html`;
+      if (fs.existsSync(path.join(ROOT, p))) out.push(p);
+    }
   }
   return out;
 }
@@ -246,6 +258,44 @@ function metaFor(a) {
   return `${base}${/[.!?]$/.test(base) ? '' : '.'}${tier}${when}`;
 }
 
+// Related field notes, rendered into the page so crawlers see them (site.js used to fill this in the
+// browser only, and could pick drafts). Same scoring as before, published pages only. Any published
+// article that nothing else links to is then added to its closest match, so every page gets a link in.
+const RELATED = (() => {
+  const score = (me, a) => {
+    let s = 0;
+    for (const f of a.features || []) if ((me.features || []).includes(f)) s += 3;
+    for (const h of a.hubs || []) if ((me.hubs || []).includes(h)) s += 1;
+    if ((me.related || []).includes(a.slug)) s += 10;
+    if (sectionOfHost[me.slug] && sectionOfHost[me.slug] === sectionOfHost[a.slug]) s += 2;
+    return s;
+  };
+  const rel = {};
+  for (const me of published) {
+    rel[me.slug] = published.filter(a => a.slug !== me.slug).map(a => ({ a, s: score(me, a) }))
+      .filter(x => x.s > 0).sort((x, y) => y.s - x.s || x.a.slug.localeCompare(y.a.slug)).slice(0, 3).map(x => x.a.slug);
+  }
+  const inbound = {};
+  for (const me of published) {
+    const html = read(`articles/${me.slug}/index.html`);
+    const body = (html.split('<article class="prose">')[1] || '').split('</article>')[0];
+    for (const m of body.matchAll(/href="\.\.\/([a-z0-9-]+)\/"/g)) if (m[1] !== me.slug) inbound[m[1]] = 1;
+    for (const t of rel[me.slug]) inbound[t] = 1;
+  }
+  for (const orphan of published.filter(a => !inbound[a.slug])) {
+    const host = published.filter(a => a.slug !== orphan.slug && rel[a.slug].length < 5 && !rel[a.slug].includes(orphan.slug))
+      .map(a => ({ a, s: score(a, orphan) })).sort((x, y) => y.s - x.s || x.a.slug.localeCompare(y.a.slug))[0];
+    if (host) { rel[host.a.slug].push(orphan.slug); inbound[orphan.slug] = 1; }
+  }
+  return rel;
+})();
+function relatedHTML(a, base) {
+  const bySlug = Object.fromEntries(published.map(x => [x.slug, x]));
+  const items = (RELATED[a.slug] || []).map(s => bySlug[s]).filter(Boolean);
+  if (!items.length) return '<section class="related" data-related></section>';
+  return `<section class="related" data-related data-static="1"><h2>Related field notes</h2><div class="cards">${items.map(x => cardHTML(x, base)).join('')}</div></section>`;
+}
+
 function enrichArticle(html, a, base) {
   const meta = metaFor(a);
   if (meta) {
@@ -282,6 +332,7 @@ function enrichArticle(html, a, base) {
     html = html.replace(/<nav class="crumbs" aria-label="Breadcrumb">[\s\S]*?<\/nav>/,
       `<nav class="crumbs" aria-label="Breadcrumb"><a href="${base}">All articles</a> / <a href="${base}topics/${sec.slug}/">${esc(sec.name)}</a></nav>`);
   }
+  html = html.replace(/<section class="related" data-related[^>]*>[\s\S]*?<\/section>/, () => relatedHTML(a, base));
   return html;
 }
 
@@ -359,7 +410,7 @@ for (const file of pages()) {
   let html = read(file);
   const slug = (html.match(/data-slug="([^"]+)"/) || [])[1];
   const art = slug && ARTICLES.find(a => a.slug === slug);
-  const isDraft = file.startsWith('articles/') && (!art || art.draft);
+  const isDraft = file.startsWith('drafts/') || (file.startsWith('articles/') && (!art || art.draft));
   // Merge stubs carry a meta refresh + canonical to the host and no robots tag.
   if (art && art.mergedInto) { write(file, html); continue; }
   html = versionAssets(html);

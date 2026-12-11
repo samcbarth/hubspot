@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /drafts/
 
 Sitemap: https://hubspot.samcbarth.com/sitemap.xml

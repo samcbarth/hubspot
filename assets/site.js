@@ -353,10 +353,11 @@
 
   /* ---------- Related articles ---------- */
   var relEl = $('[data-related]');
-  if (relEl && slug) {
+  // The build renders related cards into the page (data-static); only fill in if it did not.
+  if (relEl && slug && !relEl.hasAttribute('data-static')) {
     var me = ARTICLES.filter(function (a) { return a.slug === slug; })[0];
     if (me) {
-      var scored = ARTICLES.filter(function (a) { return a.slug !== slug; }).map(function (a) {
+      var scored = ARTICLES.filter(function (a) { return a.slug !== slug && !a.draft; }).map(function (a) {
         var s = 0;
         (a.features || []).forEach(function (f) { if ((me.features || []).indexOf(f) >= 0) s += 3; });
         (a.hubs || []).forEach(function (h) { if ((me.hubs || []).indexOf(h) >= 0) s += 1; });
