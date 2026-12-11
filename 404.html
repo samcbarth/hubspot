@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" data-base="/">
 <head>
+<script>
+/* Old article and draft addresses that no longer exist go to the homepage. GitHub Pages still
+   answers them with a 404 status, so search engines drop them while people land somewhere useful. */
+if (/^\/articles\//.test(location.pathname)) location.replace('/');
+</script>
 <!--#head-->
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta charset="UTF-8">
