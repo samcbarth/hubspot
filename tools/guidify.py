@@ -52,9 +52,10 @@ if S.get('howto'):
     steps = (',' + nl).join(f'        {{"@type": "HowToStep", "name": "{j(a)}", "text": "{j(b)}"}}' for a, b in S['howto'])
     h = sub(r'("@type": "HowTo",\s*"name": )"[^"]*"(,\s*"totalTime": )"[^"]*"(,\s*"step": \[).*?(\n\s*\])',
             lambda m: m.group(1) + f'"{j(T)}"' + m.group(2) + f'"PT{S["minutes"]}M"' + m.group(3) + nl + steps + m.group(4), h, re.S)
-h = sub(r'<span class="badge badge-type">[^<]*</span>', '<span class="badge badge-type">Guide</span>', h)
+# Header badges were removed site-wide on 2026-12-02; update them only if present.
+h = re.sub(r'<span class="badge badge-type">[^<]*</span>', '<span class="badge badge-type">Guide</span>', h, count=1)
 if S.get('problem'):
-    h = sub(r'<span class="badge badge-problem">[^<]*</span>', lambda m: f'<span class="badge badge-problem">{e(S["problem"])}</span>', h)
+    h = re.sub(r'<span class="badge badge-problem">[^<]*</span>', lambda m: f'<span class="badge badge-problem">{e(S["problem"])}</span>', h, count=1)
 h = sub(r'<h1>.*?</h1>', lambda m: f'<h1>{e(T)}</h1>', h, re.S)
 h = sub(r'<p class="dek">.*?</p>', lambda m: f'<p class="dek">{e(S["dek"])}</p>', h, re.S)
 d = datetime.date.fromisoformat(S['verified'])

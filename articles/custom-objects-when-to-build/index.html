@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>HubSpot custom objects: when to build one, when a property or HubSpot-defined object is enough - HubSpot Field Notes</title>
+<meta name="description" content="Checks to run before creating a HubSpot custom object: the data model and its HubSpot-defined objects, your custom object limit, features that only work on contacts and deals, HubSpot&#x27;s good and bad examples, and settings you cannot change later.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/custom-objects-when-to-build/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/custom-objects-when-to-build/">
+<meta property="og:title" content="HubSpot custom objects: when to build one, when a property or HubSpot-defined object is enough">
+<meta property="og:description" content="Checks to run before creating a HubSpot custom object: the data model and its HubSpot-defined objects, your custom object limit, features that only work on contacts and deals, HubSpot&#x27;s good and bad examples, and settings you cannot change later.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/custom-objects-when-to-build/og.png">
+<meta property="article:published_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "HubSpot custom objects: when to build one, when a property or HubSpot-defined object is enough",
+      "description": "Checks to run before creating a HubSpot custom object: the data model and its HubSpot-defined objects, your custom object limit, features that only work on contacts and deals, HubSpot's good and bad examples, and settings you cannot change later.",
+      "datePublished": "2026-10-07",
+      "dateModified": "2026-12-17",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/custom-objects-when-to-build/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/custom-objects-when-to-build/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Advanced",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "HubSpot custom objects: when to build one, when a property or HubSpot-defined object is enough",
+      "totalTime": "PT7M",
+      "step": [
+        {"@type": "HowToStep", "name": "Review the data model", "text": "Data Management, Data Model: check existing and HubSpot-defined objects and the Limits tab."},
+        {"@type": "HowToStep", "name": "Run the checks", "text": "Ask whether an existing object or property fits and which features you need on it."},
+        {"@type": "HowToStep", "name": "Create carefully", "text": "Set names, the primary display property and unique values; internal names cannot change later."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "HubSpot custom objects: when to build one, when a property or HubSpot-defined object is enough", "item": "https://hubspot.samcbarth.com/articles/custom-objects-when-to-build/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="custom-objects-when-to-build">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Properties">Properties</a></nav>
+    <header class="article-head">
+      <h1>HubSpot custom objects: when to build one, when a property or HubSpot-defined object is enough</h1>
+      <p class="dek">A custom object is for many of a thing per record, with its own values. Most other cases are a property.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>Enterprise subscription to create custom objects</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Account access permissions</dd></div>
+        <div class="fact"><dt>Time</dt><dd>7 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-17">December 17, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>Build a custom object when you track many of a thing per contact or company, each with its own properties, activity or stages, and none of HubSpot's standard or HubSpot-defined objects fits. Use a property instead when you are describing a kind of person or company, or when there is only one value per record. Creating custom objects needs an Enterprise subscription and account access permission, and each account has a limit on how many it can create. Check the data model first: HubSpot now ships objects such as Appointments, Courses and Contracts that you can turn on instead of building your own.</p>
+        </div>
+
+        <h2>1. Start in the data model</h2>
+        <p>Go to <strong>Data Management, Data Model</strong>. The <strong>Manage</strong> tab lists every object with its records, properties, associations and object type ID.</p>
+        <figure class="shot"><a href="manage.webp"><img src="manage.webp" alt="Data Model Manage tab listing objects such as Appointments, Calls, Campaigns, Carts, Companies, Contacts and Contracts, a disabled Create object button with a tooltip saying the action is only available for admins, and Courses with an Activate button" width="1200" height="634" loading="lazy"></a><figcaption>Create object is admin only (1), HubSpot-defined objects such as Courses can be activated (2), and each object's type ID (3).</figcaption></figure>
+        <p>Two things to look for before you design anything:</p>
+        <ul>
+          <li><strong>An inactive HubSpot-defined object</strong> with an <strong>Activate</strong> button. In the demo portal Courses is listed this way, next to active ones like Appointments (<code>0-421</code>) and Contracts (<code>0-721</code>).</li>
+          <li><strong>Your limit.</strong> The <strong>Limits</strong> tab shows how many custom objects you can create.</li>
+        </ul>
+        <figure class="shot"><a href="limits.webp"><img src="limits.webp" alt="Data Model Limits tab with Custom Objects selected showing 0 of 20 custom objects used" width="1200" height="480" loading="lazy"></a><figcaption>Custom Objects under Definition Limits (1): this Enterprise trial portal can create 20 (2).</figcaption></figure>
+        <p>The list view is also covered in <a href="../data-model-builder/">the data model builder</a>.</p>
+
+        <h2>2. Ask these questions first</h2>
+        <p>HubSpot's KB lists the checks to make before creating one:</p>
+        <ul>
+          <li>Could an existing object and its properties hold this data?</li>
+          <li>Would the custom object overlap with, or contradict, data on another object?</li>
+          <li>Do you need a feature that only works on a standard object? Bulk marketing emails go to contacts only. Deal attribution reports and forecasts run on deals only.</li>
+          <li>Do you need prebuilt reports that are tied to a standard object?</li>
+        </ul>
+
+        <h2>3. Good fits and bad fits</h2>
+        <p>The KB's own examples:</p>
+        <ul>
+          <li><strong>Good:</strong> a kennel tracking Pets, each linked to owners, with its own activity. A dealership tracking Cars through a pipeline from inventory to sold, with inquiries logged on each car.</li>
+          <li><strong>Bad:</strong> Parents and Teachers objects in a school. One person can be both, and bulk email only reaches contacts. Use a Contact type property instead.</li>
+          <li><strong>Bad:</strong> a custom Notes object for contractor requests. It replaces an activity type, loses automatic association and activity reports, and splits information across records.</li>
+        </ul>
+        <p>A quick rule that follows from those: if the answer to "how many per contact or company?" is one, it is a property. If it is many, and each has its own values, it might be an object.</p>
+
+        <h2>4. Decisions you cannot undo</h2>
+        <p>When you create the object you set its singular and plural name, a <strong>primary display property</strong> (the record name, such as Pet name), and optional secondary properties shown under it. The primary display property's internal name cannot be edited after the object exists. You can also require unique values on it, which suits something like an order number. Integrations and the API use internal names, so settle them before anyone builds on the object.</p>
+        <p>Developers can create the same object through the custom objects schema API.</p>
+
+        <h2>Common questions</h2>
+        <h3>HubDB or a custom object?</h3>
+        <p>A Community thread weighed both for a members-only dashboard. The reply did not pick one for the poster, but recommended testing in a sandbox first, since accounts with custom objects also have sandboxes. HubDB tables hold website content; custom objects are CRM records with associations, activity and workflows. More in <a href="../developer-test-accounts-and-sandboxes/">developer test accounts and sandboxes</a>.</p>
+        <h3>Who can create a custom object?</h3>
+        <p>The KB requires account access permissions. In the demo portal the <strong>Create object</strong> button is greyed out for a non-admin login with the tooltip "This action is only available for admins."</p>
+        <h3>Can I email records on a custom object?</h3>
+        <p>Not as recipients. Bulk marketing emails go to contacts, so associate the custom object records with contacts and email those contacts.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/object-settings/create-custom-objects">HubSpot Knowledge Base: Create and edit custom objects</a></li>
+          <li><a href="https://knowledge.hubspot.com/data-management/track-crm-data-limits">HubSpot Knowledge Base: Track your CRM data usage</a></li>
+          <li><a href="https://developers.hubspot.com/docs/api-reference/latest/crm/objects/custom-objects/guide">HubSpot developer docs: Custom objects API</a></li>
+          <li><a href="https://community.hubspot.com/t/hubdb-vs-custom-object-best-scenario-option/57573">HubSpot Community question: HubDB vs custom object, best scenario option?</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related data-static="1"><h2>Related field notes</h2><div class="cards"><a class="card" href="../../articles/data-model-builder/"><h3>The HubSpot data model builder: see every object, its records and associations</h3><p>What HubSpot&#39;s data model builder shows, the table and graph views, object type IDs, and creating or activating associations.</p><div class="card-meta"><span>5 min</span><span>Intermediate</span><span>Published Oct 7, 2026</span></div></a><a class="card" href="../../articles/default-lifecycle-and-deal-stages/"><h3>HubSpot&#39;s default lifecycle stages, lead statuses, and deal stages</h3><p>The out-of-the-box HubSpot lifecycle stages, lead statuses, and default Sales Pipeline deal stages, in order, with the lifecycle internal values for imports and workflows.</p><div class="card-meta"><span>5 min</span><span>Beginner</span><span>Verified Oct 11, 2026</span></div></a><a class="card card-guide" href="../../articles/dropdown-vs-multiple-checkboxes/"><h3>HubSpot property types: dropdown vs checkboxes, labels vs internal names, unique values, URL, Industry and Time zone</h3><p>Which field type to pick and how each maps to the properties API, option labels vs internal names for imports and integrations, option limits, unique value properties as identifiers, and the quirks of Industry and Time zone.</p><div class="card-meta"><span>10 min</span><span>Beginner</span><span>Verified Nov 15, 2026</span></div></a></div></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>

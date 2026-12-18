@@ -28,7 +28,7 @@ const warnings = [];
 
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 // Content hashes for cache busting: pages reference assets/site.css?v=HASH so a changed file is never served stale.
-const ASSET_VER = Object.fromEntries(['assets/site.css', 'assets/site.js'].map(f => [f, require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 10)]));
+const ASSET_VER = Object.fromEntries(['assets/site.css', 'assets/site.js'].map(f => [f, require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 10)]));
 const versionAssets = html => html.replace(/(assets\/site\.(?:css|js))(?:\?v=[a-f0-9]+)?"/g, (m, f) => `${f}?v=${ASSET_VER[f]}"`);
 const write = (p, s) => fs.writeFileSync(path.join(ROOT, p), s);
 // Where an article's page lives: drafts/<slug>/ for parked drafts, articles/<slug>/ otherwise.

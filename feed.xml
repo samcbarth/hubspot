@@ -60,6 +60,17 @@
     <category>Meetings</category>
   </item>
   <item>
+    <title>Back up HubSpot CRM data: manual and scheduled backups, what the file holds, and what it leaves out</title>
+    <link>https://hubspot.samcbarth.com/articles/hubspot-backup-and-restore/</link>
+    <guid>https://hubspot.samcbarth.com/articles/hubspot-backup-and-restore/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>How HubSpot&#39;s Backup &amp; Restore backup works: Super Admin only, weekly on Starter and Professional, daily and scheduled on Enterprise, a 14-day download of CSVs per object, and no associations or most activities.</description>
+    <category>Smart CRM</category>
+    <category>Data Hub</category>
+    <category>Data quality</category>
+    <category>Account settings</category>
+  </item>
+  <item>
     <title>HubSpot Markets: define your target market once and reuse it in Buyer Intent</title>
     <link>https://hubspot.samcbarth.com/articles/hubspot-markets-beta/</link>
     <guid>https://hubspot.samcbarth.com/articles/hubspot-markets-beta/</guid>
@@ -192,6 +203,17 @@
     <category>Data Hub</category>
     <category>Duplicates</category>
     <category>Data quality</category>
+  </item>
+  <item>
+    <title>HubSpot custom objects: when to build one, when a property or HubSpot-defined object is enough</title>
+    <link>https://hubspot.samcbarth.com/articles/custom-objects-when-to-build/</link>
+    <guid>https://hubspot.samcbarth.com/articles/custom-objects-when-to-build/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>Checks to run before creating a HubSpot custom object: the data model and its HubSpot-defined objects, your custom object limit, features that only work on contacts and deals, HubSpot&#39;s good and bad examples, and settings you cannot change later.</description>
+    <category>Smart CRM</category>
+    <category>Data Hub</category>
+    <category>Properties</category>
+    <category>Associations</category>
   </item>
   <item>
     <title>HubSpot API rate limits: the real numbers, the 429 response, and how to stay under them</title>
@@ -382,6 +404,16 @@
     <category>Website</category>
   </item>
   <item>
+    <title>Keep a HubSpot page out of Google: noindex tag or robots.txt, and why not both</title>
+    <link>https://hubspot.samcbarth.com/articles/noindex-and-robots-txt/</link>
+    <guid>https://hubspot.samcbarth.com/articles/noindex-and-robots-txt/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>When to block a HubSpot page with robots.txt and when to add a noindex meta tag, where each setting lives, why combining them fails, and why removing a page from the sitemap does not deindex it.</description>
+    <category>Content Hub</category>
+    <category>SEO</category>
+    <category>Website</category>
+  </item>
+  <item>
     <title>Post several images at once to Instagram from HubSpot</title>
     <link>https://hubspot.samcbarth.com/articles/instagram-carousel-posts/</link>
     <guid>https://hubspot.samcbarth.com/articles/instagram-carousel-posts/</guid>
@@ -451,6 +483,16 @@
     <category>Smart CRM</category>
     <category>API</category>
     <category>Apps</category>
+  </item>
+  <item>
+    <title>Google Click ID (GCLID) in HubSpot: where it is stored, why it is blank, and how it feeds Google conversions</title>
+    <link>https://hubspot.samcbarth.com/articles/capture-gclid/</link>
+    <guid>https://hubspot.samcbarth.com/articles/capture-gclid/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>HubSpot sets the Google Click ID contact property (hs_google_click_id) automatically from Google Ads clicks. Why it stays empty (redirects, tracking templates, missing tracking code) and how lifecycle and form conversion events use it.</description>
+    <category>Marketing Hub</category>
+    <category>Ads</category>
+    <category>Attribution</category>
   </item>
   <item>
     <title>HubSpot recurring tasks: set a task to repeat, when the next one appears, and how to delete the whole series</title>
@@ -668,6 +710,17 @@
     <category>Service Hub</category>
     <category>Integrations</category>
     <category>Surveys</category>
+  </item>
+  <item>
+    <title>HubSpot and Google Sheets: which of the four HubSpot apps you need, and how the workflow row actions work</title>
+    <link>https://hubspot.samcbarth.com/articles/google-sheets-app/</link>
+    <guid>https://hubspot.samcbarth.com/articles/google-sheets-app/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>HubSpot builds four Google Sheets apps: the Sheets extension, a Breeze connector, Data Hub ingestion and workflow actions. How Create Google Sheet row and Update data in a Google Sheet work, and why owners and dates arrive as numbers.</description>
+    <category>Smart CRM</category>
+    <category>Google Sheets</category>
+    <category>Workflows</category>
+    <category>AI</category>
   </item>
   <item>
     <title>Embed HubSpot content on another site</title>

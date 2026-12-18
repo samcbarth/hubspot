@@ -4,6 +4,419 @@
 
 ---
 
+# Back up HubSpot CRM data: manual and scheduled backups, what the file holds, and what it leaves out
+
+URL: https://hubspot.samcbarth.com/articles/hubspot-backup-and-restore/
+Requires: Starter or Professional: once per week. Enterprise: once every 24 hours, plus scheduled backups.. Permissions: Super Admin. Verified: 2026-12-17.
+
+How HubSpot's Backup & Restore backup works: Super Admin only, weekly on Starter and Professional, daily and scheduled on Enterprise, a 14-day download of CSVs per object, and no associations or most activities.
+
+## Short answer
+
+Go to Settings, Data management, Backup & Restore and click Create manual backup. You need Super Admin and a Starter, Professional or Enterprise subscription. Starter and Professional can back up once per week; Enterprise once every 24 hours, and only Enterprise can schedule automatic backups. The download is a .zip of CSV files, one per object, available for 14 days. It holds records and property values for contacts, companies, deals, tickets, custom objects, products, calls, conversations and tasks. Associations and other activity data are not in it, and sensitive data properties are, so store the file somewhere secure.
+
+## 1. Create a backup
+
+- Click the settings icon, then under Data management click Backup & Restore.
+
+- On the Backup tab, click Create manual backup, then Create backup to confirm.
+
+- Wait for the notification. Large accounts can take a while, and the KB notes that edits made while the backup runs may not be in the file.
+
+- Download it from the notification, or from Download on the backup's row, within 14 days.
+
+The settings link only shows for users who can run backups. The non-admin login used for this site's demo portal does not see Backup & Restore in settings at all, and a settings search for "backup" returns nothing. If you cannot find it, check that you are a Super Admin.
+
+## 2. What is in the file
+
+- One CSV per object. An object with no records gets no file.
+
+- Records and property values for contacts, companies, deals, tickets, custom objects, products, calls, conversations and tasks.
+
+- No associations, so the file alone cannot tell you which contact belongs to which company or deal.
+
+- No other activity data. Emails, notes and meetings are not in the list.
+
+- Sensitive data values, if you use sensitive properties.
+
+For workflows, use workflow export. For a one-off export of one object with chosen columns, use export from a view.
+
+## 3. Schedule recurring backups (Enterprise)
+
+- Create at least one manual backup first. The schedule option does not appear until you have.
+
+- Turn on Schedule automated backups.
+
+- Choose Once a week or Every two weeks, pick the day, and save.
+
+You get a notification if a scheduled backup fails. Each file still expires after 14 days, so someone has to download it, or the schedule only gives you two weeks of history.
+
+## 4. Backup is not Restore
+
+The Restore tab on the same page does something different: it rolls records back to a point in the last 14 days, undoing changes made by a workflow, import, integration or person, inside HubSpot. Records a workflow or import created after that point move to the recycle bin. It does not read your backup files, and the KB describes no way to load a backup file back in. If you ever need data from a backup, plan on an import, and expect to rebuild associations yourself. The full rollback steps are in restore deleted data and roll back CRM changes.
+
+## Common questions
+
+### Can I back up all activity on each contact, like sales emails and notes?
+
+An older Community answer said timeline data could not be backed up at all. Today calls, conversations and tasks are included, but the KB still says associations and activity data outside that list are not. Sales emails, notes and meetings are not covered by Backup & Restore.
+
+### A bad import changed hundreds of records. Can a backup undo it?
+
+Not directly. This was a common Community question before rollback existed. Use the Restore tab within 14 days, which can revert an import's changes. A backup file only helps if you compare it or re-import from it.
+
+### Do I still need a third-party backup tool?
+
+Community answers argue for one when you need associations, activities or longer history. HubSpot's own backup covers records and properties for a set list of objects, keeps files for 14 days, and schedules at most weekly.
+
+## Sources
+
+- [HubSpot Knowledge Base: Back up CRM data](https://knowledge.hubspot.com/object-settings/back-up-crm-data)
+
+- [HubSpot Knowledge Base: Restore CRM changes](https://knowledge.hubspot.com/object-settings/restore-crm-changes)
+
+- [HubSpot Community question: Is there a way to backup all the activity with each contact in CRM?](https://community.hubspot.com/t/is-there-a-way-to-backup-all-the-activity-with-each-contact-in-crm-sales-emails-notes-etc/2830)
+
+- [HubSpot Community question: Reverse a recent import or restore all content](https://community.hubspot.com/t/reverse-a-recent-import-or-restore-all-content-to-the-most-recent-date-prior-to-the-import/24955)
+
+- [HubSpot Community question: Data backups and why](https://community.hubspot.com/t/data-backups-and-why/154704)
+
+---
+
+# HubSpot custom objects: when to build one, when a property or HubSpot-defined object is enough
+
+URL: https://hubspot.samcbarth.com/articles/custom-objects-when-to-build/
+Requires: Enterprise subscription to create custom objects. Permissions: Account access permissions. Verified: 2026-12-17.
+
+Checks to run before creating a HubSpot custom object: the data model and its HubSpot-defined objects, your custom object limit, features that only work on contacts and deals, HubSpot's good and bad examples, and settings you cannot change later.
+
+## Short answer
+
+Build a custom object when you track many of a thing per contact or company, each with its own properties, activity or stages, and none of HubSpot's standard or HubSpot-defined objects fits. Use a property instead when you are describing a kind of person or company, or when there is only one value per record. Creating custom objects needs an Enterprise subscription and account access permission, and each account has a limit on how many it can create. Check the data model first: HubSpot now ships objects such as Appointments, Courses and Contracts that you can turn on instead of building your own.
+
+## 1. Start in the data model
+
+Go to Data Management, Data Model. The Manage tab lists every object with its records, properties, associations and object type ID.
+
+Two things to look for before you design anything:
+
+- An inactive HubSpot-defined object with an Activate button. In the demo portal Courses is listed this way, next to active ones like Appointments (0-421) and Contracts (0-721).
+
+- Your limit. The Limits tab shows how many custom objects you can create.
+
+The list view is also covered in the data model builder.
+
+## 2. Ask these questions first
+
+HubSpot's KB lists the checks to make before creating one:
+
+- Could an existing object and its properties hold this data?
+
+- Would the custom object overlap with, or contradict, data on another object?
+
+- Do you need a feature that only works on a standard object? Bulk marketing emails go to contacts only. Deal attribution reports and forecasts run on deals only.
+
+- Do you need prebuilt reports that are tied to a standard object?
+
+## 3. Good fits and bad fits
+
+The KB's own examples:
+
+- Good: a kennel tracking Pets, each linked to owners, with its own activity. A dealership tracking Cars through a pipeline from inventory to sold, with inquiries logged on each car.
+
+- Bad: Parents and Teachers objects in a school. One person can be both, and bulk email only reaches contacts. Use a Contact type property instead.
+
+- Bad: a custom Notes object for contractor requests. It replaces an activity type, loses automatic association and activity reports, and splits information across records.
+
+A quick rule that follows from those: if the answer to "how many per contact or company?" is one, it is a property. If it is many, and each has its own values, it might be an object.
+
+## 4. Decisions you cannot undo
+
+When you create the object you set its singular and plural name, a primary display property (the record name, such as Pet name), and optional secondary properties shown under it. The primary display property's internal name cannot be edited after the object exists. You can also require unique values on it, which suits something like an order number. Integrations and the API use internal names, so settle them before anyone builds on the object.
+
+Developers can create the same object through the custom objects schema API.
+
+## Common questions
+
+### HubDB or a custom object?
+
+A Community thread weighed both for a members-only dashboard. The reply did not pick one for the poster, but recommended testing in a sandbox first, since accounts with custom objects also have sandboxes. HubDB tables hold website content; custom objects are CRM records with associations, activity and workflows. More in developer test accounts and sandboxes.
+
+### Who can create a custom object?
+
+The KB requires account access permissions. In the demo portal the Create object button is greyed out for a non-admin login with the tooltip "This action is only available for admins."
+
+### Can I email records on a custom object?
+
+Not as recipients. Bulk marketing emails go to contacts, so associate the custom object records with contacts and email those contacts.
+
+## Sources
+
+- [HubSpot Knowledge Base: Create and edit custom objects](https://knowledge.hubspot.com/object-settings/create-custom-objects)
+
+- [HubSpot Knowledge Base: Track your CRM data usage](https://knowledge.hubspot.com/data-management/track-crm-data-limits)
+
+- [HubSpot developer docs: Custom objects API](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/custom-objects/guide)
+
+- [HubSpot Community question: HubDB vs custom object, best scenario option?](https://community.hubspot.com/t/hubdb-vs-custom-object-best-scenario-option/57573)
+
+---
+
+# Keep a HubSpot page out of Google: noindex tag or robots.txt, and why not both
+
+URL: https://hubspot.samcbarth.com/articles/noindex-and-robots-txt/
+Requires: All products and plans. Permissions: Website settings access for robots.txt; edit access to the page for Head HTML. Verified: 2026-12-17.
+
+When to block a HubSpot page with robots.txt and when to add a noindex meta tag, where each setting lives, why combining them fails, and why removing a page from the sitemap does not deindex it.
+
+## Short answer
+
+To keep a HubSpot page out of Google, pick one method, not both. If the page has never been indexed, add a Disallow: /your-slug line to robots.txt in Settings, Content, Pages, SEO & Crawlers. If Google already shows it, add <meta name="robots" content="noindex"> to the page's Head HTML under Settings, Advanced in the editor, then publish. HubSpot's KB warns not to combine them: a robots.txt block stops Google from crawling the page, so it never sees the noindex tag. Removing a page from the sitemap does neither job.
+
+## 1. Which method to use
+
+- Page not in Google yet: robots.txt. It tells crawlers not to fetch the URL.
+
+- Page already in Google: noindex. Google has to crawl the page again to read the tag and drop it.
+
+- Page on an hs-sites system domain: nothing to do. HubSpot's KB says content on system domains containing hs-sites is always set to noindex in robots.txt. The demo portal used for these screenshots only has a system domain, so its home page is never indexed.
+
+- Files: robots.txt only works for content on a domain connected to HubSpot.
+
+## 2. Edit robots.txt
+
+- Go to Settings, then Content, Pages.
+
+- In Choose a domain to edit its settings, keep Default settings for all domains, or pick one domain and click Override default settings.
+
+- Open the SEO & Crawlers tab and scroll to Robots.txt.
+
+- Add one line per page, for example Disallow: /welcome for www.example.com/welcome, and click Save.
+
+If you use HubSpot's site search module, the KB says to add HubSpotContentSearchBot as its own user-agent so search can still crawl your pages.
+
+## 3. Add a noindex tag
+
+- Open the page, landing page or blog post in the editor.
+
+- Click Settings, then Advanced.
+
+- In Head HTML, paste <meta name="robots" content="noindex">.
+
+- Close the dialog and click Update or Publish. Saving a draft does not change the live page.
+
+Knowledge base articles work the same way, except the tab is called Advanced Options.
+
+## 4. The sitemap is a separate setting
+
+HubSpot adds live website pages and blog posts to the sitemap automatically. Landing pages are not added unless you add them. The KB is clear that removing a page from the sitemap does not tell search engines to stop indexing it, and sitemap changes can take up to 30 minutes to show.
+
+More on sitemaps and site settings in HubSpot site settings.
+
+## 5. If the page is still in Google
+
+Check the three things HubSpot's KB lists:
+
+- The page is public. Private or password-protected pages are not crawled, so the tag is never read.
+
+- The tag is in the live page source, not only in the Head HTML field.
+
+- No Disallow rule covers the page.
+
+Then use Google Search Console's Removals tool if you need it gone faster.
+
+## Common questions
+
+### How do I stop Google indexing blog tag and listing pages?
+
+A Community answer points to the canonical settings on the same SEO & Crawlers tab: add self-referencing canonicals to pages and posts, and choose how blog listing pages are canonicalized. That handles the duplicate title and description warnings without blocking the pages.
+
+### Search Console says /_hcms/perf is "Excluded by noindex tag". Is that a problem?
+
+No. A Community answer relayed from HubSpot support says it is an internal performance URL that HubSpot serves with an x-robots-tag: none header, which is the same as noindex, nofollow. You can ignore that entry.
+
+### Can I noindex a page by removing it from the sitemap?
+
+No. The sitemap only lists pages. Use the noindex tag.
+
+## Sources
+
+- [HubSpot Knowledge Base: Prevent content from appearing in search results](https://knowledge.hubspot.com/seo/prevent-content-from-appearing-in-search-results)
+
+- [HubSpot Knowledge Base: View and edit a HubSpot-hosted domain sitemap](https://knowledge.hubspot.com/domains-and-urls/view-and-edit-a-hubspot-hosted-domain-sitemap)
+
+- [HubSpot Community question: How to noindex blog tags, categories and news archives](https://community.hubspot.com/t/how-to-noindex-blog-tags-categories-and-news-archives/8198)
+
+- [HubSpot Community question: Google Search Console error: Excluded by noindex tag](https://community.hubspot.com/t/google-search-console-error-excluded-by-noindex-tag/63617)
+
+---
+
+# Google Click ID (GCLID) in HubSpot: where it is stored, why it is blank, and how it feeds Google conversions
+
+URL: https://hubspot.samcbarth.com/articles/capture-gclid/
+Requires: All products and plans. The number of ad conversion events depends on your subscription.. Permissions: Ads access to connect accounts and create conversion events. Verified: 2026-12-17.
+
+HubSpot sets the Google Click ID contact property (hs_google_click_id) automatically from Google Ads clicks. Why it stays empty (redirects, tracking templates, missing tracking code) and how lifecycle and form conversion events use it.
+
+## Short answer
+
+You do not need a hidden field to capture the GCLID on HubSpot forms. HubSpot sets the contact property Google Click ID (internal name hs_google_click_id) automatically from the Google Click Identifier that Google Ads adds to the landing page URL. For that to work, Google Ads auto-tagging has to be on, the ad must land on a page with the HubSpot tracking code, and nothing between the click and the page can redirect. The main use is syncing conversions back to Google: a lifecycle stage conversion event syncs a contact if they have a Google Click ID, or if you share hashed contact data with Google through Enhanced Conversions.
+
+## 1. The click ID properties
+
+Search contact properties for "click id". HubSpot creates one per ad network, all in the Conversion information group:
+
+Open Google Click ID and you see it is a HubSpot property you cannot edit:
+
+You can still use it in segments, workflows, reports and exports like any other property. A segment of contacts where Google Click ID is known gives you everyone who arrived from a Google ad.
+
+## 2. Why the property is empty
+
+HubSpot's ad tracking rules explain most blank values:
+
+- A redirect. Any redirect drops the URL parameters, including HTTP to HTTPS redirects, link shorteners (except hubs.ly) and third-party click trackers. Use the final URL in the ad.
+
+- A custom tracking template. Templates at the account or campaign level must be blank or start with {lpurl}. Parameters set at the ad group or ad level are not overwritten by HubSpot's.
+
+- No tracking code on the landing page, so HubSpot never sees the visit.
+
+- Not a Google ad visit. Organic and other paid visits do not carry a GCLID.
+
+When you connect Google Ads and turn on auto-tracking, HubSpot applies a campaign-level template that adds utm_ and hsa_ parameters. The change shows in Google Ads Change History under the user who connected the account. HubSpot's KB includes a tracking template that keeps Google auto-tagging working alongside it.
+
+## 3. Send conversions back to Google
+
+In the ads tool, ad conversion events sync HubSpot activity to Google using Enhanced Conversions:
+
+- Lifecycle stage change events sync a contact who has a Google Click ID, or whose shared contact data (email, phone or address) can be matched. HubSpot hashes that data with SHA-256 before it is sent. Only stage changes after you create the event count.
+
+- Form submission events can create a new Google conversion action or enhance an existing one. Each HubSpot form can be used as a trigger once.
+
+Two limits from the KB worth knowing before you build this: accounts under a Google Ads Manager account (MCC) cannot sync form data through Enhanced Conversions, even when the ad account is connected directly, and HubSpot's lifecycle events now send a fixed value. Using each deal's real amount needs a custom build with workflows and Google's Offline Conversions API.
+
+Lead ad syncing and audiences are in HubSpot ads. If ad visits show up as offline in source reports, see offline sources explained.
+
+## Common questions
+
+### We store the GCLID in a cookie. How do we get it into HubSpot on form submit?
+
+This Community thread predates the native property, and the accepted answer is a custom script that copies the cookie into a hidden field. On HubSpot forms with the tracking code you no longer need that. A hidden field still makes sense for forms HubSpot does not track, or if you want your own copy of the value.
+
+### Can I change the Google Click ID property's settings?
+
+No. Property settings mark it as provided by HubSpot and lock it. Let tracking fill it, and build segments and reports on top of it.
+
+### Why do Google Ads conversion totals differ from HubSpot?
+
+HubSpot's KB says Google calculates its metrics differently, synced events only appear in All conversions when Google can attribute them to a campaign, and HubSpot Support only has sync logs when there is an error.
+
+## Sources
+
+- [HubSpot Knowledge Base: HubSpot's default contact properties](https://knowledge.hubspot.com/properties/hubspots-default-contact-properties)
+
+- [HubSpot Knowledge Base: Track and report on your Google ads in HubSpot](https://knowledge.hubspot.com/ads/track-and-report-on-google-ads-in-hubspot)
+
+- [HubSpot Knowledge Base: Troubleshoot ad tracking issues](https://knowledge.hubspot.com/ads/troubleshoot-ad-tracking-issues)
+
+- [HubSpot Knowledge Base: Create and sync ad conversion events with your Google Ads account](https://knowledge.hubspot.com/ads/create-and-sync-ad-conversion-events-with-your-google-ads-account)
+
+- [HubSpot Community question: Capture GCLID stored in cookie](https://community.hubspot.com/t/capture-gclid-stored-in-cookie/12038)
+
+---
+
+# HubSpot and Google Sheets: which of the four HubSpot apps you need, and how the workflow row actions work
+
+URL: https://hubspot.samcbarth.com/articles/google-sheets-app/
+Requires: Workflow actions: Professional or Enterprise. Sheets extension: all plans.. Permissions: Super Admin or Edit Workflows for the actions; Google Workspace admin to install the extension. Verified: 2026-12-17.
+
+HubSpot builds four Google Sheets apps: the Sheets extension, a Breeze connector, Data Hub ingestion and workflow actions. How Create Google Sheet row and Update data in a Google Sheet work, and why owners and dates arrive as numbers.
+
+## Short answer
+
+HubSpot builds four different Google Sheets apps, and they do different jobs. To push HubSpot data into a sheet automatically, connect Google Sheets Workflows and use the Create Google Sheet row or Update data in a Google Sheet workflow actions (Professional or Enterprise). To work with HubSpot from inside a sheet, install HubSpot Assistant for Google Sheets, the extension that adds Breeze Assistant, the Sales Email Agent and a contact import. Google Sheets Data Ingestion brings sheets into Data Hub's data studio, and the Google Sheets Connector lets Breeze Assistant read sheets from inside HubSpot.
+
+## 1. The four HubSpot apps
+
+Search the App Marketplace for "google sheets" and the HubSpot-built ones sit among third-party connectors:
+
+- HubSpot Assistant for Google Sheets. A Google Workspace extension. Breeze Assistant in a side panel, the Sales Email Agent for one-to-one emails, a CRM record panel, and an import of sheet rows as contacts.
+
+- Google Sheets Connector. Listed as a connector (MCP server) for Breeze Assistant, in beta. The listing says read access is available and write actions are coming.
+
+- Google Sheets Data Ingestion. Connects a sheet as a source in Data Hub's data studio (Professional and Enterprise) to combine, clean and sync data to the CRM. The listing also mentions a private beta that lets any plan sync a sheet straight to the CRM.
+
+- Google Sheets Workflows for HubSpot. The workflow actions. This is the one most "send HubSpot data to a sheet" questions need.
+
+## 2. Send rows from a workflow
+
+Connect the app from the Marketplace, or from inside a workflow. Then add the action:
+
+- Create Google Sheet row inserts a new row below existing data. Up to 20 cells per row. Keep only the header row and HubSpot's rows on that sheet.
+
+- Update data in a Google Sheet finds a row by a lookup column, such as email, and updates it. If several rows match, only the first is updated. You can choose to create a row when none match.
+
+Set up the sheet before you build the action:
+
+- The header row starts in cell A1, every column has a header, and there are no blank headers between columns.
+
+- The spreadsheet stays under 5,000,000 cells.
+
+- Only sheets the connecting user owns, or that are shared with them or on a shared drive they can open, appear in the picker. Reconnecting as another user can change that list.
+
+## 3. Gotchas the KB calls out
+
+- Internal values, not labels. Dropdowns and owners arrive as internal values, and dates arrive as Unix timestamps in milliseconds. Convert a date in the sheet with =A1/1000/60/60/24 + DATE(1970,1,1), or with Data Hub Professional add a Format data action first.
+
+- One workflow per sheet. Several workflows writing to the same sheet can duplicate data.
+
+- Formulas slow it down. Every write makes Google recalculate. Keep formulas off the target sheet.
+
+- Timeouts can duplicate a row. Delete the extra row; there is no setting that prevents it.
+
+For a one-off export rather than a live feed, export from a view is simpler. For custom logic, a custom code action can call the Sheets API directly.
+
+## 4. Set up the Sheets extension
+
+- Any HubSpot user who is also a Google Workspace administrator can install it from the Google Marketplace.
+
+- Each user connects their HubSpot account in Extensions, HubSpot for Google Sheets, Open, and grants read and edit access to their sheets.
+
+- Breeze Assistant and the Sales Email Agent need their switches on in AI settings. See HubSpot AI access settings.
+
+- Importing rows as contacts needs permission to create contacts and segments.
+
+- If the account has Sensitive Data turned on, the extension cannot access any data.
+
+## Common questions
+
+### Why does the contact owner show as a number in my sheet?
+
+That is the owner's internal ID. The Community thread found the same IDs under the Contact owner property's settings, and the KB confirms the action sends internal values. Map IDs to names with a lookup table in another sheet.
+
+### New rows from the workflow break the formulas on my summary sheet. What do I do?
+
+The Community answer suggests an ARRAYFORMULA that references the whole column. HubSpot's KB gives the same direction: never add data by hand to the sheet HubSpot writes to, and reference it from a separate sheet.
+
+### Do I need the extension to use the workflow actions?
+
+No. They are separate apps. The workflow actions only need the Google Sheets Workflows connection and a Professional or Enterprise subscription.
+
+## Sources
+
+- [HubSpot Knowledge Base: Add data to Google Sheets with workflows](https://knowledge.hubspot.com/workflows/add-data-to-google-sheets-with-workflows)
+
+- [HubSpot Knowledge Base: Set up and use HubSpot for Google Sheets](https://knowledge.hubspot.com/integrations/set-up-and-use-hubspot-for-google-sheets)
+
+- [HubSpot App Marketplace: Google Sheets Connector](https://ecosystem.hubspot.com/marketplace/listing/google-sheets-connector)
+
+- [HubSpot App Marketplace: Google Sheets Data Ingestion](https://ecosystem.hubspot.com/marketplace/listing/googlesheets-data-ingestion)
+
+- [HubSpot Community question: Contact owner shows a series of numbers when exporting to Google Sheet](https://community.hubspot.com/t/contact-owner-shows-a-series-of-number-when-exporting-to-google-sheet-through-workflow/60535)
+
+- [HubSpot Community question: Google Sheet workflow with rows added](https://community.hubspot.com/t/google-sheet-workflow-with-rows-added/95261)
+
+---
+
 # HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options
 
 URL: https://hubspot.samcbarth.com/articles/ticket-categories/

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>HubSpot and Google Sheets: which of the four HubSpot apps you need, and how the workflow row actions work - HubSpot Field Notes</title>
+<meta name="description" content="HubSpot builds four Google Sheets apps: the Sheets extension, a Breeze connector, Data Hub ingestion and workflow actions. How Create Google Sheet row and Update data in a Google Sheet work, and why owners and dates arrive as numbers.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/google-sheets-app/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/google-sheets-app/">
+<meta property="og:title" content="HubSpot and Google Sheets: which of the four HubSpot apps you need, and how the workflow row actions work">
+<meta property="og:description" content="HubSpot builds four Google Sheets apps: the Sheets extension, a Breeze connector, Data Hub ingestion and workflow actions. How Create Google Sheet row and Update data in a Google Sheet work, and why owners and dates arrive as numbers.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/google-sheets-app/og.png">
+<meta property="article:published_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "HubSpot and Google Sheets: which of the four HubSpot apps you need, and how the workflow row actions work",
+      "description": "HubSpot builds four Google Sheets apps: the Sheets extension, a Breeze connector, Data Hub ingestion and workflow actions. How Create Google Sheet row and Update data in a Google Sheet work, and why owners and dates arrive as numbers.",
+      "datePublished": "2026-10-07",
+      "dateModified": "2026-12-17",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/google-sheets-app/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/google-sheets-app/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Intermediate",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "HubSpot and Google Sheets: which of the four HubSpot apps you need, and how the workflow row actions work",
+      "totalTime": "PT8M",
+      "step": [
+        {"@type": "HowToStep", "name": "Connect the app", "text": "Connect Google Sheets Workflows from the App Marketplace or a workflow."},
+        {"@type": "HowToStep", "name": "Prepare the sheet", "text": "Headers from A1, no blank headers, under 5,000,000 cells, no manual data."},
+        {"@type": "HowToStep", "name": "Add the action", "text": "Use Create Google Sheet row or Update data in a Google Sheet and map headers to properties."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "HubSpot and Google Sheets: which of the four HubSpot apps you need, and how the workflow row actions work", "item": "https://hubspot.samcbarth.com/articles/google-sheets-app/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="google-sheets-app">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Google+Sheets">Google Sheets</a></nav>
+    <header class="article-head">
+      <h1>HubSpot and Google Sheets: which of the four HubSpot apps you need, and how the workflow row actions work</h1>
+      <p class="dek">Sending HubSpot data to a sheet, working with HubSpot inside a sheet, and pulling a sheet into Data Hub are three different apps.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>Workflow actions: Professional or Enterprise. Sheets extension: all plans.</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Super Admin or Edit Workflows for the actions; Google Workspace admin to install the extension</dd></div>
+        <div class="fact"><dt>Time</dt><dd>8 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-17">December 17, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>HubSpot builds four different Google Sheets apps, and they do different jobs. To push HubSpot data into a sheet automatically, connect <strong>Google Sheets Workflows</strong> and use the <strong>Create Google Sheet row</strong> or <strong>Update data in a Google Sheet</strong> workflow actions (Professional or Enterprise). To work with HubSpot from inside a sheet, install <strong>HubSpot Assistant for Google Sheets</strong>, the extension that adds Breeze Assistant, the Sales Email Agent and a contact import. <strong>Google Sheets Data Ingestion</strong> brings sheets into Data Hub's data studio, and the <strong>Google Sheets Connector</strong> lets Breeze Assistant read sheets from inside HubSpot.</p>
+        </div>
+
+        <h2>1. The four HubSpot apps</h2>
+        <p>Search the App Marketplace for "google sheets" and the HubSpot-built ones sit among third-party connectors:</p>
+        <figure class="shot"><a href="marketplace.webp"><img src="marketplace.webp" alt="App Marketplace search for google sheets showing HubSpot Assistant for Google Sheets, Google Sheets Connector by HubSpot, Google Sheets Data Ingestion and Google Sheets Workflows for HubSpot, alongside third-party connectors" width="1190" height="476" loading="lazy"></a><figcaption>The four apps built by HubSpot: the Sheets extension (1), the Breeze connector (2), Data Hub ingestion (3) and the workflow actions (4), which the demo portal has connected.</figcaption></figure>
+        <ol>
+          <li><strong>HubSpot Assistant for Google Sheets.</strong> A Google Workspace extension. Breeze Assistant in a side panel, the Sales Email Agent for one-to-one emails, a CRM record panel, and an import of sheet rows as contacts.</li>
+          <li><strong>Google Sheets Connector.</strong> Listed as a connector (MCP server) for Breeze Assistant, in beta. The listing says read access is available and write actions are coming.</li>
+          <li><strong>Google Sheets Data Ingestion.</strong> Connects a sheet as a source in Data Hub's data studio (Professional and Enterprise) to combine, clean and sync data to the CRM. The listing also mentions a private beta that lets any plan sync a sheet straight to the CRM.</li>
+          <li><strong>Google Sheets Workflows for HubSpot.</strong> The workflow actions. This is the one most "send HubSpot data to a sheet" questions need.</li>
+        </ol>
+
+        <h2>2. Send rows from a workflow</h2>
+        <p>Connect the app from the Marketplace, or from inside a workflow. Then add the action:</p>
+        <figure class="shot"><a href="actions.webp"><img src="actions.webp" alt="Workflow action search for google sheet showing Update data in a Google Sheet and Create Google Sheet row" width="440" height="520" loading="lazy"></a><figcaption>The two actions: update existing rows (1) and add a new row (2).</figcaption></figure>
+        <ul>
+          <li><strong>Create Google Sheet row</strong> inserts a new row below existing data. Up to 20 cells per row. Keep only the header row and HubSpot's rows on that sheet.</li>
+          <li><strong>Update data in a Google Sheet</strong> finds a row by a lookup column, such as email, and updates it. If several rows match, only the first is updated. You can choose to create a row when none match.</li>
+        </ul>
+        <p>Set up the sheet before you build the action:</p>
+        <ul>
+          <li>The header row starts in cell A1, every column has a header, and there are no blank headers between columns.</li>
+          <li>The spreadsheet stays under 5,000,000 cells.</li>
+          <li>Only sheets the connecting user owns, or that are shared with them or on a shared drive they can open, appear in the picker. Reconnecting as another user can change that list.</li>
+        </ul>
+
+        <h2>3. Gotchas the KB calls out</h2>
+        <ul>
+          <li><strong>Internal values, not labels.</strong> Dropdowns and owners arrive as internal values, and dates arrive as Unix timestamps in milliseconds. Convert a date in the sheet with <code>=A1/1000/60/60/24 + DATE(1970,1,1)</code>, or with Data Hub Professional add a <strong>Format data</strong> action first.</li>
+          <li><strong>One workflow per sheet.</strong> Several workflows writing to the same sheet can duplicate data.</li>
+          <li><strong>Formulas slow it down.</strong> Every write makes Google recalculate. Keep formulas off the target sheet.</li>
+          <li><strong>Timeouts can duplicate a row.</strong> Delete the extra row; there is no setting that prevents it.</li>
+        </ul>
+        <p>For a one-off export rather than a live feed, <a href="../export-records-from-a-view/">export from a view</a> is simpler. For custom logic, a <a href="../workflow-custom-code-action/">custom code action</a> can call the Sheets API directly.</p>
+
+        <h2>4. Set up the Sheets extension</h2>
+        <ul>
+          <li>Any HubSpot user who is also a Google Workspace administrator can install it from the Google Marketplace.</li>
+          <li>Each user connects their HubSpot account in <strong>Extensions, HubSpot for Google Sheets, Open</strong>, and grants read and edit access to their sheets.</li>
+          <li>Breeze Assistant and the Sales Email Agent need their switches on in AI settings. See <a href="../hubspot-ai-access-settings/">HubSpot AI access settings</a>.</li>
+          <li>Importing rows as contacts needs permission to create contacts and segments.</li>
+          <li>If the account has Sensitive Data turned on, the extension cannot access any data.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>Why does the contact owner show as a number in my sheet?</h3>
+        <p>That is the owner's internal ID. The Community thread found the same IDs under the Contact owner property's settings, and the KB confirms the action sends internal values. Map IDs to names with a lookup table in another sheet.</p>
+        <h3>New rows from the workflow break the formulas on my summary sheet. What do I do?</h3>
+        <p>The Community answer suggests an <code>ARRAYFORMULA</code> that references the whole column. HubSpot's KB gives the same direction: never add data by hand to the sheet HubSpot writes to, and reference it from a separate sheet.</p>
+        <h3>Do I need the extension to use the workflow actions?</h3>
+        <p>No. They are separate apps. The workflow actions only need the Google Sheets Workflows connection and a Professional or Enterprise subscription.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/workflows/add-data-to-google-sheets-with-workflows">HubSpot Knowledge Base: Add data to Google Sheets with workflows</a></li>
+          <li><a href="https://knowledge.hubspot.com/integrations/set-up-and-use-hubspot-for-google-sheets">HubSpot Knowledge Base: Set up and use HubSpot for Google Sheets</a></li>
+          <li><a href="https://ecosystem.hubspot.com/marketplace/listing/google-sheets-connector">HubSpot App Marketplace: Google Sheets Connector</a></li>
+          <li><a href="https://ecosystem.hubspot.com/marketplace/listing/googlesheets-data-ingestion">HubSpot App Marketplace: Google Sheets Data Ingestion</a></li>
+          <li><a href="https://community.hubspot.com/t/contact-owner-shows-a-series-of-number-when-exporting-to-google-sheet-through-workflow/60535">HubSpot Community question: Contact owner shows a series of numbers when exporting to Google Sheet</a></li>
+          <li><a href="https://community.hubspot.com/t/google-sheet-workflow-with-rows-added/95261">HubSpot Community question: Google Sheet workflow with rows added</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related data-static="1"><h2>Related field notes</h2><div class="cards"><a class="card" href="../../articles/export-and-restore-workflows/"><h3>Export HubSpot workflows for documentation, and restore deleted ones</h3><p>How to export a list of HubSpot workflows, save a workflow diagram as an image, and restore a deleted workflow within 90 days.</p><div class="card-meta"><span>4 min</span><span>Beginner</span><span>Published Oct 7, 2026</span></div></a><a class="card" href="../../articles/hubspot-ai-access-settings/"><h3>HubSpot AI settings: turn generative AI on or off and choose what data it can use</h3><p>The AI Access settings in HubSpot: the account-wide generative AI toggle, CRM data, customer conversation data, and files data access, and Breeze Assistant access.</p><div class="card-meta"><span>5 min</span><span>Beginner</span><span>Published Oct 3, 2026</span></div></a><a class="card card-guide" href="../../articles/hubspot-mcp-connectors/"><h3>HubSpot with AI assistants: the Claude connector, MCP connectors, and sending landing pages from Claude Design</h3><p>Connect HubSpot to Claude, what the connector can read, create and update, why it cannot delete, approvals and Sensitive Data, sending landing pages from Claude Design, and MCP connectors for your own agents.</p><div class="card-meta"><span>10 min</span><span>Intermediate</span><span>Verified Nov 15, 2026</span></div></a></div></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>

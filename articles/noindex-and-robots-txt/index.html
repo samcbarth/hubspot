@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>Keep a HubSpot page out of Google: noindex tag or robots.txt, and why not both - HubSpot Field Notes</title>
+<meta name="description" content="When to block a HubSpot page with robots.txt and when to add a noindex meta tag, where each setting lives, why combining them fails, and why removing a page from the sitemap does not deindex it.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/noindex-and-robots-txt/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/noindex-and-robots-txt/">
+<meta property="og:title" content="Keep a HubSpot page out of Google: noindex tag or robots.txt, and why not both">
+<meta property="og:description" content="When to block a HubSpot page with robots.txt and when to add a noindex meta tag, where each setting lives, why combining them fails, and why removing a page from the sitemap does not deindex it.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/noindex-and-robots-txt/og.png">
+<meta property="article:published_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Keep a HubSpot page out of Google: noindex tag or robots.txt, and why not both",
+      "description": "When to block a HubSpot page with robots.txt and when to add a noindex meta tag, where each setting lives, why combining them fails, and why removing a page from the sitemap does not deindex it.",
+      "datePublished": "2026-10-07",
+      "dateModified": "2026-12-17",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/noindex-and-robots-txt/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/noindex-and-robots-txt/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Intermediate",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Keep a HubSpot page out of Google: noindex tag or robots.txt, and why not both",
+      "totalTime": "PT6M",
+      "step": [
+        {"@type": "HowToStep", "name": "Pick a method", "text": "Use robots.txt for pages not yet indexed, a noindex tag for pages already in search."},
+        {"@type": "HowToStep", "name": "Edit robots.txt", "text": "Settings, Content, Pages, SEO & Crawlers, Robots.txt: add Disallow: /slug and save."},
+        {"@type": "HowToStep", "name": "Add noindex", "text": "In the editor, Settings, Advanced, Head HTML: add the robots noindex meta tag, then publish."},
+        {"@type": "HowToStep", "name": "Check", "text": "Confirm the tag is in the live source, the page is public, and no Disallow rule blocks it."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Keep a HubSpot page out of Google: noindex tag or robots.txt, and why not both", "item": "https://hubspot.samcbarth.com/articles/noindex-and-robots-txt/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="noindex-and-robots-txt">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=SEO">SEO</a></nav>
+    <header class="article-head">
+      <h1>Keep a HubSpot page out of Google: noindex tag or robots.txt, and why not both</h1>
+      <p class="dek">Robots.txt for pages Google has not found yet, a noindex tag for pages it already shows, and the sitemap setting that does neither.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>All products and plans</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Website settings access for robots.txt; edit access to the page for Head HTML</dd></div>
+        <div class="fact"><dt>Time</dt><dd>6 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-17">December 17, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>To keep a HubSpot page out of Google, pick one method, not both. If the page has never been indexed, add a <code>Disallow: /your-slug</code> line to robots.txt in <strong>Settings, Content, Pages, SEO &amp; Crawlers</strong>. If Google already shows it, add <code>&lt;meta name="robots" content="noindex"&gt;</code> to the page's <strong>Head HTML</strong> under <strong>Settings, Advanced</strong> in the editor, then publish. HubSpot's KB warns not to combine them: a robots.txt block stops Google from crawling the page, so it never sees the noindex tag. Removing a page from the sitemap does neither job.</p>
+        </div>
+
+        <h2>1. Which method to use</h2>
+        <ul>
+          <li><strong>Page not in Google yet:</strong> robots.txt. It tells crawlers not to fetch the URL.</li>
+          <li><strong>Page already in Google:</strong> noindex. Google has to crawl the page again to read the tag and drop it.</li>
+          <li><strong>Page on an hs-sites system domain:</strong> nothing to do. HubSpot's KB says content on system domains containing <code>hs-sites</code> is always set to noindex in robots.txt. The demo portal used for these screenshots only has a system domain, so its home page is never indexed.</li>
+          <li><strong>Files:</strong> robots.txt only works for content on a domain connected to HubSpot.</li>
+        </ul>
+
+        <h2>2. Edit robots.txt</h2>
+        <ol>
+          <li>Go to <strong>Settings</strong>, then <strong>Content, Pages</strong>.</li>
+          <li>In <strong>Choose a domain to edit its settings</strong>, keep <strong>Default settings for all domains</strong>, or pick one domain and click <strong>Override default settings</strong>.</li>
+          <li>Open the <strong>SEO &amp; Crawlers</strong> tab and scroll to <strong>Robots.txt</strong>.</li>
+          <li>Add one line per page, for example <code>Disallow: /welcome</code> for <code>www.example.com/welcome</code>, and click <strong>Save</strong>.</li>
+        </ol>
+        <figure class="shot"><a href="robots.webp"><img src="robots.webp" alt="Pages settings SEO and Crawlers tab with the canonical URL options and the Robots.txt box containing User-agent star and an empty Disallow line" width="1050" height="652" loading="lazy"></a><figcaption>Canonical URL settings for pages and posts (1) and the robots.txt editor (2). The default file allows everything.</figcaption></figure>
+        <p>If you use HubSpot's site search module, the KB says to add <code>HubSpotContentSearchBot</code> as its own user-agent so search can still crawl your pages.</p>
+
+        <h2>3. Add a noindex tag</h2>
+        <ol>
+          <li>Open the page, landing page or blog post in the editor.</li>
+          <li>Click <strong>Settings</strong>, then <strong>Advanced</strong>.</li>
+          <li>In <strong>Head HTML</strong>, paste <code>&lt;meta name="robots" content="noindex"&gt;</code>.</li>
+          <li>Close the dialog and click <strong>Update</strong> or <strong>Publish</strong>. Saving a draft does not change the live page.</li>
+        </ol>
+        <figure class="shot"><a href="headhtml.webp"><img src="headhtml.webp" alt="Page editor Settings dialog on the Advanced tab showing Additional code snippets with an empty Head HTML field" width="945" height="619" loading="lazy"></a><figcaption>The Advanced tab (1) and the Head HTML field (2) where the noindex tag goes.</figcaption></figure>
+        <p>Knowledge base articles work the same way, except the tab is called <strong>Advanced Options</strong>.</p>
+
+        <h2>4. The sitemap is a separate setting</h2>
+        <p>HubSpot adds live website pages and blog posts to the sitemap automatically. Landing pages are not added unless you add them. The KB is clear that removing a page from the sitemap does not tell search engines to stop indexing it, and sitemap changes can take up to 30 minutes to show.</p>
+        <figure class="shot"><a href="sitemap.webp"><img src="sitemap.webp" alt="Sitemap settings with View XML file and Configure sitemap and the page list" width="800" height="553" loading="lazy"></a><figcaption>The sitemap page under Domains &amp; URLs. Taking a page out here does not deindex it.</figcaption></figure>
+        <p>More on sitemaps and site settings in <a href="../favicon-setup/">HubSpot site settings</a>.</p>
+
+        <h2>5. If the page is still in Google</h2>
+        <p>Check the three things HubSpot's KB lists:</p>
+        <ul>
+          <li>The page is public. Private or password-protected pages are not crawled, so the tag is never read.</li>
+          <li>The tag is in the live page source, not only in the Head HTML field.</li>
+          <li>No <code>Disallow</code> rule covers the page.</li>
+        </ul>
+        <p>Then use Google Search Console's Removals tool if you need it gone faster.</p>
+
+        <h2>Common questions</h2>
+        <h3>How do I stop Google indexing blog tag and listing pages?</h3>
+        <p>A Community answer points to the canonical settings on the same <strong>SEO &amp; Crawlers</strong> tab: add self-referencing canonicals to pages and posts, and choose how blog listing pages are canonicalized. That handles the duplicate title and description warnings without blocking the pages.</p>
+        <h3>Search Console says /_hcms/perf is "Excluded by noindex tag". Is that a problem?</h3>
+        <p>No. A Community answer relayed from HubSpot support says it is an internal performance URL that HubSpot serves with an <code>x-robots-tag: none</code> header, which is the same as noindex, nofollow. You can ignore that entry.</p>
+        <h3>Can I noindex a page by removing it from the sitemap?</h3>
+        <p>No. The sitemap only lists pages. Use the noindex tag.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/seo/prevent-content-from-appearing-in-search-results">HubSpot Knowledge Base: Prevent content from appearing in search results</a></li>
+          <li><a href="https://knowledge.hubspot.com/domains-and-urls/view-and-edit-a-hubspot-hosted-domain-sitemap">HubSpot Knowledge Base: View and edit a HubSpot-hosted domain sitemap</a></li>
+          <li><a href="https://community.hubspot.com/t/how-to-noindex-blog-tags-categories-and-news-archives/8198">HubSpot Community question: How to noindex blog tags, categories and news archives</a></li>
+          <li><a href="https://community.hubspot.com/t/google-search-console-error-excluded-by-noindex-tag/63617">HubSpot Community question: Google Search Console error: Excluded by noindex tag</a></li>        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related data-static="1"><h2>Related field notes</h2><div class="cards"><a class="card card-guide" href="../../articles/favicon-setup/"><h3>HubSpot site settings: brand kit and favicon, sitemap, and structured data for blogs and pages</h3><p>Set the brand kit and favicon, see what HubSpot puts in your sitemap (landing pages are not automatic), turn on the BlogPosting schema switch, and add other schema in templates or page head HTML.</p><div class="card-meta"><span>9 min</span><span>Beginner</span><span>Verified Nov 15, 2026</span></div></a><a class="card card-guide" href="../../articles/memberships-access-groups/"><h3>Restrict page access in HubSpot: password protected pages vs memberships and access groups</h3><p>When to use a page password and when to use memberships, how access groups and registration emails work, the private content settings, and what a protected page still shows to visitors.</p><div class="card-meta"><span>8 min</span><span>Intermediate</span><span>Verified Nov 15, 2026</span></div></a><a class="card card-guide" href="../../articles/replace-brand-domain/"><h3>HubSpot domains and SSL: connecting, certificate provisioning, reverse proxies and custom SSL</h3><p>Domain limits by tier, how HubSpot&#39;s free SSL is issued and renewed, pre-provisioning a live HTTPS site, reverse proxy requirements, custom SSL, security headers, and the 2027 certificate lifetime change.</p><div class="card-meta"><span>11 min</span><span>Advanced</span><span>Verified Nov 15, 2026</span></div></a></div></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>

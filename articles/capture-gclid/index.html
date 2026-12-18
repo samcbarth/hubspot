@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>Google Click ID (GCLID) in HubSpot: where it is stored, why it is blank, and how it feeds Google conversions - HubSpot Field Notes</title>
+<meta name="description" content="HubSpot sets the Google Click ID contact property (hs_google_click_id) automatically from Google Ads clicks. Why it stays empty (redirects, tracking templates, missing tracking code) and how lifecycle and form conversion events use it.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/capture-gclid/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/capture-gclid/">
+<meta property="og:title" content="Google Click ID (GCLID) in HubSpot: where it is stored, why it is blank, and how it feeds Google conversions">
+<meta property="og:description" content="HubSpot sets the Google Click ID contact property (hs_google_click_id) automatically from Google Ads clicks. Why it stays empty (redirects, tracking templates, missing tracking code) and how lifecycle and form conversion events use it.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/capture-gclid/og.png">
+<meta property="article:published_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Google Click ID (GCLID) in HubSpot: where it is stored, why it is blank, and how it feeds Google conversions",
+      "description": "HubSpot sets the Google Click ID contact property (hs_google_click_id) automatically from Google Ads clicks. Why it stays empty (redirects, tracking templates, missing tracking code) and how lifecycle and form conversion events use it.",
+      "datePublished": "2026-10-07",
+      "dateModified": "2026-12-17",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/capture-gclid/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/capture-gclid/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Intermediate",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Google Click ID (GCLID) in HubSpot: where it is stored, why it is blank, and how it feeds Google conversions",
+      "totalTime": "PT7M",
+      "step": [
+        {"@type": "HowToStep", "name": "Find the property", "text": "Settings, Properties, search click id: Google Click ID in Conversion information."},
+        {"@type": "HowToStep", "name": "Check tracking", "text": "Use final, non-redirecting ad URLs with the HubSpot tracking code; templates must start with {lpurl}."},
+        {"@type": "HowToStep", "name": "Sync conversions", "text": "In the ads tool, create a lifecycle stage or form submission ad conversion event for your Google Ads account."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Google Click ID (GCLID) in HubSpot: where it is stored, why it is blank, and how it feeds Google conversions", "item": "https://hubspot.samcbarth.com/articles/capture-gclid/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="capture-gclid">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Ads">Ads</a></nav>
+    <header class="article-head">
+      <h1>Google Click ID (GCLID) in HubSpot: where it is stored, why it is blank, and how it feeds Google conversions</h1>
+      <p class="dek">No hidden field needed: how HubSpot captures the GCLID, the other click ID properties, and what breaks it.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>All products and plans. The number of ad conversion events depends on your subscription.</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Ads access to connect accounts and create conversion events</dd></div>
+        <div class="fact"><dt>Time</dt><dd>7 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-17">December 17, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>You do not need a hidden field to capture the GCLID on HubSpot forms. HubSpot sets the contact property <strong>Google Click ID</strong> (internal name <code>hs_google_click_id</code>) automatically from the Google Click Identifier that Google Ads adds to the landing page URL. For that to work, Google Ads auto-tagging has to be on, the ad must land on a page with the HubSpot tracking code, and nothing between the click and the page can redirect. The main use is syncing conversions back to Google: a lifecycle stage conversion event syncs a contact if they have a Google Click ID, or if you share hashed contact data with Google through Enhanced Conversions.</p>
+        </div>
+
+        <h2>1. The click ID properties</h2>
+        <p>Search contact properties for "click id". HubSpot creates one per ad network, all in the <strong>Conversion information</strong> group:</p>
+        <figure class="shot"><a href="props.webp"><img src="props.webp" alt="Contact properties searched for click id showing Bing, Reddit, TikTok, Google, ChatGPT and Facebook click ID properties, all in the Conversion information group and created by HubSpot" width="1050" height="396" loading="lazy"></a><figcaption>Google Click ID (1) next to the Bing, Reddit, TikTok, ChatGPT and Facebook click IDs, all in Conversion information (2).</figcaption></figure>
+        <p>Open <strong>Google Click ID</strong> and you see it is a HubSpot property you cannot edit:</p>
+        <figure class="shot"><a href="gclid-prop.webp"><img src="gclid-prop.webp" alt="Google Click ID property details with a banner saying the property is provided by HubSpot and cannot be edited, and the internal name hs_google_click_id" width="1200" height="443" loading="lazy"></a><figcaption>The read-only banner (1) and the internal name to use in the API, imports and exports (2).</figcaption></figure>
+        <p>You can still use it in segments, workflows, reports and exports like any other property. A segment of contacts where Google Click ID is known gives you everyone who arrived from a Google ad.</p>
+
+        <h2>2. Why the property is empty</h2>
+        <p>HubSpot's ad tracking rules explain most blank values:</p>
+        <ul>
+          <li><strong>A redirect.</strong> Any redirect drops the URL parameters, including HTTP to HTTPS redirects, link shorteners (except hubs.ly) and third-party click trackers. Use the final URL in the ad.</li>
+          <li><strong>A custom tracking template.</strong> Templates at the account or campaign level must be blank or start with <code>{lpurl}</code>. Parameters set at the ad group or ad level are not overwritten by HubSpot's.</li>
+          <li><strong>No tracking code on the landing page,</strong> so HubSpot never sees the visit.</li>
+          <li><strong>Not a Google ad visit.</strong> Organic and other paid visits do not carry a GCLID.</li>
+        </ul>
+        <p>When you connect Google Ads and turn on auto-tracking, HubSpot applies a campaign-level template that adds <code>utm_</code> and <code>hsa_</code> parameters. The change shows in Google Ads Change History under the user who connected the account. HubSpot's KB includes a tracking template that keeps Google auto-tagging working alongside it.</p>
+
+        <h2>3. Send conversions back to Google</h2>
+        <p>In the ads tool, ad conversion events sync HubSpot activity to Google using Enhanced Conversions:</p>
+        <ul>
+          <li><strong>Lifecycle stage change events</strong> sync a contact who has a Google Click ID, or whose shared contact data (email, phone or address) can be matched. HubSpot hashes that data with SHA-256 before it is sent. Only stage changes after you create the event count.</li>
+          <li><strong>Form submission events</strong> can create a new Google conversion action or enhance an existing one. Each HubSpot form can be used as a trigger once.</li>
+        </ul>
+        <p>Two limits from the KB worth knowing before you build this: accounts under a Google Ads Manager account (MCC) cannot sync form data through Enhanced Conversions, even when the ad account is connected directly, and HubSpot's lifecycle events now send a fixed value. Using each deal's real amount needs a custom build with workflows and Google's Offline Conversions API.</p>
+        <p>Lead ad syncing and audiences are in <a href="../facebook-lead-ads-sync/">HubSpot ads</a>. If ad visits show up as offline in source reports, see <a href="../offline-sources-explained/">offline sources explained</a>.</p>
+
+        <h2>Common questions</h2>
+        <h3>We store the GCLID in a cookie. How do we get it into HubSpot on form submit?</h3>
+        <p>This Community thread predates the native property, and the accepted answer is a custom script that copies the cookie into a hidden field. On HubSpot forms with the tracking code you no longer need that. A hidden field still makes sense for forms HubSpot does not track, or if you want your own copy of the value.</p>
+        <h3>Can I change the Google Click ID property's settings?</h3>
+        <p>No. Property settings mark it as provided by HubSpot and lock it. Let tracking fill it, and build segments and reports on top of it.</p>
+        <h3>Why do Google Ads conversion totals differ from HubSpot?</h3>
+        <p>HubSpot's KB says Google calculates its metrics differently, synced events only appear in All conversions when Google can attribute them to a campaign, and HubSpot Support only has sync logs when there is an error.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/properties/hubspots-default-contact-properties">HubSpot Knowledge Base: HubSpot's default contact properties</a></li>
+          <li><a href="https://knowledge.hubspot.com/ads/track-and-report-on-google-ads-in-hubspot">HubSpot Knowledge Base: Track and report on your Google ads in HubSpot</a></li>
+          <li><a href="https://knowledge.hubspot.com/ads/troubleshoot-ad-tracking-issues">HubSpot Knowledge Base: Troubleshoot ad tracking issues</a></li>
+          <li><a href="https://knowledge.hubspot.com/ads/create-and-sync-ad-conversion-events-with-your-google-ads-account">HubSpot Knowledge Base: Create and sync ad conversion events with your Google Ads account</a></li>
+          <li><a href="https://community.hubspot.com/t/capture-gclid-stored-in-cookie/12038">HubSpot Community question: Capture GCLID stored in cookie</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related data-static="1"><h2>Related field notes</h2><div class="cards"><a class="card card-guide" href="../../articles/offline-sources-explained/"><h3>HubSpot traffic source properties: Original and Latest source, drill-downs, Offline Sources, AI Referrals and conversion properties</h3><p>Every traffic source value and what its two drill-downs hold, what Offline Sources really means and why Record Source answers it, editing sources, AI Referrals, and the first and recent conversion and page seen properties.</p><div class="card-meta"><span>9 min</span><span>Intermediate</span><span>Verified Nov 15, 2026</span></div></a><a class="card card-guide" href="../../articles/revenue-attribution-deal-requirements/"><h3>Deal missing from HubSpot revenue attribution? A deal needs four things</h3><p>HubSpot&#39;s revenue attribution reports only include closed won deals with an associated contact, known amount, create date and close date, and recorded interactions. A checklist for why a deal is missing.</p><div class="card-meta"><span>8 min</span><span>Intermediate</span><span>Verified Oct 11, 2026</span></div></a><a class="card card-guide" href="../../articles/tracking-url-builder/"><h3>HubSpot tracking URL builder: UTM fields, which source to pick, short links, and links that show no sessions</h3><p>Build tracked links in HubSpot: required and optional UTM fields, how the Source choice decides the traffic source bucket, copying short URLs, and why a tracked link can show no sessions.</p><div class="card-meta"><span>6 min</span><span>Beginner</span><span>Verified Nov 16, 2026</span></div></a></div></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>
