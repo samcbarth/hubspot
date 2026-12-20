@@ -3403,6 +3403,8 @@ If your script pages at 100 for normal reads, drop to 50 when you add history. P
 
 This happens all the time. Clients see a property value change and don't know why or what happened to it. Property history is where I start: click into the property on the record and you can see when the value was updated and where the update came from.
 
+Clients usually don't know they can check this themselves. The best way I've found to teach it is to show them on a video call. They need to see it.
+
 A lot of the time the cause is an errant integration that's been connected. We've traced changes back to tools like SyncSmart, Make and Zapier, and to native integrations too.
 
 ConnectWise is an example where this comes up a lot. You can have the native data sync integration, and then also control it from an iPaaS like SyncSmart. That gives you several places where different mappings can be set up, and a lot of places where it can go wrong.
