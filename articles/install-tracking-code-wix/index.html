@@ -34,7 +34,7 @@
       "headline": "Install and check the HubSpot tracking code: any site, Wix, WordPress, Google Tag Manager and ad pixels",
       "description": "Where to get the HubSpot tracking code, how to install it on any site or Wix, how to check it is working (and spot HubSpot on other sites), plus Google Tag Manager, GA4 and ad pixels on HubSpot pages.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-20",
       "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
       "image": "https://hubspot.samcbarth.com/articles/install-tracking-code-wix/og.png",
@@ -175,6 +175,17 @@ hsforms.net                embedded HubSpot forms; does not prove tracking</code
           <li><strong>Data center hosts.</strong> Tracking code hosts follow your account's data center, such as <code>js-na2.hs-scripts.com</code>. A detection script that only looks for <code>js.hs-scripts.com</code> misses those accounts; search for <code>hs-scripts.com/</code> instead.</li>
           <li><strong>Consent decides what loads.</strong> With an opt-in banner, GTM, GA4 and pixels added through HubSpot only track visitors who opt in, and Google's Consent Mode affects what Google can measure in the EEA, EU and UK.</li>
         </ul>
+
+        <h2>8. From client work: validate, and check it is the right account</h2>
+        <p>Validating is the step I never skip. The problem I run into most is not a missing tracking code, it is the wrong one. A lot of clients sign up for a free HubSpot account first, install that account's code on their site, and later buy a different portal. The site keeps sending its data to the free account.</p>
+        <p>How I catch it:</p>
+        <ul>
+          <li><strong>Hub ID mismatch.</strong> I view the page source or the Network tab and compare the Hub ID in the script file with the paid portal's Hub ID.</li>
+          <li><strong>No data in the paid portal.</strong> Page views, sources and form attribution never show up in the account they are paying for.</li>
+          <li><strong>The validator fails.</strong> <strong>Validate your tracking code</strong> in the paid portal does not find its code on the site.</li>
+        </ul>
+        <p>The cleanup is two steps: swap the free account's script for the paid portal's code on every page, then shut down the free portal so it stops collecting.</p>
+        <p>For the install itself, most of the time the client's IT or web developer knows what to do with it. I email them the code from HubSpot, tell them where it goes (every page, before <code>&lt;/body&gt;</code>, usually in the footer template), and once they say it is in, I validate it in the portal and check the Hub ID myself.</p>
 
         <h2>Common questions</h2>
         <h3>Do I need the tracking code on HubSpot pages?</h3>

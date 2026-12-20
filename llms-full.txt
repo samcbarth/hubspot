@@ -2901,6 +2901,22 @@ See ads lead syncing and audiences.
 
 - Consent decides what loads. With an opt-in banner, GTM, GA4 and pixels added through HubSpot only track visitors who opt in, and Google's Consent Mode affects what Google can measure in the EEA, EU and UK.
 
+## 8. From client work: validate, and check it is the right account
+
+Validating is the step I never skip. The problem I run into most is not a missing tracking code, it is the wrong one. A lot of clients sign up for a free HubSpot account first, install that account's code on their site, and later buy a different portal. The site keeps sending its data to the free account.
+
+How I catch it:
+
+- Hub ID mismatch. I view the page source or the Network tab and compare the Hub ID in the script file with the paid portal's Hub ID.
+
+- No data in the paid portal. Page views, sources and form attribution never show up in the account they are paying for.
+
+- The validator fails. Validate your tracking code in the paid portal does not find its code on the site.
+
+The cleanup is two steps: swap the free account's script for the paid portal's code on every page, then shut down the free portal so it stops collecting.
+
+For the install itself, most of the time the client's IT or web developer knows what to do with it. I email them the code from HubSpot, tell them where it goes (every page, before </body>, usually in the footer template), and once they say it is in, I validate it in the portal and check the Hub ID myself.
+
 ## Common questions
 
 ### Do I need the tracking code on HubSpot pages?

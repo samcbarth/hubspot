@@ -7587,6 +7587,7 @@ var ARTICLES = [
   },
   {
     slug: "install-tracking-code-wix",
+    updated: "2026-12-20",
     title: "Install and check the HubSpot tracking code: any site, Wix, WordPress, Google Tag Manager and ad pixels",
     excerpt: "Where to get the HubSpot tracking code, how to install it on any site or Wix, how to check it is working (and spot HubSpot on other sites), plus Google Tag Manager, GA4 and ad pixels on HubSpot pages.",
     type: "guide",

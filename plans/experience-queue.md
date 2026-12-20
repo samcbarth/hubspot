@@ -11,7 +11,7 @@ Order: clicks, then impressions, from Search Console Sep 23 to Dec 4, 2026. Topi
 | 2 | restore-deleted-activity | 2 | 58 | 8.4 | yes | yes | done 2026-12-08 |
 | 3 | teams-integration-user-permissions | 2 | 41 | 16.5 | yes | yes | done 2026-12-09 |
 | 4 | property-history-api | 2 | 41 | 8.5 | yes | yes | done 2026-12-11 |
-| 5 | install-tracking-code-wix | 2 | 11 | 9.4 | yes | yes | asked |
+| 5 | install-tracking-code-wix | 2 | 11 | 9.4 | yes | yes | done 2026-12-20 |
 | 6 | find-hubspot-portal-id | 1 | 173 | 8.7 | yes | yes | todo |
 | 7 | offline-sources-explained | 1 | 107 | 9.1 | yes | yes | todo |
 | 8 | import-to-static-segment | 1 | 105 | 8.0 | yes | yes | todo |
