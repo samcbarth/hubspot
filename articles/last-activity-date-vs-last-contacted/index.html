@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>HubSpot Last activity date vs Last contacted vs Last engagement date: what updates each one - HubSpot Field Notes</title>
+<meta name="description" content="Which activities update Last activity date, Last contacted and Last engagement date in HubSpot, why a note moves one date and not the others, the two activity counts, Contact unworked, and which property to use for stale lead views and workflows.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/last-activity-date-vs-last-contacted/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/last-activity-date-vs-last-contacted/">
+<meta property="og:title" content="HubSpot Last activity date vs Last contacted vs Last engagement date: what updates each one">
+<meta property="og:description" content="Which activities update Last activity date, Last contacted and Last engagement date in HubSpot, why a note moves one date and not the others, the two activity counts, Contact unworked, and which property to use for stale lead views and workflows.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/last-activity-date-vs-last-contacted/og.png">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "HubSpot Last activity date vs Last contacted vs Last engagement date: what updates each one",
+      "description": "Which activities update Last activity date, Last contacted and Last engagement date in HubSpot, why a note moves one date and not the others, the two activity counts, Contact unworked, and which property to use for stale lead views and workflows.",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/last-activity-date-vs-last-contacted/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/last-activity-date-vs-last-contacted/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Beginner",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "HubSpot Last activity date vs Last contacted vs Last engagement date: what updates each one",
+      "totalTime": "PT6M",
+      "step": [
+        {"@type": "HowToStep", "name": "Compare the three properties", "text": "Last activity date counts notes and completed tasks, Last contacted counts real touches, Last engagement date counts what the contact did."},
+        {"@type": "HowToStep", "name": "Pick the right count", "text": "Use Number of times contacted for activity reporting, because it leaves out notes and tasks."},
+        {"@type": "HowToStep", "name": "Build the views", "text": "Filter stale leads on Last contacted, re-engagement on Last engagement date, and handoffs on Contact unworked."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "HubSpot Last activity date vs Last contacted vs Last engagement date: what updates each one", "item": "https://hubspot.samcbarth.com/articles/last-activity-date-vs-last-contacted/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="last-activity-date-vs-last-contacted">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Properties">Properties</a></nav>
+    <header class="article-head">
+      <h1>HubSpot Last activity date vs Last contacted vs Last engagement date: what updates each one</h1>
+      <p class="dek">Three dates that look the same and count different things. Pick the wrong one and a logged note hides a lead nobody called.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>All products and plans</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>View access to contacts; properties are set by HubSpot</dd></div>
+        <div class="fact"><dt>Time</dt><dd>6 min &middot; Beginner</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-21">December 21, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>HubSpot keeps three "last" dates on every contact and each one counts something different. <strong>Last activity date</strong> moves when your team logs almost anything, including a note or a completed task. <strong>Last contacted</strong> only moves for a real touch: a call, chat, meeting, one-to-one email that was not forwarded, or a manually logged LinkedIn, SMS or WhatsApp message. <strong>Last engagement date</strong> tracks what the contact did (opened or clicked a one-to-one email, came back to your site, booked a meeting, submitted a form), and it only updates when the contact has an owner. For "nobody has reached out in 30 days" use Last contacted. For "this person is showing interest" use Last engagement date.</p>
+        </div>
+
+        <h2>1. The three properties side by side</h2>
+        <p>Search contact properties for "last" and you will find all three in the default property list. What updates each one, from HubSpot's default contact properties reference:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Property</th><th>Updated by</th><th>Not on the list</th></tr></thead>
+          <tbody>
+            <tr><td>Last activity date</td><td>Notes, calls, tracked and logged sales emails, meetings, LinkedIn, SMS and WhatsApp messages, chats, and completed tasks</td><td>Activities dated in the future, until that time passes</td></tr>
+            <tr><td>Last contacted</td><td>Chats, calls, one-to-one emails that were not forwarded, meetings, and manually entered LinkedIn, SMS or WhatsApp messages</td><td>Notes and tasks</td></tr>
+            <tr><td>Last engagement date</td><td>The contact's one-to-one email opens and clicks, lead revisit notifications, meeting bookings, and form submissions</td><td>Anything, while the contact has no owner</td></tr>
+          </tbody>
+        </table></div>
+        <p>All three are set automatically by HubSpot. If one looks wrong, look at the activity on the timeline that set it, not at the property.</p>
+
+        <h2>2. Why the dates surprise people</h2>
+        <ul>
+          <li><strong>A note makes a contact look worked.</strong> Notes and completed tasks count toward Last activity date but not Last contacted. A rep who adds "left voicemail, will try later" as a note moves one date and not the other.</li>
+          <li><strong>The date follows the activity, not the moment it was logged.</strong> Log yesterday's call today and Last activity date and Last contacted both show yesterday. Log a call dated tomorrow at noon and Last activity date waits until tomorrow at noon to update.</li>
+          <li><strong>Unowned contacts have no Last engagement date.</strong> HubSpot only sets it when Contact owner has a value, so a new inbound lead that nobody owns yet can open three emails and still show blank.</li>
+          <li><strong>Group emails do not set Recent sales email open date.</strong> That property does not update for emails sent to more than one contact.</li>
+          <li><strong>Sequences do not move Next activity date.</strong> Emails and tasks scheduled in a sequence are not counted, so a contact in an active sequence can show no next activity.</li>
+        </ul>
+
+        <h2>3. Two counts that look the same</h2>
+        <p>The same split shows up in the activity counts:</p>
+        <ul>
+          <li><strong>Number of sales activities</strong> counts calls, chats, LinkedIn messages, postal mail, meetings, notes, sales emails, SMS, tasks and WhatsApp messages.</li>
+          <li><strong>Number of times contacted</strong> counts the same list without tasks and notes.</li>
+        </ul>
+        <p>If you report on how hard reps work their leads, use Number of times contacted. Notes and tasks inflate the other count without anyone hearing from you.</p>
+
+        <h2>4. Contact unworked and Owner assigned date</h2>
+        <p><strong>Contact unworked?</strong> is true when the contact has no owner, or when no sales activity has been logged since the contact got its latest owner. It resets when ownership changes, so it is the property to use after a reassignment or a territory change. <strong>Owner assigned date</strong> holds the most recent time an owner was assigned. Together they answer "which leads did we hand out and nobody touched".</p>
+        <p>The sales analytics suite also has a <strong>Lead response time</strong> report that measures the time from assignment to the owner's first interaction, and it resets the clock when the contact gets a new owner.</p>
+
+        <h2>5. Which property to use for what</h2>
+        <ul>
+          <li><strong>Stale lead view:</strong> Contact owner is known, and Last contacted is more than 30 days ago or is unknown.</li>
+          <li><strong>Re-engage now:</strong> Last engagement date is in the last 7 days, and Last contacted is more than 14 days ago. These are people showing interest that nobody has answered.</li>
+          <li><strong>Handoff check:</strong> Contact unworked? is true, sorted by Owner assigned date, oldest first.</li>
+          <li><strong>Activity reporting:</strong> Number of times contacted, not Number of sales activities.</li>
+          <li><strong>Workflow re-engagement triggers:</strong> filter on Last contacted, not Last activity date, so a logged note does not stop the follow-up.</li>
+        </ul>
+        <p>Save the first three as views so reps see them every day. See <a href="../hubspot-saved-views-and-filters/">saved views and filters</a> for sharing a view with a team, and <a href="../follow-up-task-prompt/">tasks and the sales workspace</a> for turning the list into a queue.</p>
+
+        <h2>Common questions</h2>
+        <h3>Last activity date changed but nobody called. Why?</h3>
+        <p>Someone logged a note or completed a task on the record. Both count toward Last activity date. Check the timeline filtered to notes and tasks.</p>
+        <h3>Why is Last engagement date blank on a contact who clearly engaged?</h3>
+        <p>Either the contact has no owner, or what they did is not on HubSpot's list: marketing email opens, for example, are not part of it. Assign an owner and the next engagement sets the date.</p>
+        <h3>Should I build a custom "last touched" date with a workflow?</h3>
+        <p>Usually not. Last contacted already excludes notes and tasks. Build your own only if your definition of a touch is different from HubSpot's, and write that definition down next to the property.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/properties/hubspots-default-contact-properties">HubSpot Knowledge Base: HubSpot's default contact properties</a></li>
+          <li><a href="https://knowledge.hubspot.com/reports/create-sales-reports-in-the-sales-analytics-suite">HubSpot Knowledge Base: Create sales reports in the sales analytics suite</a></li>
+          <li><a href="https://knowledge.hubspot.com/user-management/set-up-lead-revisit-notifications">HubSpot Knowledge Base: Set up lead revisit notifications</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>

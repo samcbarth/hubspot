@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>HubSpot sales cycle length and win rate: Days to close, deal velocity, time in stage, and the close date trap - HubSpot Field Notes</title>
+<meta name="description" content="Where HubSpot measures how long deals take and how many you win: the Days to close property, the Deal velocity, Time spent in deal stage, Deals won and lost and Sales velocity reports, stalled deals, and the create and close date habits that skew every number.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/sales-cycle-length-and-win-rate/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/sales-cycle-length-and-win-rate/">
+<meta property="og:title" content="HubSpot sales cycle length and win rate: Days to close, deal velocity, time in stage, and the close date trap">
+<meta property="og:description" content="Where HubSpot measures how long deals take and how many you win: the Days to close property, the Deal velocity, Time spent in deal stage, Deals won and lost and Sales velocity reports, stalled deals, and the create and close date habits that skew every number.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/sales-cycle-length-and-win-rate/og.png">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "HubSpot sales cycle length and win rate: Days to close, deal velocity, time in stage, and the close date trap",
+      "description": "Where HubSpot measures how long deals take and how many you win: the Days to close property, the Deal velocity, Time spent in deal stage, Deals won and lost and Sales velocity reports, stalled deals, and the create and close date habits that skew every number.",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/sales-cycle-length-and-win-rate/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/sales-cycle-length-and-win-rate/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Intermediate",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "HubSpot sales cycle length and win rate: Days to close, deal velocity, time in stage, and the close date trap",
+      "totalTime": "PT8M",
+      "step": [
+        {"@type": "HowToStep", "name": "Know the properties", "text": "Days to close is Create date to Close date, and Is Closed Won and Is closed lost come from the stage."},
+        {"@type": "HowToStep", "name": "Measure cycle length", "text": "Use the Deal velocity and Time spent in deal stage reports in the sales analytics suite, filtered by pipeline."},
+        {"@type": "HowToStep", "name": "Measure win rate", "text": "Use Deals won and lost or Sales velocity, and agree which deals count as lost."},
+        {"@type": "HowToStep", "name": "Fix the dates", "text": "Watch for batch closing, reopened deals and imported history, which all distort Days to close."},
+        {"@type": "HowToStep", "name": "Watch stalled deals", "text": "Filter open deals on Is Stalled After Timestamp."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "HubSpot sales cycle length and win rate: Days to close, deal velocity, time in stage, and the close date trap", "item": "https://hubspot.samcbarth.com/articles/sales-cycle-length-and-win-rate/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="sales-cycle-length-and-win-rate">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Reporting">Reporting</a></nav>
+    <header class="article-head">
+      <h1>HubSpot sales cycle length and win rate: Days to close, deal velocity, time in stage, and the close date trap</h1>
+      <p class="dek">The reports already exist. Whether you can trust them depends on how your team sets two dates.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>Sales analytics reports: Sales Hub Starter, Professional or Enterprise</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Reports access</dd></div>
+        <div class="fact"><dt>Time</dt><dd>8 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-21">December 21, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>HubSpot already measures both. The <strong>Days to close</strong> deal property is the time from Create date to Close date, and the <strong>Deal velocity</strong> report in the sales analytics suite averages it by rep or team. <strong>Time spent in deal stage</strong> shows where deals wait, and <strong>Deals won &amp; lost</strong> and <strong>Sales velocity</strong> give you win rate. Every one of these numbers rests on two dates, so before you trust them, check how your team sets Create date and Close date. HubSpot sets Close date to today when a deal moves to a won or lost stage, which means a rep who closes a month of deals on the 30th makes every cycle look longer.</p>
+        </div>
+
+        <h2>1. The deal properties behind the numbers</h2>
+        <ul>
+          <li><strong>Create date:</strong> set automatically when the deal is created, and editable.</li>
+          <li><strong>Close date:</strong> the expected or actual close. HubSpot sets it to today when a deal enters a closed won or closed lost stage, and does not clear it when a deal moves back to an open stage, unless you change those pipeline automations.</li>
+          <li><strong>Days to close:</strong> the time between Create date and Close date.</li>
+          <li><strong>Is Closed Won</strong> and <strong>Is closed lost:</strong> true or false, set by HubSpot from the stage.</li>
+          <li><strong>Date entered</strong> and <strong>Date exited</strong> each stage, plus <strong>Time in current stage</strong>.</li>
+          <li><strong>Is Stalled After Timestamp:</strong> when the deal's time in its stage passed 20% more than the deal owner's closed won average for that stage.</li>
+        </ul>
+        <p>The cumulative and latest time in stage properties are covered in <a href="../stage-calculated-properties-off-by-default/">calculated properties</a>, including the ones that are off until you turn them on.</p>
+
+        <h2>2. Sales cycle length</h2>
+        <p>Go to Reporting, Reports, and click <strong>Sales</strong> in the left sidebar. Two reports answer "how long do our deals take":</p>
+        <ul>
+          <li><strong>Deal velocity:</strong> the average number of days deals take to close, by user or team. It uses deals with a close date inside the date range you pick.</li>
+          <li><strong>Time spent in deal stage:</strong> the average time deals spend in each stage, by rep or team. Only deals with a Close date in the selected range and in the selected pipeline are included, so open deals with a close date next quarter will not show in this quarter's view.</li>
+        </ul>
+        <p>Filter both by pipeline. A renewal pipeline and a new business pipeline averaged together tell you nothing. When you want your own cut, such as cycle length by deal source or amount band, build a custom report on deals: average of Days to close, filtered to Is Closed Won is true. See the <a href="../customer-journey-analytics/">custom report builder</a> for which report type to start from.</p>
+
+        <h2>3. Win rate</h2>
+        <ul>
+          <li><strong>Deals won &amp; lost:</strong> the count of won and lost deals by user or team. Win rate is won divided by won plus lost.</li>
+          <li><strong>Sales velocity:</strong> how long it takes to close and win deals, the percentage of deals that become closed won, and the average deal amount.</li>
+          <li><strong>Deal loss reasons:</strong> lost deals grouped by the Closed lost reason property, per owner or team. Useful only if the reason is required when a deal is lost.</li>
+        </ul>
+        <p>Decide one thing before you share a win rate: do deals that never got past the first stage count as lost? If reps create a deal for every first call, your win rate will look low next to a team that only creates deals after a qualified meeting. Pick a rule, write it down, and keep the stage definitions in <a href="../deal-pipeline-rules/">deal pipelines</a> consistent with it.</p>
+
+        <h2>4. The date problems that skew both numbers</h2>
+        <ul>
+          <li><strong>Batch closing.</strong> Because closing a deal sets Close date to today, deals closed in a month-end cleanup get the cleanup date. If that happens, have reps set the real close date when they close the deal, or turn off the close date automation in the pipeline settings.</li>
+          <li><strong>Reopened deals.</strong> Moving a closed deal back to an open stage keeps the old Close date unless you turn on the automation that clears it.</li>
+          <li><strong>Imported history.</strong> Create date is set when the record is created, so deals imported from another CRM need their original create and close dates brought in, or every imported deal shows a cycle measured from the import day.</li>
+          <li><strong>Deals created late.</strong> If deals are created when the proposal goes out rather than at first contact, Days to close measures the proposal stage onward. That can be fine, as long as everyone reading the number knows it.</li>
+        </ul>
+
+        <h2>5. Spot stalled deals early</h2>
+        <p>Cycle length is a lagging number. Is Stalled After Timestamp is the early one: it marks deals that have sat in a stage 20% longer than their owner's usual winning pace. Add it as a filter to a deals view (Is Stalled After Timestamp is known, deal is open) and review that view in pipeline meetings. For closing out deals that will not move, see <a href="../deal-pipeline-rules/">deal pipelines</a>.</p>
+
+        <h2>Common questions</h2>
+        <h3>What is the difference between Deal velocity and Sales velocity?</h3>
+        <p>Deal velocity is the average days to close by rep or team. Sales velocity combines time to close with the share of deals won and the average amount.</p>
+        <h3>Why do open deals not show in Time spent in deal stage?</h3>
+        <p>The report only includes deals whose Close date falls in the selected date range. Widen the range or check that open deals have realistic close dates.</p>
+        <h3>Which subscription do I need?</h3>
+        <p>HubSpot lists the sales analytics suite reports under Sales Hub Starter, Professional and Enterprise.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/reports/create-sales-reports-in-the-sales-analytics-suite">HubSpot Knowledge Base: Create sales reports in the sales analytics suite</a></li>
+          <li><a href="https://knowledge.hubspot.com/properties/hubspots-default-deal-properties">HubSpot Knowledge Base: HubSpot's default deal properties</a></li>
+          <li><a href="https://knowledge.hubspot.com/object-settings/set-up-pipeline-automations-for-objects">HubSpot Knowledge Base: Set up pipeline automations for objects</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>

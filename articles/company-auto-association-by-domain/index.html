@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>Why HubSpot creates companies from contact emails: automatic association, when it skips, and excluding domains - HubSpot Field Notes</title>
+<meta name="description" content="How the Create and associate companies with contacts setting matches email domains to companies, the retroactive prompt, subdomains and free email, when it does not associate, the form exception, and how to exclude up to 1,000 domains.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/company-auto-association-by-domain/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/company-auto-association-by-domain/">
+<meta property="og:title" content="Why HubSpot creates companies from contact emails: automatic association, when it skips, and excluding domains">
+<meta property="og:description" content="How the Create and associate companies with contacts setting matches email domains to companies, the retroactive prompt, subdomains and free email, when it does not associate, the form exception, and how to exclude up to 1,000 domains.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/company-auto-association-by-domain/og.png">
+<meta property="article:published_time" content="2026-10-03">
+<meta property="article:modified_time" content="2026-12-21">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Why HubSpot creates companies from contact emails: automatic association, when it skips, and excluding domains",
+      "description": "How the Create and associate companies with contacts setting matches email domains to companies, the retroactive prompt, subdomains and free email, when it does not associate, the form exception, and how to exclude up to 1,000 domains.",
+      "datePublished": "2026-10-03",
+      "dateModified": "2026-12-21",
+      "author": { "@type": "Person", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "name": "Sam Barth" },
+      "image": "https://hubspot.samcbarth.com/articles/company-auto-association-by-domain/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/company-auto-association-by-domain/",
+      "proficiencyLevel": "Beginner",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Why HubSpot creates companies from contact emails: automatic association, when it skips, and excluding domains",
+      "totalTime": "PT6M",
+      "step": [
+        {"@type": "HowToStep", "name": "Find the setting", "text": "Settings, Data Management, Objects, Companies, Automation."},
+        {"@type": "HowToStep", "name": "Choose retroactive or not", "text": "Yes matches existing contacts too; No only new contacts."},
+        {"@type": "HowToStep", "name": "Exclude domains", "text": "Add your own, partner and reseller domains to Opted out domains."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Why HubSpot creates companies from contact emails: automatic association, when it skips, and excluding domains", "item": "https://hubspot.samcbarth.com/articles/company-auto-association-by-domain/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="company-auto-association-by-domain">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Companies">Companies</a></nav>
+    <header class="article-head">
+      <h1>Why HubSpot creates companies from contact emails: automatic association, when it skips, and excluding domains</h1>
+      <p class="dek">One setting turns email domains into companies. Know what it matches, what it skips, and which domains to keep out.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>All products and plans</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Account settings access to change object settings</dd></div>
+        <div class="fact"><dt>Time</dt><dd>6 min &middot; Beginner</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-21">December 21, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>HubSpot creates a company and associates a contact with it when the setting <strong>Create and associate companies with contacts</strong> is on. It matches the domain in the contact's email to a company's Company domain name, and creates the company if none exists, one per unique domain, subdomains included. It skips free email domains like gmail.com unless the contact has a Website URL, never overrides an association that already exists, and does not create companies for contacts brought in through a multiple object import. Exclude up to 1,000 domains you never want turned into companies. One exception beats every setting: a form submission that includes company properties associates the contact with that company.</p>
+        </div>
+
+        <h2>1. The setting</h2>
+        <p>Go to Settings, Data Management, Objects, choose <strong>Companies</strong>, and look in the Automation section:</p>
+        <figure class="shot"><a href="automation.webp"><img src="automation.webp" alt="Companies setup page with the Create and associate Companies with Contacts checkbox and the exclude domain link highlighted" width="800" height="553" loading="lazy"></a><figcaption>The association setting (1) and the exclude link (2).</figcaption></figure>
+        <p>When you tick the box, HubSpot asks whether to create companies for existing contacts too:</p>
+        <ul>
+          <li><strong>Yes:</strong> existing contacts are matched retroactively, so HubSpot may create many companies at once. Run a duplicates check first if you already have companies without a domain.</li>
+          <li><strong>No:</strong> only contacts created from now on are matched.</li>
+        </ul>
+        <p>New companies are filled in from HubSpot's company database. What that adds, and how to control it, is in <a href="../hubspot-data-enrichment-settings/">data enrichment settings</a>.</p>
+
+        <h2>2. How the match works</h2>
+        <ul>
+          <li>sandra@example.com is associated with the company whose Company domain name is example.com.</li>
+          <li>Each unique domain gets its own company, so @example.com and @info.example.com make two companies.</li>
+          <li>For a free email address (gmail.com, yahoo.com and the like), HubSpot tries the contact's Website URL instead.</li>
+          <li>If several companies share the same domain, the contact is associated with only one of them, and you cannot choose which. Fix those by hand, or merge the duplicates first. See <a href="../manage-duplicates-tool/">duplicates and merging</a>.</li>
+        </ul>
+
+        <h2>3. When it does not happen</h2>
+        <ul>
+          <li>The contact is already associated with a different company. The setting does not replace that association, and it does not copy company values such as Company name onto the contact.</li>
+          <li>The contact came in through a multiple object import that associates contacts and companies. The import's associations stand, and contacts without a company in that file do not get one created.</li>
+          <li>The contact has a free email domain and no Website URL.</li>
+          <li>The domain is on the excluded list, in most cases.</li>
+        </ul>
+        <p>The exception: if a form submission includes company properties, the contact is associated with the company from the submission, whatever these settings say. If the form has no Company domain name field but the submitted email matches a company's domain, the contact is associated with that company.</p>
+
+        <h2>4. Exclude a domain</h2>
+        <p>Click <strong>Exclude a domain out of automatic association</strong>, add domains to Opted out domains, and save. You can exclude up to 1,000.</p>
+        <figure class="shot"><a href="optout.webp"><img src="optout.webp" alt="Automatic associations opt out dialog with an opted out domains field" width="800" height="553" loading="lazy"></a><figcaption>The opt-out dialog.</figcaption></figure>
+        <p>Good candidates:</p>
+        <ul>
+          <li>Your own company's domain, so employees do not become a company with hundreds of contacts.</li>
+          <li>Agencies, resellers and partners whose people email you on behalf of clients.</li>
+          <li>Shared mail providers that are not on HubSpot's free email list, such as a regional ISP.</li>
+        </ul>
+        <p>Removing a domain from the list does not switch matching back on for it. HubSpot says to clear and re-tick the Create and associate companies with contacts box afterwards.</p>
+
+        <h2>5. Turn it off when another system owns companies</h2>
+        <p>If you use the HubSpot-Salesforce integration, HubSpot recommends leaving this setting off because it can create duplicate companies. The same reasoning applies to any sync where an ERP or billing system creates companies: two creators make two records. Turning it off does not change existing records. See <a href="../dynamics-365-integration/">Salesforce and Dynamics sync</a>.</p>
+
+        <h2>Common questions</h2>
+        <h3>Why does a contact from a large company belong to the wrong company record?</h3>
+        <p>Most likely two companies share the domain and HubSpot picked one, or the contact was already associated before the setting ran. Associate them by hand and merge the duplicate company.</p>
+        <h3>Can I stop HubSpot creating companies but keep associating contacts with companies that already exist?</h3>
+        <p>The setting does both together. Turning it off stops both. Forms that include company properties still associate contacts either way.</p>
+        <h3>Does turning the setting off remove the companies it created?</h3>
+        <p>No. Existing records stay as they are.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/object-settings/automatically-create-and-associate-companies-with-contacts">HubSpot Knowledge Base: Automatically create and associate companies with contacts</a></li>
+          <li><a href="https://knowledge.hubspot.com/records/merge-records">HubSpot Knowledge Base: Merge records</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>

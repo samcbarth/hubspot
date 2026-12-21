@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>Assign HubSpot leads to reps by territory: a territory property, two workflows, and Rotate record to owner - HubSpot Field Notes</title>
+<meta name="description" content="HubSpot does not document a territory feature, so territory routing is a workflow: clean State/Region and Country data, set a Sales territory dropdown, then branch on it to set Contact owner or rotate across a team. Branch limits, seat rules and testing included.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/assign-owners-by-territory/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/assign-owners-by-territory/">
+<meta property="og:title" content="Assign HubSpot leads to reps by territory: a territory property, two workflows, and Rotate record to owner">
+<meta property="og:description" content="HubSpot does not document a territory feature, so territory routing is a workflow: clean State/Region and Country data, set a Sales territory dropdown, then branch on it to set Contact owner or rotate across a team. Branch limits, seat rules and testing included.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/assign-owners-by-territory/og.png">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Assign HubSpot leads to reps by territory: a territory property, two workflows, and Rotate record to owner",
+      "description": "HubSpot does not document a territory feature, so territory routing is a workflow: clean State/Region and Country data, set a Sales territory dropdown, then branch on it to set Contact owner or rotate across a team. Branch limits, seat rules and testing included.",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/assign-owners-by-territory/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/assign-owners-by-territory/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Intermediate",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Assign HubSpot leads to reps by territory: a territory property, two workflows, and Rotate record to owner",
+      "totalTime": "PT9M",
+      "step": [
+        {"@type": "HowToStep", "name": "Create a territory property", "text": "Add a Sales territory dropdown with one option per territory plus Unassigned."},
+        {"@type": "HowToStep", "name": "Clean location data", "text": "Branches match exactly, so list every State/Region and country variant or use the two-letter code properties."},
+        {"@type": "HowToStep", "name": "Set the territory", "text": "A contact workflow with an AND/OR branch per territory sets Sales territory, and None met sets Unassigned and notifies the routing owner."},
+        {"@type": "HowToStep", "name": "Assign the owner", "text": "A second workflow branches on Sales territory and sets Contact owner or rotates across the territory's team."},
+        {"@type": "HowToStep", "name": "Test and monitor", "text": "Test real contacts through the branches and review the Unassigned territory weekly."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Assign HubSpot leads to reps by territory: a territory property, two workflows, and Rotate record to owner", "item": "https://hubspot.samcbarth.com/articles/assign-owners-by-territory/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="assign-owners-by-territory">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Workflows">Workflows</a></nav>
+    <header class="article-head">
+      <h1>Assign HubSpot leads to reps by territory: a territory property, two workflows, and Rotate record to owner</h1>
+      <p class="dek">Route new leads to the right rep by state or country with a property, two workflows and one team per territory.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>Professional or Enterprise for workflow branches. Rotate record to owner needs Sales Hub or Service Hub Professional or Enterprise.</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Edit and publish workflows; Super Admin or Users &amp; Teams access to create teams</dd></div>
+        <div class="fact"><dt>Time</dt><dd>9 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Last verified</dt><dd><time datetime="2026-12-21">December 21, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>HubSpot's knowledge base describes no territory setting, so territory routing in HubSpot is two workflows. The first reads the contact's location and sets a <strong>Sales territory</strong> dropdown property you create. The second branches on that property and either sets Contact owner to one rep or uses <strong>Rotate record to owner</strong> to share leads across a team per territory. Branches need a Professional or Enterprise subscription, and branch criteria must match values exactly, so "CA" and "California" are different territories until you clean the data. Rotating owners needs Sales Hub or Service Hub Professional or Enterprise and reps with paid Sales or Service seats.</p>
+        </div>
+
+        <h2>1. Make the territory a property</h2>
+        <p>Create a contact dropdown property called Sales territory, with one option per territory (for example West, Central, East, International) plus Unassigned. A dropdown gives you three things a text field does not:</p>
+        <ul>
+          <li>Values are always spelled the same, so branches match.</li>
+          <li>The <strong>One property or action output</strong> branch can create one branch per option for you, up to 250.</li>
+          <li>Reports, views and segments can group by territory without a second cleanup.</li>
+        </ul>
+        <p>If you route companies or deals, create the same property on those objects. See <a href="../dropdown-vs-multiple-checkboxes/">property types</a> for why a single-select dropdown is the right type here.</p>
+
+        <h2>2. Clean the location data first</h2>
+        <p>HubSpot's branch documentation is direct about this: records must match branch criteria exactly, including spelling, capitalization, punctuation and spacing, and its own example is that "CA" will not match "California". Before you build anything, look at what is actually in your location fields. The default contact properties that matter:</p>
+        <ul>
+          <li><strong>State/Region</strong> and <strong>Country/Region</strong>: what the contact or your team typed. Expect variants.</li>
+          <li><strong>State/Region Code</strong> and <strong>Country/Region Code</strong>: two-letter codes, such as TX and US. Easier to branch on when they are filled.</li>
+          <li><strong>IP state/region</strong> and <strong>IP country</strong>: set by HubSpot from the visitor's IP address. That is where someone browsed from, not where the account is, so use it only as a last fallback.</li>
+        </ul>
+        <p>Build a view grouped by State/Region to see the variants, then list every spelling you find in the branch filters in the next step.</p>
+
+        <h2>3. Workflow one: set the territory</h2>
+        <ol>
+          <li>Create a contact-based workflow. Enroll contacts when State/Region, State/Region Code, Country/Region or Country/Region Code is known, and turn on re-enrollment when those properties change so a corrected address moves the contact.</li>
+          <li>Add an <strong>AND/OR logic</strong> branch. You get up to 20 branches. Name each one after a territory, and in each, filter on the location properties with every variant you found, for example State/Region Code is any of CA, OR, WA, or State/Region is any of California, Oregon, Washington.</li>
+          <li>Under each branch, add <strong>Edit record</strong> to set Sales territory.</li>
+          <li>On the <strong>None met</strong> branch, set Sales territory to Unassigned and send an internal notification to whoever owns routing, so missing data gets fixed instead of sitting.</li>
+        </ol>
+        <p>Branches are checked in order, and a contact goes down the first branch it matches. Put narrow territories above broad ones, and keep the criteria from overlapping. If the location is filled by a form a moment after the contact is created, add a short delay before the branch, as HubSpot recommends for values that may not be populated at enrollment. For how re-enrollment works, see <a href="../workflow-enrollment-triggers-explained/">workflow enrollment triggers</a>.</p>
+
+        <h2>4. Workflow two: assign the owner</h2>
+        <p>Enroll contacts when Sales territory is known (re-enrollment on, so a territory change reassigns). Add a <strong>One property or action output</strong> branch on Sales territory and tick <strong>Create a separate branch for each value in this property</strong>. Then, under each branch, pick one of two actions:</p>
+        <ul>
+          <li><strong>One rep per territory:</strong> Edit record, set Contact owner to that rep.</li>
+          <li><strong>A team per territory:</strong> Rotate record to owner, rotate between Teams, and pick the territory's team. Create one team per territory in Settings, Users &amp; Teams first.</li>
+        </ul>
+        <p>Rules for Rotate record to owner from HubSpot's KB that decide whether this works:</p>
+        <ul>
+          <li>Only active users with an assigned Sales Hub or Service Hub Professional or Enterprise seat are eligible. Users with Core or View-Only seats, or who never accepted their invite, show greyed out.</li>
+          <li>For teams, only main team members with those seats are eligible. Extra team members are not, unless the account is opted into the multiple main teams beta.</li>
+          <li>Deactivated users and users who lost their paid seat drop out of assignment.</li>
+          <li>Choose whether to overwrite an existing owner. Leave it off if reps keep the contacts they already own.</li>
+          <li>For contacts, records are shared out equally across the team. Leads, deals and tickets also offer round robin, load balanced and random distribution.</li>
+          <li>If Contact owner syncs to Salesforce, Salesforce may write the previous owner back. If you rotate leads, turn off the setting that syncs lead owner with the contact or company owner.</li>
+        </ul>
+        <p>More on the action itself is in <a href="../workflow-custom-code-action/">workflow actions</a>.</p>
+
+        <h2>5. Test it before you turn it on</h2>
+        <ul>
+          <li>Use the workflow's test option to run a few real contacts from each territory through the branches before going live.</li>
+          <li>After it is live, a record's workflow history shows which branch it took.</li>
+          <li>A branch is evaluated once, when the record reaches it. If a contact's state changes later, only re-enrollment moves it, which is why both workflows need re-enrollment on.</li>
+          <li>Check the Unassigned territory weekly. Every contact there is a location value your branches do not cover yet.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>Does HubSpot have a territory management feature?</h3>
+        <p>Not one that HubSpot's knowledge base documents. Teams, a territory property and workflows are the supported pieces.</p>
+        <h3>Can I route by zip code?</h3>
+        <p>Postal code is a text property, so the same exact-match rule applies. A short list of codes fits in branch filters. Hundreds of codes per territory are easier to set with an import or a custom code action that looks the code up in a table you maintain.</p>
+        <h3>A rep is greyed out in Rotate record to owner.</h3>
+        <p>They either do not have a paid Sales or Service seat assigned, or they have not accepted the HubSpot invite. Assign the seat, or have them accept, and they become selectable.</p>
+        <h3>Should I route contacts or companies?</h3>
+        <p>If you sell to companies, set the territory and owner on the company and copy the company owner to its contacts with a workflow, so two people from the same account never land with two reps. If you sell to individuals, route contacts.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/workflows/use-if-then-branches-in-workflows">HubSpot Knowledge Base: Use branches in workflows</a></li>
+          <li><a href="https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows">HubSpot Knowledge Base: Assign and rotate record owners using workflows</a></li>
+          <li><a href="https://knowledge.hubspot.com/user-management/create-and-manage-teams">HubSpot Knowledge Base: Create and manage teams</a></li>
+          <li><a href="https://knowledge.hubspot.com/properties/hubspots-default-contact-properties">HubSpot Knowledge Base: HubSpot's default contact properties</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>
