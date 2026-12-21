@@ -4,6 +4,562 @@
 
 ---
 
+# HubSpot Last activity date vs Last contacted vs Last engagement date: what updates each one
+
+URL: https://hubspot.samcbarth.com/articles/last-activity-date-vs-last-contacted/
+Requires: All products and plans. Permissions: View access to contacts; properties are set by HubSpot. Verified: 2026-12-21.
+
+Which activities update Last activity date, Last contacted and Last engagement date in HubSpot, why a note moves one date and not the others, the two activity counts, Contact unworked, and which property to use for stale lead views and workflows.
+
+## Short answer
+
+HubSpot keeps three "last" dates on every contact and each one counts something different. Last activity date moves when your team logs almost anything, including a note or a completed task. Last contacted only moves for a real touch: a call, chat, meeting, one-to-one email that was not forwarded, or a manually logged LinkedIn, SMS or WhatsApp message. Last engagement date tracks what the contact did (opened or clicked a one-to-one email, came back to your site, booked a meeting, submitted a form), and it only updates when the contact has an owner. For "nobody has reached out in 30 days" use Last contacted. For "this person is showing interest" use Last engagement date.
+
+## 1. The three properties side by side
+
+Search contact properties for "last" and you will find all three in the default property list. What updates each one, from HubSpot's default contact properties reference:
+
+PropertyUpdated byNot on the list
+
+Last activity dateNotes, calls, tracked and logged sales emails, meetings, LinkedIn, SMS and WhatsApp messages, chats, and completed tasksActivities dated in the future, until that time passes
+
+Last contactedChats, calls, one-to-one emails that were not forwarded, meetings, and manually entered LinkedIn, SMS or WhatsApp messagesNotes and tasks
+
+Last engagement dateThe contact's one-to-one email opens and clicks, lead revisit notifications, meeting bookings, and form submissionsAnything, while the contact has no owner
+
+All three are set automatically by HubSpot. If one looks wrong, look at the activity on the timeline that set it, not at the property.
+
+## 2. Why the dates surprise people
+
+- A note makes a contact look worked. Notes and completed tasks count toward Last activity date but not Last contacted. A rep who adds "left voicemail, will try later" as a note moves one date and not the other.
+
+- The date follows the activity, not the moment it was logged. Log yesterday's call today and Last activity date and Last contacted both show yesterday. Log a call dated tomorrow at noon and Last activity date waits until tomorrow at noon to update.
+
+- Unowned contacts have no Last engagement date. HubSpot only sets it when Contact owner has a value, so a new inbound lead that nobody owns yet can open three emails and still show blank.
+
+- Group emails do not set Recent sales email open date. That property does not update for emails sent to more than one contact.
+
+- Sequences do not move Next activity date. Emails and tasks scheduled in a sequence are not counted, so a contact in an active sequence can show no next activity.
+
+## 3. Two counts that look the same
+
+The same split shows up in the activity counts:
+
+- Number of sales activities counts calls, chats, LinkedIn messages, postal mail, meetings, notes, sales emails, SMS, tasks and WhatsApp messages.
+
+- Number of times contacted counts the same list without tasks and notes.
+
+If you report on how hard reps work their leads, use Number of times contacted. Notes and tasks inflate the other count without anyone hearing from you.
+
+## 4. Contact unworked and Owner assigned date
+
+Contact unworked? is true when the contact has no owner, or when no sales activity has been logged since the contact got its latest owner. It resets when ownership changes, so it is the property to use after a reassignment or a territory change. Owner assigned date holds the most recent time an owner was assigned. Together they answer "which leads did we hand out and nobody touched".
+
+The sales analytics suite also has a Lead response time report that measures the time from assignment to the owner's first interaction, and it resets the clock when the contact gets a new owner.
+
+## 5. Which property to use for what
+
+- Stale lead view: Contact owner is known, and Last contacted is more than 30 days ago or is unknown.
+
+- Re-engage now: Last engagement date is in the last 7 days, and Last contacted is more than 14 days ago. These are people showing interest that nobody has answered.
+
+- Handoff check: Contact unworked? is true, sorted by Owner assigned date, oldest first.
+
+- Activity reporting: Number of times contacted, not Number of sales activities.
+
+- Workflow re-engagement triggers: filter on Last contacted, not Last activity date, so a logged note does not stop the follow-up.
+
+Save the first three as views so reps see them every day. See saved views and filters for sharing a view with a team, and tasks and the sales workspace for turning the list into a queue.
+
+## Common questions
+
+### Last activity date changed but nobody called. Why?
+
+Someone logged a note or completed a task on the record. Both count toward Last activity date. Check the timeline filtered to notes and tasks.
+
+### Why is Last engagement date blank on a contact who clearly engaged?
+
+Either the contact has no owner, or what they did is not on HubSpot's list: marketing email opens, for example, are not part of it. Assign an owner and the next engagement sets the date.
+
+### Should I build a custom "last touched" date with a workflow?
+
+Usually not. Last contacted already excludes notes and tasks. Build your own only if your definition of a touch is different from HubSpot's, and write that definition down next to the property.
+
+## Sources
+
+- [HubSpot Knowledge Base: HubSpot's default contact properties](https://knowledge.hubspot.com/properties/hubspots-default-contact-properties)
+
+- [HubSpot Knowledge Base: Create sales reports in the sales analytics suite](https://knowledge.hubspot.com/reports/create-sales-reports-in-the-sales-analytics-suite)
+
+- [HubSpot Knowledge Base: Set up lead revisit notifications](https://knowledge.hubspot.com/user-management/set-up-lead-revisit-notifications)
+
+---
+
+# Assign HubSpot leads to reps by territory: a territory property, two workflows, and Rotate record to owner
+
+URL: https://hubspot.samcbarth.com/articles/assign-owners-by-territory/
+Requires: Professional or Enterprise for workflow branches. Rotate record to owner needs Sales Hub or Service Hub Professional or Enterprise.. Permissions: Edit and publish workflows; Super Admin or Users & Teams access to create teams. Verified: 2026-12-21.
+
+HubSpot does not document a territory feature, so territory routing is a workflow: clean State/Region and Country data, set a Sales territory dropdown, then branch on it to set Contact owner or rotate across a team. Branch limits, seat rules and testing included.
+
+## Short answer
+
+HubSpot's knowledge base describes no territory setting, so territory routing in HubSpot is two workflows. The first reads the contact's location and sets a Sales territory dropdown property you create. The second branches on that property and either sets Contact owner to one rep or uses Rotate record to owner to share leads across a team per territory. Branches need a Professional or Enterprise subscription, and branch criteria must match values exactly, so "CA" and "California" are different territories until you clean the data. Rotating owners needs Sales Hub or Service Hub Professional or Enterprise and reps with paid Sales or Service seats.
+
+## 1. Make the territory a property
+
+Create a contact dropdown property called Sales territory, with one option per territory (for example West, Central, East, International) plus Unassigned. A dropdown gives you three things a text field does not:
+
+- Values are always spelled the same, so branches match.
+
+- The One property or action output branch can create one branch per option for you, up to 250.
+
+- Reports, views and segments can group by territory without a second cleanup.
+
+If you route companies or deals, create the same property on those objects. See property types for why a single-select dropdown is the right type here.
+
+## 2. Clean the location data first
+
+HubSpot's branch documentation is direct about this: records must match branch criteria exactly, including spelling, capitalization, punctuation and spacing, and its own example is that "CA" will not match "California". Before you build anything, look at what is actually in your location fields. The default contact properties that matter:
+
+- State/Region and Country/Region: what the contact or your team typed. Expect variants.
+
+- State/Region Code and Country/Region Code: two-letter codes, such as TX and US. Easier to branch on when they are filled.
+
+- IP state/region and IP country: set by HubSpot from the visitor's IP address. That is where someone browsed from, not where the account is, so use it only as a last fallback.
+
+Build a view grouped by State/Region to see the variants, then list every spelling you find in the branch filters in the next step.
+
+## 3. Workflow one: set the territory
+
+- Create a contact-based workflow. Enroll contacts when State/Region, State/Region Code, Country/Region or Country/Region Code is known, and turn on re-enrollment when those properties change so a corrected address moves the contact.
+
+- Add an AND/OR logic branch. You get up to 20 branches. Name each one after a territory, and in each, filter on the location properties with every variant you found, for example State/Region Code is any of CA, OR, WA, or State/Region is any of California, Oregon, Washington.
+
+- Under each branch, add Edit record to set Sales territory.
+
+- On the None met branch, set Sales territory to Unassigned and send an internal notification to whoever owns routing, so missing data gets fixed instead of sitting.
+
+Branches are checked in order, and a contact goes down the first branch it matches. Put narrow territories above broad ones, and keep the criteria from overlapping. If the location is filled by a form a moment after the contact is created, add a short delay before the branch, as HubSpot recommends for values that may not be populated at enrollment. For how re-enrollment works, see workflow enrollment triggers.
+
+## 4. Workflow two: assign the owner
+
+Enroll contacts when Sales territory is known (re-enrollment on, so a territory change reassigns). Add a One property or action output branch on Sales territory and tick Create a separate branch for each value in this property. Then, under each branch, pick one of two actions:
+
+- One rep per territory: Edit record, set Contact owner to that rep.
+
+- A team per territory: Rotate record to owner, rotate between Teams, and pick the territory's team. Create one team per territory in Settings, Users & Teams first.
+
+Rules for Rotate record to owner from HubSpot's KB that decide whether this works:
+
+- Only active users with an assigned Sales Hub or Service Hub Professional or Enterprise seat are eligible. Users with Core or View-Only seats, or who never accepted their invite, show greyed out.
+
+- For teams, only main team members with those seats are eligible. Extra team members are not, unless the account is opted into the multiple main teams beta.
+
+- Deactivated users and users who lost their paid seat drop out of assignment.
+
+- Choose whether to overwrite an existing owner. Leave it off if reps keep the contacts they already own.
+
+- For contacts, records are shared out equally across the team. Leads, deals and tickets also offer round robin, load balanced and random distribution.
+
+- If Contact owner syncs to Salesforce, Salesforce may write the previous owner back. If you rotate leads, turn off the setting that syncs lead owner with the contact or company owner.
+
+More on the action itself is in workflow actions.
+
+## 5. Test it before you turn it on
+
+- Use the workflow's test option to run a few real contacts from each territory through the branches before going live.
+
+- After it is live, a record's workflow history shows which branch it took.
+
+- A branch is evaluated once, when the record reaches it. If a contact's state changes later, only re-enrollment moves it, which is why both workflows need re-enrollment on.
+
+- Check the Unassigned territory weekly. Every contact there is a location value your branches do not cover yet.
+
+## Common questions
+
+### Does HubSpot have a territory management feature?
+
+Not one that HubSpot's knowledge base documents. Teams, a territory property and workflows are the supported pieces.
+
+### Can I route by zip code?
+
+Postal code is a text property, so the same exact-match rule applies. A short list of codes fits in branch filters. Hundreds of codes per territory are easier to set with an import or a custom code action that looks the code up in a table you maintain.
+
+### A rep is greyed out in Rotate record to owner.
+
+They either do not have a paid Sales or Service seat assigned, or they have not accepted the HubSpot invite. Assign the seat, or have them accept, and they become selectable.
+
+### Should I route contacts or companies?
+
+If you sell to companies, set the territory and owner on the company and copy the company owner to its contacts with a workflow, so two people from the same account never land with two reps. If you sell to individuals, route contacts.
+
+## Sources
+
+- [HubSpot Knowledge Base: Use branches in workflows](https://knowledge.hubspot.com/workflows/use-if-then-branches-in-workflows)
+
+- [HubSpot Knowledge Base: Assign and rotate record owners using workflows](https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows)
+
+- [HubSpot Knowledge Base: Create and manage teams](https://knowledge.hubspot.com/user-management/create-and-manage-teams)
+
+- [HubSpot Knowledge Base: HubSpot's default contact properties](https://knowledge.hubspot.com/properties/hubspots-default-contact-properties)
+
+---
+
+# HubSpot sales cycle length and win rate: Days to close, deal velocity, time in stage, and the close date trap
+
+URL: https://hubspot.samcbarth.com/articles/sales-cycle-length-and-win-rate/
+Requires: Sales analytics reports: Sales Hub Starter, Professional or Enterprise. Permissions: Reports access. Verified: 2026-12-21.
+
+Where HubSpot measures how long deals take and how many you win: the Days to close property, the Deal velocity, Time spent in deal stage, Deals won and lost and Sales velocity reports, stalled deals, and the create and close date habits that skew every number.
+
+## Short answer
+
+HubSpot already measures both. The Days to close deal property is the time from Create date to Close date, and the Deal velocity report in the sales analytics suite averages it by rep or team. Time spent in deal stage shows where deals wait, and Deals won & lost and Sales velocity give you win rate. Every one of these numbers rests on two dates, so before you trust them, check how your team sets Create date and Close date. HubSpot sets Close date to today when a deal moves to a won or lost stage, which means a rep who closes a month of deals on the 30th makes every cycle look longer.
+
+## 1. The deal properties behind the numbers
+
+- Create date: set automatically when the deal is created, and editable.
+
+- Close date: the expected or actual close. HubSpot sets it to today when a deal enters a closed won or closed lost stage, and does not clear it when a deal moves back to an open stage, unless you change those pipeline automations.
+
+- Days to close: the time between Create date and Close date.
+
+- Is Closed Won and Is closed lost: true or false, set by HubSpot from the stage.
+
+- Date entered and Date exited each stage, plus Time in current stage.
+
+- Is Stalled After Timestamp: when the deal's time in its stage passed 20% more than the deal owner's closed won average for that stage.
+
+The cumulative and latest time in stage properties are covered in calculated properties, including the ones that are off until you turn them on.
+
+## 2. Sales cycle length
+
+Go to Reporting, Reports, and click Sales in the left sidebar. Two reports answer "how long do our deals take":
+
+- Deal velocity: the average number of days deals take to close, by user or team. It uses deals with a close date inside the date range you pick.
+
+- Time spent in deal stage: the average time deals spend in each stage, by rep or team. Only deals with a Close date in the selected range and in the selected pipeline are included, so open deals with a close date next quarter will not show in this quarter's view.
+
+Filter both by pipeline. A renewal pipeline and a new business pipeline averaged together tell you nothing. When you want your own cut, such as cycle length by deal source or amount band, build a custom report on deals: average of Days to close, filtered to Is Closed Won is true. See the custom report builder for which report type to start from.
+
+## 3. Win rate
+
+- Deals won & lost: the count of won and lost deals by user or team. Win rate is won divided by won plus lost.
+
+- Sales velocity: how long it takes to close and win deals, the percentage of deals that become closed won, and the average deal amount.
+
+- Deal loss reasons: lost deals grouped by the Closed lost reason property, per owner or team. Useful only if the reason is required when a deal is lost.
+
+Decide one thing before you share a win rate: do deals that never got past the first stage count as lost? If reps create a deal for every first call, your win rate will look low next to a team that only creates deals after a qualified meeting. Pick a rule, write it down, and keep the stage definitions in deal pipelines consistent with it.
+
+## 4. The date problems that skew both numbers
+
+- Batch closing. Because closing a deal sets Close date to today, deals closed in a month-end cleanup get the cleanup date. If that happens, have reps set the real close date when they close the deal, or turn off the close date automation in the pipeline settings.
+
+- Reopened deals. Moving a closed deal back to an open stage keeps the old Close date unless you turn on the automation that clears it.
+
+- Imported history. Create date is set when the record is created, so deals imported from another CRM need their original create and close dates brought in, or every imported deal shows a cycle measured from the import day.
+
+- Deals created late. If deals are created when the proposal goes out rather than at first contact, Days to close measures the proposal stage onward. That can be fine, as long as everyone reading the number knows it.
+
+## 5. Spot stalled deals early
+
+Cycle length is a lagging number. Is Stalled After Timestamp is the early one: it marks deals that have sat in a stage 20% longer than their owner's usual winning pace. Add it as a filter to a deals view (Is Stalled After Timestamp is known, deal is open) and review that view in pipeline meetings. For closing out deals that will not move, see deal pipelines.
+
+## Common questions
+
+### What is the difference between Deal velocity and Sales velocity?
+
+Deal velocity is the average days to close by rep or team. Sales velocity combines time to close with the share of deals won and the average amount.
+
+### Why do open deals not show in Time spent in deal stage?
+
+The report only includes deals whose Close date falls in the selected date range. Widen the range or check that open deals have realistic close dates.
+
+### Which subscription do I need?
+
+HubSpot lists the sales analytics suite reports under Sales Hub Starter, Professional and Enterprise.
+
+## Sources
+
+- [HubSpot Knowledge Base: Create sales reports in the sales analytics suite](https://knowledge.hubspot.com/reports/create-sales-reports-in-the-sales-analytics-suite)
+
+- [HubSpot Knowledge Base: HubSpot's default deal properties](https://knowledge.hubspot.com/properties/hubspots-default-deal-properties)
+
+- [HubSpot Knowledge Base: Set up pipeline automations for objects](https://knowledge.hubspot.com/object-settings/set-up-pipeline-automations-for-objects)
+
+---
+
+# HubSpot Xero integration: what syncs, which direction, and the invoice errors to expect
+
+URL: https://hubspot.samcbarth.com/articles/xero-integration/
+Requires: All products and plans. Custom field mappings need Data Hub Starter, Professional or Enterprise.. Permissions: Super Admin or App Marketplace permissions. Verified: 2026-12-21.
+
+How Xero by HubSpot (Data Sync) syncs contacts, products, invoices and payments, the setup order, locked invoice filters, sync timing, and the tax, currency, SKU and editing rules behind most failed invoice syncs.
+
+## Short answer
+
+Xero by HubSpot (Data Sync) syncs contacts, products, invoices and payments between HubSpot and Xero, one way or both ways depending on the object. Set up the syncs in order (contacts, then products, then invoices) because Xero needs the contact and items to exist before an invoice can sync. The rules that cause most failed syncs: invoices created in HubSpot must be edited in HubSpot, HubSpot's automated sales tax does not sync to Xero, only six currencies are supported, and HubSpot's company currency has to match Xero's base currency. The app installs on any HubSpot plan, but custom field mappings need Data Hub Starter or higher.
+
+## 1. What syncs, and in which direction
+
+- Contacts: one way in either direction, or both ways.
+
+- Products: Xero items and HubSpot products, one way or both ways.
+
+- Invoices: Xero to HubSpot, or both ways.
+
+- Payments applied to invoices: Xero to HubSpot, or both ways. Only payments created after you connect sync, to avoid duplicates, and the payment sync uses fixed default settings you cannot view or edit.
+
+One-way to HubSpot suits teams that bill in Xero and want invoices visible on the customer record. Two-way invoice sync is for teams that bill from HubSpot, from invoices, subscriptions, or deals and quotes turned into invoices, and want Xero to stay the accounting record. HubSpot's own invoice and payment tools are covered in quotes, products and payments.
+
+## 2. Connect the app
+
+You need Super Admin or App Marketplace permissions. In the Marketplace, search for Xero by HubSpot (Data Sync), click Install and sign in to Xero. The connection then shows under Data integration, next to your other sync apps:
+
+## 3. Set up the three syncs in order
+
+Go to Settings, Integrations, Connected Apps, click Xero, then the CRM syncs tab. For each sync you pick a direction, a conflict rule for when it is unclear which side is newer, the field mappings, and filters.
+
+- Contact sync. For HubSpot to Xero, HubSpot recommends filtering to contacts with at least one associated invoice that is not a draft, created or modified after today. Without a filter, every HubSpot contact becomes a Xero contact.
+
+- Product sync. For HubSpot to Xero, the recommended filter is products created or modified after today.
+
+- Invoice sync. HubSpot locks three filters on the HubSpot to Xero direction: only invoices whose source is HubSpot, no draft invoices (they must be Open), and only invoices created or modified after the sync started.
+
+Default mappings cannot be removed or edited, only switched off. Adding your own mapping, for example a PO number that lives in a Xero custom field, needs Data Hub Starter, Professional or Enterprise.
+
+## 4. Timing
+
+- HubSpot to Xero: changes are picked up within a few minutes.
+
+- Xero to HubSpot: every 30 minutes.
+
+- Sync now on the CRM syncs tab runs it immediately.
+
+The same tab shows records in sync, failing and excluded for each sync. Click a number to see the records.
+
+## 5. The rules that break invoice syncs
+
+- Edit where the invoice was created. Invoices created in HubSpot must be edited in HubSpot. Changing line items, prices or payments on them in Xero stops the sync.
+
+- Stock. Invoices with tracked Xero inventory that would go on backorder do not sync.
+
+- Product SKUs. Change a product's SKU in HubSpot after it is on a synced invoice and that invoice stops syncing. Remove and re-add the line item, then sync again.
+
+- Tax. Xero's tax rates are imported into HubSpot when you set up outbound or two-way invoice sync. Set them up in Xero first. Tax rates created in HubSpot do not go to Xero, invoices using HubSpot's automated sales tax do not sync, and multi-tenant Xero accounts are not supported for tax import.
+
+- Currency. Six currencies are supported: USD, CAD, EUR, GBP, AUD and NZD. Xero's currency rate only maps to HubSpot's exchange rate when HubSpot's company currency matches Xero's base currency. If they differ, invoices do not sync until you change the company currency or turn off that mapping. See multiple currencies.
+
+- Card fees. If credit card fees are on in HubSpot payments, the fee does not reach the Xero invoice. HubSpot recommends turning the fee off while you use the integration.
+
+## Common questions
+
+### "An invoice should have an associated customer"
+
+The invoice's contact could not be found in Xero, usually because the email on the HubSpot contact does not match the Xero customer. Change the invoice contact to the one that matches.
+
+### "The contact name is already assigned to another contact"
+
+Xero needs unique contact names. Rename the HubSpot contact so it is unique in Xero and it rejoins the sync on its own.
+
+### "Line item or invoice amount modifications ... cannot be made through external applications"
+
+A HubSpot-created invoice was edited in Xero. Reverse the change in Xero, make it in HubSpot instead, and the sync continues.
+
+### Can I sync the PO number?
+
+Only with a custom mapping, because PO number is a custom field in Xero, and custom mappings need Data Hub Starter or higher.
+
+## Sources
+
+- [HubSpot Knowledge Base: Connect HubSpot and Xero (Data Sync)](https://knowledge.hubspot.com/integrations/connect-hubspot-and-xero-data-sync)
+
+- [HubSpot Knowledge Base: Understand your data sync field mappings](https://knowledge.hubspot.com/integrations/understand-your-data-sync-field-mappings)
+
+- [HubSpot Community question: Xero Invoice Integration](https://community.hubspot.com/t/xero-invoice-integration/61121)
+
+---
+
+# HubSpot multiple currencies: company currency, exchange rates, and how deal amounts convert
+
+URL: https://hubspot.samcbarth.com/articles/hubspot-multiple-currencies/
+Requires: Company currency on all plans. More currencies need Starter, Professional or Enterprise.. Permissions: Super Admin or Edit account defaults to view; Super Admin or billing permission to add currencies and edit rates. Verified: 2026-12-21.
+
+Set the company currency, add currencies and automatic exchange rates, how Amount in company currency and the Exchange rate property work on open and closed deals, changing the company currency later, custom currency properties, and each user's preferred currency.
+
+## Short answer
+
+Set your company currency in Settings, Account Defaults, Currency. Every account can change it; adding more currencies needs a Starter, Professional or Enterprise subscription. Each deal then carries its own Currency, and HubSpot fills Amount in company currency with Amount times the exchange rate. Open deals use the latest rate you set. Closed deals lock to the rate in effect on their Close date, or on the day they were marked closed if they have no Close date. Reports that total amounts across currencies should use Amount in company currency, never Amount.
+
+## 1. The Currency tab
+
+Open Settings, Account Defaults, then the Currency tab. Viewing it needs Super Admin or Edit account defaults permission.
+
+- Company currency is the default for new deals and the currency of Amount in company currency.
+
+- Add currency asks for the currency and its exchange rate to your company currency. This needs Super Admin or the permission to modify billing and change the name on the contract.
+
+- Schedule automatic exchange rate updates keeps rates current without anyone typing them in.
+
+- Actions, View currency history on a currency shows its past rates.
+
+- Archive removes a currency from new deals. Existing deals keep it until you change their Currency.
+
+The number of currencies you can add depends on your subscription and is listed in HubSpot's Product and Services Catalog. My demo portal shows 1 of 200 used.
+
+## 2. How deal amounts convert
+
+Set a deal's Currency and its Amount is shown in that currency. Amount in company currency is calculated as Amount times the exchange rate, cannot be edited, and is blank when Amount is blank. Which rate applies:
+
+- Open stage: the latest rate for that currency, until the deal closes.
+
+- Closed won or lost, with a Close date: the rate in effect on the Close date, or the nearest one if none was in effect. A Close date in the future keeps updating as rates change until that date.
+
+- Closed, with no Close date: the rate in effect when the deal was marked closed.
+
+The deal's own Exchange rate property follows the same split. On open deals HubSpot updates it and it cannot be edited. On closed deals it stays at the rate from the day the deal closed and is not changed by later rate updates. Super Admins, users with the multi-currency-write scope, workflows, integrations and API calls that do not check for a user can update it. Close date matters here too, because HubSpot sets it to today when a deal moves to a closed won or lost stage. See sales cycle length and win rate.
+
+## 3. Changing the company currency later
+
+Use Actions, Edit company currency. Two clean-up steps from HubSpot's KB:
+
+- On a free account, Amount does not convert when you change the company currency. Update existing deals to the new currency's amount.
+
+- With multiple currencies, if the new company currency was already used on deals, set the Exchange rate to 1 on the affected closed deals.
+
+Integrations can depend on the company currency. The Xero data sync, for example, only maps exchange rates when HubSpot's company currency matches Xero's base currency. See the Xero integration.
+
+## 4. Commission, margin and other custom amounts
+
+A custom number property with the Currency format normally shows in company currency. Tick Use record currency instead of company currency to show it in each deal's currency instead. Calculation properties can do the same on Professional and Enterprise.
+
+- Record currency changes the symbol, not the value. Change a deal from USD to EUR and the property still holds the same number.
+
+- These properties ignore exchange rates, so HubSpot advises against reporting on them across currencies.
+
+- To convert inside a calculation, use the exchange_rate or dated_exchange_rate functions, for example [properties.amount] * exchange_rate('CAD').
+
+More on formulas in calculated properties.
+
+## 5. What each user sees
+
+- Board view totals at the bottom of each stage show in company currency by default. Each user can pick a Preferred currency in their General preferences to see board totals and forecast amounts in that currency. Hover over a total to see the company currency figure.
+
+- The forecast tool shows amounts in the user's preferred currency.
+
+- Line items must match the deal's currency. A Missing currency alert on the Line items card means the product has no price in that currency. Editing a line item's currency needs a Sales Hub Professional or Enterprise subscription and seat. See the product library.
+
+## Common questions
+
+### Why did a closed deal's amount in company currency not change after I updated the rate?
+
+Closed deals keep the rate from their close date. Only open deals follow the latest rate.
+
+### Can I add a second currency on a free account?
+
+No. Free accounts can change the company currency, but adding currencies needs Starter, Professional or Enterprise.
+
+### Which property should my revenue reports use?
+
+Amount in company currency. Amount mixes currencies as raw numbers.
+
+## Sources
+
+- [HubSpot Knowledge Base: Add and edit account currencies](https://knowledge.hubspot.com/account-management/add-and-edit-your-account-currencies)
+
+- [HubSpot Knowledge Base: Automatic exchange rate updates](https://knowledge.hubspot.com/account-management/automatic-exchange-rate-updates)
+
+- [HubSpot Knowledge Base: HubSpot's default deal properties](https://knowledge.hubspot.com/properties/hubspots-default-deal-properties)
+
+---
+
+# Why HubSpot creates companies from contact emails: automatic association, when it skips, and excluding domains
+
+URL: https://hubspot.samcbarth.com/articles/company-auto-association-by-domain/
+Requires: All products and plans. Permissions: Account settings access to change object settings. Verified: 2026-12-21.
+
+How the Create and associate companies with contacts setting matches email domains to companies, the retroactive prompt, subdomains and free email, when it does not associate, the form exception, and how to exclude up to 1,000 domains.
+
+## Short answer
+
+HubSpot creates a company and associates a contact with it when the setting Create and associate companies with contacts is on. It matches the domain in the contact's email to a company's Company domain name, and creates the company if none exists, one per unique domain, subdomains included. It skips free email domains like gmail.com unless the contact has a Website URL, never overrides an association that already exists, and does not create companies for contacts brought in through a multiple object import. Exclude up to 1,000 domains you never want turned into companies. One exception beats every setting: a form submission that includes company properties associates the contact with that company.
+
+## 1. The setting
+
+Go to Settings, Data Management, Objects, choose Companies, and look in the Automation section:
+
+When you tick the box, HubSpot asks whether to create companies for existing contacts too:
+
+- Yes: existing contacts are matched retroactively, so HubSpot may create many companies at once. Run a duplicates check first if you already have companies without a domain.
+
+- No: only contacts created from now on are matched.
+
+New companies are filled in from HubSpot's company database. What that adds, and how to control it, is in data enrichment settings.
+
+## 2. How the match works
+
+- sandra@example.com is associated with the company whose Company domain name is example.com.
+
+- Each unique domain gets its own company, so @example.com and @info.example.com make two companies.
+
+- For a free email address (gmail.com, yahoo.com and the like), HubSpot tries the contact's Website URL instead.
+
+- If several companies share the same domain, the contact is associated with only one of them, and you cannot choose which. Fix those by hand, or merge the duplicates first. See duplicates and merging.
+
+## 3. When it does not happen
+
+- The contact is already associated with a different company. The setting does not replace that association, and it does not copy company values such as Company name onto the contact.
+
+- The contact came in through a multiple object import that associates contacts and companies. The import's associations stand, and contacts without a company in that file do not get one created.
+
+- The contact has a free email domain and no Website URL.
+
+- The domain is on the excluded list, in most cases.
+
+The exception: if a form submission includes company properties, the contact is associated with the company from the submission, whatever these settings say. If the form has no Company domain name field but the submitted email matches a company's domain, the contact is associated with that company.
+
+## 4. Exclude a domain
+
+Click Exclude a domain out of automatic association, add domains to Opted out domains, and save. You can exclude up to 1,000.
+
+Good candidates:
+
+- Your own company's domain, so employees do not become a company with hundreds of contacts.
+
+- Agencies, resellers and partners whose people email you on behalf of clients.
+
+- Shared mail providers that are not on HubSpot's free email list, such as a regional ISP.
+
+Removing a domain from the list does not switch matching back on for it. HubSpot says to clear and re-tick the Create and associate companies with contacts box afterwards.
+
+## 5. Turn it off when another system owns companies
+
+If you use the HubSpot-Salesforce integration, HubSpot recommends leaving this setting off because it can create duplicate companies. The same reasoning applies to any sync where an ERP or billing system creates companies: two creators make two records. Turning it off does not change existing records. See Salesforce and Dynamics sync.
+
+## Common questions
+
+### Why does a contact from a large company belong to the wrong company record?
+
+Most likely two companies share the domain and HubSpot picked one, or the contact was already associated before the setting ran. Associate them by hand and merge the duplicate company.
+
+### Can I stop HubSpot creating companies but keep associating contacts with companies that already exist?
+
+The setting does both together. Turning it off stops both. Forms that include company properties still associate contacts either way.
+
+### Does turning the setting off remove the companies it created?
+
+No. Existing records stay as they are.
+
+## Sources
+
+- [HubSpot Knowledge Base: Automatically create and associate companies with contacts](https://knowledge.hubspot.com/object-settings/automatically-create-and-associate-companies-with-contacts)
+
+- [HubSpot Knowledge Base: Merge records](https://knowledge.hubspot.com/records/merge-records)
+
+---
+
 # Back up HubSpot CRM data: manual and scheduled backups, what the file holds, and what it leaves out
 
 URL: https://hubspot.samcbarth.com/articles/hubspot-backup-and-restore/

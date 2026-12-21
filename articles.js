@@ -1198,7 +1198,6 @@ var ARTICLES = [
   },
   {
     slug: "hubspot-multiple-currencies",
-    draft: true,
     title: "HubSpot multiple currencies: company currency, exchange rates, and how deal amounts convert",
     excerpt: "Set the company currency, add currencies and automatic exchange rates, how Amount in company currency and the Exchange rate property work on open and closed deals, changing the company currency later, custom currency properties, and each user's preferred currency.",
     type: "guide",
@@ -1287,7 +1286,6 @@ var ARTICLES = [
   },
   {
     slug: "company-auto-association-by-domain",
-    draft: true,
     title: "Why HubSpot creates companies from contact emails: automatic association, when it skips, and excluding domains",
     excerpt: "How the Create and associate companies with contacts setting matches email domains to companies, the retroactive prompt, subdomains and free email, when it does not associate, the form exception, and how to exclude up to 1,000 domains.",
     type: "guide",
@@ -8260,7 +8258,6 @@ var ARTICLES = [
   },
   {
     slug: "xero-integration",
-    draft: true,
     title: "HubSpot Xero integration: what syncs, which direction, and the invoice errors to expect",
     excerpt: "How Xero by HubSpot (Data Sync) syncs contacts, products, invoices and payments, the setup order, locked invoice filters, sync timing, and the tax, currency, SKU and editing rules behind most failed invoice syncs.",
     type: "guide",
@@ -17985,7 +17982,6 @@ var ARTICLES = [
   },
   {
     slug: "last-activity-date-vs-last-contacted",
-    draft: true,
     title: "HubSpot Last activity date vs Last contacted vs Last engagement date: what updates each one",
     excerpt: "Which activities update Last activity date, Last contacted and Last engagement date in HubSpot, why a note moves one date and not the others, the two activity counts, Contact unworked, and which property to use for stale lead views and workflows.",
     type: "guide",
@@ -18002,7 +17998,6 @@ var ARTICLES = [
   },
   {
     slug: "assign-owners-by-territory",
-    draft: true,
     title: "Assign HubSpot leads to reps by territory: a territory property, two workflows, and Rotate record to owner",
     excerpt: "HubSpot does not document a territory feature, so territory routing is a workflow: clean State/Region and Country data, set a Sales territory dropdown, then branch on it to set Contact owner or rotate across a team. Branch limits, seat rules and testing included.",
     type: "guide",
@@ -18019,7 +18014,6 @@ var ARTICLES = [
   },
   {
     slug: "sales-cycle-length-and-win-rate",
-    draft: true,
     title: "HubSpot sales cycle length and win rate: Days to close, deal velocity, time in stage, and the close date trap",
     excerpt: "Where HubSpot measures how long deals take and how many you win: the Days to close property, the Deal velocity, Time spent in deal stage, Deals won and lost and Sales velocity reports, stalled deals, and the create and close date habits that skew every number.",
     type: "guide",

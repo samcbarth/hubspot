@@ -7,6 +7,38 @@
   <description>HubSpot fixes, how-tos, and hidden tricks with real screenshots, by Sam Barth.</description>
   <language>en-us</language>
   <item>
+    <title>HubSpot Last activity date vs Last contacted vs Last engagement date: what updates each one</title>
+    <link>https://hubspot.samcbarth.com/articles/last-activity-date-vs-last-contacted/</link>
+    <guid>https://hubspot.samcbarth.com/articles/last-activity-date-vs-last-contacted/</guid>
+    <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Which activities update Last activity date, Last contacted and Last engagement date in HubSpot, why a note moves one date and not the others, the two activity counts, Contact unworked, and which property to use for stale lead views and workflows.</description>
+    <category>Smart CRM</category>
+    <category>Sales Hub</category>
+    <category>Properties</category>
+    <category>Activities</category>
+  </item>
+  <item>
+    <title>Assign HubSpot leads to reps by territory: a territory property, two workflows, and Rotate record to owner</title>
+    <link>https://hubspot.samcbarth.com/articles/assign-owners-by-territory/</link>
+    <guid>https://hubspot.samcbarth.com/articles/assign-owners-by-territory/</guid>
+    <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+    <description>HubSpot does not document a territory feature, so territory routing is a workflow: clean State/Region and Country data, set a Sales territory dropdown, then branch on it to set Contact owner or rotate across a team. Branch limits, seat rules and testing included.</description>
+    <category>Sales Hub</category>
+    <category>Smart CRM</category>
+    <category>Workflows</category>
+    <category>Ownership</category>
+  </item>
+  <item>
+    <title>HubSpot sales cycle length and win rate: Days to close, deal velocity, time in stage, and the close date trap</title>
+    <link>https://hubspot.samcbarth.com/articles/sales-cycle-length-and-win-rate/</link>
+    <guid>https://hubspot.samcbarth.com/articles/sales-cycle-length-and-win-rate/</guid>
+    <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Where HubSpot measures how long deals take and how many you win: the Days to close property, the Deal velocity, Time spent in deal stage, Deals won and lost and Sales velocity reports, stalled deals, and the create and close date habits that skew every number.</description>
+    <category>Sales Hub</category>
+    <category>Reporting</category>
+    <category>Deals</category>
+  </item>
+  <item>
     <title>HubSpot CMS developer notes: CLI and MCP setup, theme validation errors, HubL loop scope, module fonts, serverless and HubDB</title>
     <link>https://hubspot.samcbarth.com/articles/claude-code-hubspot-themes-templates/</link>
     <guid>https://hubspot.samcbarth.com/articles/claude-code-hubspot-themes-templates/</guid>
@@ -596,6 +628,17 @@
     <category>Notifications</category>
   </item>
   <item>
+    <title>HubSpot Xero integration: what syncs, which direction, and the invoice errors to expect</title>
+    <link>https://hubspot.samcbarth.com/articles/xero-integration/</link>
+    <guid>https://hubspot.samcbarth.com/articles/xero-integration/</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <description>How Xero by HubSpot (Data Sync) syncs contacts, products, invoices and payments, the setup order, locked invoice filters, sync timing, and the tax, currency, SKU and editing rules behind most failed invoice syncs.</description>
+    <category>Commerce Hub</category>
+    <category>Data Hub</category>
+    <category>Integrations</category>
+    <category>Invoices</category>
+  </item>
+  <item>
     <title>HubSpot ticket categories: edit the Category property, let AI set it, and add sub-categories with conditional options</title>
     <link>https://hubspot.samcbarth.com/articles/ticket-categories/</link>
     <guid>https://hubspot.samcbarth.com/articles/ticket-categories/</guid>
@@ -922,6 +965,27 @@
     <category>Sales Hub</category>
     <category>Pipelines</category>
     <category>Deals</category>
+  </item>
+  <item>
+    <title>HubSpot multiple currencies: company currency, exchange rates, and how deal amounts convert</title>
+    <link>https://hubspot.samcbarth.com/articles/hubspot-multiple-currencies/</link>
+    <guid>https://hubspot.samcbarth.com/articles/hubspot-multiple-currencies/</guid>
+    <pubDate>Sat, 03 Oct 2026 12:00:00 GMT</pubDate>
+    <description>Set the company currency, add currencies and automatic exchange rates, how Amount in company currency and the Exchange rate property work on open and closed deals, changing the company currency later, custom currency properties, and each user&#39;s preferred currency.</description>
+    <category>Sales Hub</category>
+    <category>Smart CRM</category>
+    <category>Currency</category>
+    <category>Deals</category>
+  </item>
+  <item>
+    <title>Why HubSpot creates companies from contact emails: automatic association, when it skips, and excluding domains</title>
+    <link>https://hubspot.samcbarth.com/articles/company-auto-association-by-domain/</link>
+    <guid>https://hubspot.samcbarth.com/articles/company-auto-association-by-domain/</guid>
+    <pubDate>Sat, 03 Oct 2026 12:00:00 GMT</pubDate>
+    <description>How the Create and associate companies with contacts setting matches email domains to companies, the retroactive prompt, subdomains and free email, when it does not associate, the form exception, and how to exclude up to 1,000 domains.</description>
+    <category>Smart CRM</category>
+    <category>Companies</category>
+    <category>Associations</category>
   </item>
   <item>
     <title>HubSpot data enrichment settings: why fields fill themselves in</title>
