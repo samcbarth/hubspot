@@ -2,4 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /drafts/
 
+User-agent: AhrefsSiteAudit
+Disallow: /
+
 Sitemap: https://hubspot.samcbarth.com/sitemap.xml
