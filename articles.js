@@ -7033,20 +7033,19 @@ var ARTICLES = [
   {
     slug: "user-invite-not-received",
     draft: true,
-    pruned: '2026-11-14',
-    title: "A new user never got the HubSpot invite",
-    excerpt: "How to resend a HubSpot user invite, what to do when the first invite bounced, and the password reset workaround.",
-    type: "tip",
-    problem: "Gotcha",
+    title: "HubSpot user invite not received: check the address, unbounce it, resend it, or send the invite link",
+    excerpt: "What to do when a new HubSpot user never gets the invite email: the Pending and Bounced invites views, Unbounce email, Resend invite, the copyable invite link, allowlisting HubSpot's sending domains, and the reset password fallback.",
+    type: "guide",
+    problem: "Fix it",
     hubs: ["Smart CRM"],
     features: ["Users"],
-    tier: "All tiers",
-    permissions: "Add and edit users",
-    verified: "2026-10-07",
+    tier: "All products and plans",
+    permissions: "Super Admin",
+    verified: "2026-12-24",
     published: "2026-10-07",
-    minutes: 2,
+    minutes: 5,
     difficulty: "Beginner",
-    keywords: ["hubspot invite not received", "resend hubspot invite", "user invite bounced hubspot", "add user hubspot email"]
+    keywords: ["hubspot invite not received", "resend hubspot invite", "hubspot user invite bounced", "hubspot unbounce user email", "hubspot invite link", "hubspot pending user"]
   },
   {
     slug: "user-activity-report",
@@ -9115,20 +9114,19 @@ var ARTICLES = [
   {
     slug: "multiple-knowledge-bases",
     draft: true,
-    pruned: '2026-11-14',
-    title: "Run more than one knowledge base",
-    excerpt: "How many knowledge bases HubSpot allows, who can create them, and what they're for.",
-    type: "tip",
+    title: "HubSpot multiple knowledge bases: limits, setup, domains and brands, chat and bots, and deleting one",
+    excerpt: "How to run more than one HubSpot knowledge base on Service Hub Enterprise: the 100 knowledge base and 10,000 article limits, the seat and permission you need, the setup steps, hosting each on its own domain, Brands, private content, which one chat and bots use, and what deleting removes.",
+    type: "guide",
     problem: "How to",
     hubs: ["Service Hub"],
     features: ["Knowledge base"],
     tier: "Service Hub Enterprise",
-    permissions: "Super Admin or Knowledge base settings; Service Hub seat",
-    verified: "2026-10-07",
+    permissions: "Super Admin or Knowledge base settings permission, plus an assigned Service Hub seat",
+    verified: "2026-12-24",
     published: "2026-10-07",
-    minutes: 2,
+    minutes: 6,
     difficulty: "Intermediate",
-    keywords: ["multiple knowledge bases hubspot", "second knowledge base hubspot", "knowledge base per brand", "knowledge base limits"]
+    keywords: ["hubspot multiple knowledge bases", "second knowledge base hubspot", "hubspot knowledge base per brand", "hubspot knowledge base limits", "hubspot knowledge base domain", "delete knowledge base hubspot"]
   },
   {
     slug: "send-email-recipient-time-zone",
@@ -18027,6 +18025,40 @@ var ARTICLES = [
     minutes: 8,
     difficulty: "Intermediate",
     keywords: ["hubspot sales cycle length", "hubspot win rate report", "hubspot deal velocity report", "hubspot days to close", "time spent in deal stage hubspot", "hubspot sales velocity"]
+  },
+  {
+    slug: "restrict-who-can-edit-a-property",
+    draft: true,
+    title: "Restrict who can edit a HubSpot property: view and edit access, what it does not block, and the properties you cannot lock",
+    excerpt: "How property access works on HubSpot Enterprise: the four access options, setting access on one property or many, what users without access see, why the API and new records still get through, and the default properties that always stay visible.",
+    type: "guide",
+    problem: "How to",
+    hubs: ["Smart CRM"],
+    features: ["Properties", "Users"],
+    tier: "Any Enterprise hub (Marketing, Sales, Service, Data or Content Hub Enterprise)",
+    permissions: "Super Admin",
+    verified: "2026-12-24",
+    published: "2026-12-24",
+    minutes: 6,
+    difficulty: "Intermediate",
+    keywords: ["hubspot restrict property editing", "hubspot field level permissions", "hubspot property access", "hubspot read only property", "hide property from users hubspot", "you do not have the permissions to edit the value of this field"]
+  },
+  {
+    slug: "track-churn-in-hubspot",
+    draft: true,
+    title: "Track churn in HubSpot: recurring revenue inactive date and reason, a former customer stage, and the lost revenue report",
+    excerpt: "HubSpot has no churn button. How to mark a churned deal with Recurring revenue inactive date and reason, what renewals, upgrades and downgrades need, why the deal stays Closed won, giving the company a former customer lifecycle stage, and reading lost recurring revenue.",
+    type: "guide",
+    problem: "How to",
+    hubs: ["Sales Hub", "Service Hub"],
+    features: ["Deals", "Reporting"],
+    tier: "Recurring revenue tracking: Sales Hub or Service Hub Enterprise. Custom lifecycle stages: all products and plans.",
+    permissions: "Edit access to deals; Super Admin to create lifecycle stages",
+    verified: "2026-12-24",
+    published: "2026-12-24",
+    minutes: 8,
+    difficulty: "Intermediate",
+    keywords: ["hubspot churn tracking", "track churned customers hubspot", "recurring revenue inactive reason", "hubspot churned deal", "hubspot lost recurring revenue", "hubspot former customer lifecycle stage"]
   }
 ];
 

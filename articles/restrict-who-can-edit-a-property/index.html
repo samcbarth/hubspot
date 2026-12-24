@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>Restrict who can edit a HubSpot property: view and edit access, what it does not block, and the properties you cannot lock - HubSpot Field Notes</title>
+<meta name="description" content="How property access works on HubSpot Enterprise: the four access options, setting access on one property or many, what users without access see, why the API and new records still get through, and the default properties that always stay visible.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/restrict-who-can-edit-a-property/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/restrict-who-can-edit-a-property/">
+<meta property="og:title" content="Restrict who can edit a HubSpot property: view and edit access, what it does not block, and the properties you cannot lock">
+<meta property="og:description" content="How property access works on HubSpot Enterprise: the four access options, setting access on one property or many, what users without access see, why the API and new records still get through, and the default properties that always stay visible.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/restrict-who-can-edit-a-property/og.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Restrict who can edit a HubSpot property: view and edit access, what it does not block, and the properties you cannot lock",
+      "description": "How property access works on HubSpot Enterprise: the four access options, setting access on one property or many, what users without access see, why the API and new records still get through, and the default properties that always stay visible.",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/restrict-who-can-edit-a-property/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/restrict-who-can-edit-a-property/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Intermediate",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Restrict who can edit a HubSpot property: view and edit access, what it does not block, and the properties you cannot lock",
+      "totalTime": "PT6M",
+      "step": [
+{"@type": "HowToStep", "name": "Open property access", "text": "Settings, Data Management, Properties, pick the object, then More and Manage access on the property."},
+{"@type": "HowToStep", "name": "Choose an access option", "text": "Private to super admins only, Allow everyone to view and edit, Allow everyone to view, or Assign to users and teams."},
+{"@type": "HowToStep", "name": "Close the gaps", "text": "Restricted users can still set the value through the API or when creating a record, so restrict the object or tool when the value really matters."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Restrict who can edit a HubSpot property: view and edit access, what it does not block, and the properties you cannot lock", "item": "https://hubspot.samcbarth.com/articles/restrict-who-can-edit-a-property/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="restrict-who-can-edit-a-property">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Properties">Properties</a></nav>
+    <header class="article-head">
+      <h1>Restrict who can edit a HubSpot property: view and edit access, what it does not block, and the properties you cannot lock</h1>
+      <p class="dek">Property access keeps a field out of reps' hands on the record. It is not a lock: the API and the create record form still get through.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>Any Enterprise hub (Marketing, Sales, Service, Data or Content Hub Enterprise)</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Super Admin</dd></div>
+        <div class="fact"><dt>Time</dt><dd>6 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Published</dt><dd><time datetime="2026-12-24">December 24, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>On any Enterprise hub, a Super Admin can decide who sees and edits each property. Go to <strong>Settings &gt; Properties</strong>, pick the object, hover over the property and click <strong>More &gt; Manage access</strong>. There are four options: <strong>Private to super admins only</strong>, <strong>Allow everyone to view and edit</strong>, <strong>Allow everyone to view</strong> (only Super Admins can edit), and <strong>Assign to users and teams</strong> with View and edit, View only or No access for each one. HubSpot is clear that this is not a security control: any user can still set a restricted property through the API or when they create a record by hand. If the value really has to be protected, restrict access to the object or the tool as well.</p>
+        </div>
+
+        <h2>1. Set access on one property</h2>
+        <ol>
+          <li>Click the settings icon, then in the <em>Data Management</em> section open <a class="hs-link" data-hs="/property-settings/{portalId}/properties?type=0-1" href="https://app.hubspot.com/l/property-settings/properties?type=0-1">Properties</a>.</li>
+          <li>Use <strong>Select an object</strong> to pick contacts, companies, deals, tickets or another object.</li>
+          <li>The <strong>Property access</strong> column shows who can reach each property today. Scan it before you change anything.</li>
+          <li>Hover over the property, click <strong>More</strong>, then <strong>Manage access</strong>.</li>
+          <li>Pick an access option (section 3), then click <strong>Save</strong>.</li>
+        </ol>
+        <p>You can also set access while creating a new property, which is the easier moment to decide it.</p>
+
+        <h2>2. Set the same access on many properties</h2>
+        <p>Select the checkboxes next to several properties and click <strong>Manage access</strong> at the top of the table. If any of them already has access rules, HubSpot asks you to click <strong>Continue</strong> to confirm that the new setting overwrites them. Check the Property access column first so you do not wipe out a rule another admin set on purpose.</p>
+
+        <h2>3. The four access options</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Option</th><th>Who can view</th><th>Who can edit</th></tr></thead>
+          <tbody>
+            <tr><td>Private to super admins only</td><td>Super Admins</td><td>Super Admins</td></tr>
+            <tr><td>Allow everyone to view and edit</td><td>Everyone</td><td>Everyone</td></tr>
+            <tr><td>Allow everyone to view</td><td>Everyone</td><td>Super Admins</td></tr>
+            <tr><td>Assign to users and teams</td><td colspan="2">Set per user or team: View and edit, View only, or No access</td></tr>
+          </tbody>
+        </table></div>
+        <p>With <strong>Assign to users and teams</strong>, the Teams tab shows access by team and the Users tab by user. Select several names and use <strong>Update access</strong> to set them in one go. Three details catch people out:</p>
+        <ul>
+          <li><strong>Nested teams pass access up.</strong> Giving a child team access to a property gives its parent team the same level of access.</li>
+          <li><strong>You cannot restrict another Super Admin.</strong> Anyone with Super Admin sees and edits everything.</li>
+          <li><strong>Line item pricing moves together.</strong> Changing access on Unit cost or Margin applies the same setting to the related pricing properties, after HubSpot shows which ones are affected.</li>
+        </ul>
+
+        <h2>4. What users without access see</h2>
+        <p>A user who cannot view a property sees a hidden icon instead of the value. They also cannot see records in saved views whose filters use that property, and reports or dashboards that use it may not load for them. Workflows that use a restricted property are affected too, so check automation before you hide a field that a workflow reads or sets.</p>
+        <p>A user who can view but not edit sees the message <em>You do not have the permissions to edit the value of this field</em> when they hover over the property on a record.</p>
+
+        <h2>5. What property access does not block</h2>
+        <p>HubSpot does not recommend property restrictions as a security measure, for two reasons:</p>
+        <ul>
+          <li><strong>The API ignores it.</strong> Any user can set or edit a restricted property through HubSpot's API. An integration or script that writes the field will keep writing it.</li>
+          <li><strong>New records ignore it.</strong> A user without edit access can still fill the property while creating a record manually.</li>
+        </ul>
+        <p>So a restriction stops casual edits on existing records, which is usually the point: a field one team owns, or a value a workflow or integration sets that reps should not overwrite. When it must be airtight, restrict access to the object or the tool in the user's permissions (see <a href="../user-properties-preferences/">users, seats and permissions</a>), and use <a href="../property-history-api/">property history</a> to see who or what changed a value after the fact.</p>
+        <p>For deal fields that should freeze once a deal reaches a stage, the pipeline rules in <a href="../deal-pipeline-rules/">deal pipelines</a> are the other tool to look at.</p>
+
+        <h2>6. Properties you cannot restrict</h2>
+        <p>Edit access to <strong>Record ID</strong> cannot be restricted on any object. View access cannot be restricted on these defaults, because HubSpot needs everyone to see them:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Object</th><th>Always visible</th></tr></thead>
+          <tbody>
+            <tr><td>Contacts</td><td>Email, First name, Last name, Lifecycle stage</td></tr>
+            <tr><td>Companies</td><td>Company name, Company domain name, Lifecycle stage</td></tr>
+            <tr><td>Deals</td><td>Deal name, Pipeline, Deal stage, Close date, Deal currency, Last activity date</td></tr>
+            <tr><td>Leads</td><td>Lead name, Pipeline, Pipeline stage, Last activity date</td></tr>
+            <tr><td>Tickets</td><td>Ticket name, Pipeline, Ticket status, Create date, Close date</td></tr>
+            <tr><td>Custom objects</td><td>Pipeline, pipeline stage, and the primary display property shown on association cards</td></tr>
+          </tbody>
+        </table></div>
+        <p>These defaults also do not offer the <em>Private to super admins only</em> option.</p>
+
+        <h2>Common questions</h2>
+        <h3>Can I restrict a property on Professional?</h3>
+        <p>No. Property view and edit access is listed for Enterprise subscriptions only. On Professional, the closest controls are object and tool permissions for each user.</p>
+        <h3>A rep changed a property they should not be able to edit. How?</h3>
+        <p>Check the property history on that record. The usual answers are that the value was set when the record was created, an integration or script wrote it through the API, or the rep is on a team (or a child of a team) that was given edit access.</p>
+        <h3>Why can a user not see any records in a shared view?</h3>
+        <p>If the view filters on a property that user cannot view, the records in that view are hidden from them. Give them view access or build them a view without that filter.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/properties/restrict-view-edit-access-for-properties">HubSpot Knowledge Base: Manage view and edit access for properties</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>

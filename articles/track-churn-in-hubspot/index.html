@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>Track churn in HubSpot: recurring revenue inactive date and reason, a former customer stage, and the lost revenue report - HubSpot Field Notes</title>
+<meta name="description" content="HubSpot has no churn button. How to mark a churned deal with Recurring revenue inactive date and reason, what renewals, upgrades and downgrades need, why the deal stays Closed won, giving the company a former customer lifecycle stage, and reading lost recurring revenue.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/track-churn-in-hubspot/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/track-churn-in-hubspot/">
+<meta property="og:title" content="Track churn in HubSpot: recurring revenue inactive date and reason, a former customer stage, and the lost revenue report">
+<meta property="og:description" content="HubSpot has no churn button. How to mark a churned deal with Recurring revenue inactive date and reason, what renewals, upgrades and downgrades need, why the deal stays Closed won, giving the company a former customer lifecycle stage, and reading lost recurring revenue.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/track-churn-in-hubspot/og.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Track churn in HubSpot: recurring revenue inactive date and reason, a former customer stage, and the lost revenue report",
+      "description": "HubSpot has no churn button. How to mark a churned deal with Recurring revenue inactive date and reason, what renewals, upgrades and downgrades need, why the deal stays Closed won, giving the company a former customer lifecycle stage, and reading lost recurring revenue.",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/track-churn-in-hubspot/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/track-churn-in-hubspot/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Intermediate",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Track churn in HubSpot: recurring revenue inactive date and reason, a former customer stage, and the lost revenue report",
+      "totalTime": "PT8M",
+      "step": [
+{"@type": "HowToStep", "name": "Create the recurring revenue properties", "text": "Reports, Sales, Forecast and Revenue, Revenue, then Add properties and start tracking."},
+{"@type": "HowToStep", "name": "Mark the churn on the won deal", "text": "Set Recurring revenue inactive date and Recurring revenue inactive reason to Churned. Leave the deal Closed won."},
+{"@type": "HowToStep", "name": "Update the company and read the report", "text": "Move the company to a former customer lifecycle stage and check Lost recurring revenue in the Revenue report."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Track churn in HubSpot: recurring revenue inactive date and reason, a former customer stage, and the lost revenue report", "item": "https://hubspot.samcbarth.com/articles/track-churn-in-hubspot/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="track-churn-in-hubspot">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Deals">Deals</a></nav>
+    <header class="article-head">
+      <h1>Track churn in HubSpot: recurring revenue inactive date and reason, a former customer stage, and the lost revenue report</h1>
+      <p class="dek">Churn lives on the closed won deal, not on the company. Fill two properties, leave the deal won, and the revenue report does the rest.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>Recurring revenue tracking: Sales Hub or Service Hub Enterprise. Custom lifecycle stages: all products and plans.</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Edit access to deals; Super Admin to create lifecycle stages</dd></div>
+        <div class="fact"><dt>Time</dt><dd>8 min &middot; Intermediate</dd></div>
+        <div class="fact"><dt>Published</dt><dd><time datetime="2026-12-24">December 24, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>HubSpot tracks churn on the deal. On Sales Hub or Service Hub Enterprise, the Revenue report creates four recurring revenue deal properties. When a customer leaves, open their <strong>Closed won</strong> deal and set <strong>Recurring revenue inactive date</strong> to the date the money stops and <strong>Recurring revenue inactive reason</strong> to <strong>Churned</strong>. Fill both, or the deal keeps counting as existing revenue. Do not move the deal to Closed lost: the report only reads Closed won deals. The company's lifecycle stage is a separate decision, and a custom stage such as Former customer, placed after Customer, keeps churned accounts out of your customer lists.</p>
+        </div>
+
+        <h2>1. Create the recurring revenue properties</h2>
+        <p>The properties do not exist until someone turns tracking on:</p>
+        <ol>
+          <li>Go to <strong>Reporting &gt; Reports</strong>, and in the left sidebar select <strong>Sales</strong>.</li>
+          <li>Open <strong>Forecast &amp; Revenue</strong>, then the <strong>Revenue</strong> report.</li>
+          <li>Click <strong>Add properties and start tracking</strong>, then <strong>Create properties</strong>. If the button is missing, the properties already exist.</li>
+        </ol>
+        <p>Once created they cannot be removed. They are also separate from the default <em>Monthly recurring revenue</em> and <em>Annual recurring revenue</em> deal properties, which the Revenue report does not use. You get:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Property</th><th>What goes in it</th></tr></thead>
+          <tbody>
+            <tr><td>Recurring revenue amount</td><td>The monthly recurring amount on the deal</td></tr>
+            <tr><td>Recurring revenue deal type</td><td>New business, Renewal, Upgrade or Downgrade</td></tr>
+            <tr><td>Recurring revenue inactive date</td><td>The date this amount stops being collected</td></tr>
+            <tr><td>Recurring revenue inactive reason</td><td>Churned, Renewal, Upgrade or Downgrade</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>2. Fill them when the deal is won</h2>
+        <p>The report does not read products, line items or quotes. It only reads these properties, and they are filled by hand (or by your own automation). For every Closed won deal, set <strong>Recurring revenue deal type</strong> and <strong>Recurring revenue amount</strong>. HubSpot treats them as a pair: if one has a value, the other should too. The deal's <strong>Close date</strong> is when its revenue starts in the report, so a close date that is weeks off moves the revenue with it (see <a href="../sales-cycle-length-and-win-rate/">sales cycle length and win rate</a> for the close date habits that cause that).</p>
+
+        <h2>3. Mark a churned customer</h2>
+        <ol>
+          <li>Open the customer's <a class="hs-link" data-hs="/contacts/{portalId}/objects/0-3/views/all/list" href="https://app.hubspot.com/l/contacts/objects/0-3/views/all/list">deal</a> and click <strong>View all properties</strong> in the About section.</li>
+          <li>Search for <strong>recurring revenue</strong>.</li>
+          <li>Set <strong>Recurring revenue inactive date</strong> to the date the revenue stops.</li>
+          <li>Set <strong>Recurring revenue inactive reason</strong> to <strong>Churned</strong>, then click <strong>Save</strong>.</li>
+        </ol>
+        <p>The inactive date and inactive reason are the second pair. HubSpot only takes a churned deal out of existing recurring revenue when both are filled.</p>
+        <div class="callout warn"><span class="callout-title">Leave the deal Closed won</span><p>Only deals in a Closed won stage are included in the Revenue report. Moving a churned customer's deal to Closed lost takes its whole history out of the report instead of showing the loss.</p></div>
+
+        <h2>4. Renewals, upgrades and downgrades</h2>
+        <p>The inactive reason is not only for churn. Every change to a recurring amount closes out the old deal and, except for churn, starts a new one:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Event</th><th>On the existing deal</th><th>Then</th></tr></thead>
+          <tbody>
+            <tr><td>Churn</td><td>Inactive date, reason Churned</td><td>Nothing else</td></tr>
+            <tr><td>Renewal</td><td>Inactive date, reason Renewal</td><td>Recreate the deal with deal type Renewal</td></tr>
+            <tr><td>Upgrade</td><td>Inactive date, reason Upgrade</td><td>Recreate the deal with deal type Upgrade and the new total amount</td></tr>
+            <tr><td>Downgrade</td><td>Inactive date, reason Downgrade</td><td>Recreate the deal with deal type Downgrade and the new total amount</td></tr>
+          </tbody>
+        </table></div>
+        <p>HubSpot notes that the new Renewal deal itself does not appear in the recurring revenue report. Its job is to keep the original deal counted over time.</p>
+
+        <h2>5. Give the company a former customer stage</h2>
+        <p>The deal properties do nothing to the company or its contacts, which stay at <em>Customer</em>. That keeps churned accounts in customer segments, views and counts. HubSpot's default stages end with Customer, Evangelist and Other (see <a href="../default-lifecycle-and-deal-stages/">default lifecycle stages</a>), so most teams add their own:</p>
+        <ol>
+          <li>Go to <strong>Settings &gt; Data Management &gt; Objects</strong>, select <strong>Contacts</strong>, and open the <strong>Lifecycle Stage</strong> tab.</li>
+          <li>Click <strong>Add stage</strong>, name it (for example Former customer), and click <strong>Create lifecycle stage</strong>. The stage is shared by contacts and companies.</li>
+          <li>Drag it into place in the stage order, after Customer.</li>
+        </ol>
+        <p>Order matters because HubSpot tools only move <em>Lifecycle stage</em> forward. With the stage after Customer, a workflow or import can set it without any extra step. If a former customer signs again, going back to Customer is an earlier value, so the tool has to clear the property first. In a workflow (Professional or Enterprise), that is an <strong>Edit record</strong> action on Lifecycle stage with <strong>Clear existing property value</strong> selected, followed by a second Edit record action that sets the new stage. For an import, clear the values before importing.</p>
+        <p>When a stage moves backwards, the legacy <em>Became a [stage] date</em> for the later stage is cleared, but the newer lifecycle calculated properties are not.</p>
+
+        <h2>6. Record why they left</h2>
+        <p>The inactive reason only says that the revenue stopped, not why. If you want churn reasons in reports, add your own dropdown deal property, such as Churn reason, with a short fixed list of options. A dropdown, not free text, is what makes it reportable (see <a href="../dropdown-vs-multiple-checkboxes/">property types</a>).</p>
+
+        <h2>7. Read lost recurring revenue</h2>
+        <p>In the Revenue report, set the <strong>Date range</strong> and <strong>Frequency</strong>, filter to a pipeline if you need to, and click a metric at the top to filter the chart:</p>
+        <ul>
+          <li><strong>New recurring revenue:</strong> new business and upgrades.</li>
+          <li><strong>Existing recurring revenue:</strong> renewed deals.</li>
+          <li><strong>Lost recurring revenue:</strong> churned and downgraded deals, and any deal with an inactive date. Inactive deals count as negative amounts, while active Downgrade deals count as positive, so the lost total can come out positive when active downgrade deals are worth more than the inactive deals in that period.</li>
+        </ul>
+        <p>Click a value in the table to see the deals behind it. A deal counts in a month only if its close date is before that month, it is Closed won, deal type and amount are filled, and its inactive date is blank or after that month. When a churned customer still shows up, one of those five is usually the reason.</p>
+
+        <h2>8. Without Enterprise</h2>
+        <p>The recurring revenue properties and the Revenue report are listed for Sales Hub and Service Hub Enterprise only. On other tiers the same idea works with your own properties: a churn date and churn reason on the company or deal, the former customer lifecycle stage from section 5, and a <a href="../customer-journey-analytics/">custom report</a> on those properties.</p>
+
+        <h2>Common questions</h2>
+        <h3>Why does a churned deal still count as existing revenue?</h3>
+        <p>Only one of the two inactive properties is filled. Set both Recurring revenue inactive date and Recurring revenue inactive reason.</p>
+        <h3>Should a churned deal go to Closed lost?</h3>
+        <p>No. The report only includes Closed won deals, so Closed lost removes the deal from revenue history. Keep it won and use the inactive properties.</p>
+        <h3>Can I delete the recurring revenue properties if we stop using them?</h3>
+        <p>No. Once the Revenue report creates them, they cannot be removed. Hide them from record views if nobody uses them.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/reports/track-recurring-revenue-with-revenue-analytics">HubSpot Knowledge Base: Track recurring revenue in HubSpot</a></li>
+          <li><a href="https://knowledge.hubspot.com/object-settings/create-and-customize-lifecycle-stages">HubSpot Knowledge Base: Create and customize lifecycle stages</a></li>
+          <li><a href="https://knowledge.hubspot.com/records/use-lifecycle-stages">HubSpot Knowledge Base: Use contact and company lifecycle stages</a></li>
+          <li><a href="https://knowledge.hubspot.com/records/change-record-lifecycle-stages-in-bulk">HubSpot Knowledge Base: Update the lifecycle stage of contacts or companies in bulk</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>

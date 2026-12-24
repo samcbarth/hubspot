@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<!--#head-->
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sam Barth">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a59'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23fff'%3EHFN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=c592ba2db7">
+<link rel="alternate" type="application/rss+xml" title="HubSpot Field Notes" href="../../feed.xml">
+<script>try{var t=localStorage.getItem('hfn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script id="hs-script-loader" async defer src="https://js.hs-scripts.com/20693956.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hubspot.samcbarth.com/#website","name":"HubSpot Field Notes","url":"https://hubspot.samcbarth.com/","description":"HubSpot fixes, how-tos, and gotchas with real screenshots, the tier and permissions each one needs, and, where the steps have been walked through in a live portal, the date they were verified.","inLanguage":"en-US","author":{"@id":"https://hubspot.samcbarth.com/#sam"},"publisher":{"@id":"https://hubspot.samcbarth.com/#sam"},"potentialAction":{"@type":"SearchAction","target":"https://hubspot.samcbarth.com/?q={query}","query-input":"required name=query"}},{"@type":"Person","@id":"https://hubspot.samcbarth.com/#sam","name":"Sam Barth","url":"https://samcbarth.com","description":"HubSpot-certified practitioner and author of HubSpot Field Notes.","sameAs":["https://samcbarth.com","https://blog.samcbarth.com"],"knowsAbout":["HubSpot","HubSpot CRM","HubSpot workflows","HubSpot CMS","HubSpot API"]}]}</script>
+<!--/head-->
+<title>HubSpot user invite not received: check the address, unbounce it, resend it, or send the invite link - HubSpot Field Notes</title>
+<meta name="description" content="What to do when a new HubSpot user never gets the invite email: the Pending and Bounced invites views, Unbounce email, Resend invite, the copyable invite link, allowlisting HubSpot&#x27;s sending domains, and the reset password fallback.">
+<link rel="canonical" href="https://hubspot.samcbarth.com/articles/user-invite-not-received/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hubspot.samcbarth.com/articles/user-invite-not-received/">
+<meta property="og:title" content="HubSpot user invite not received: check the address, unbounce it, resend it, or send the invite link">
+<meta property="og:description" content="What to do when a new HubSpot user never gets the invite email: the Pending and Bounced invites views, Unbounce email, Resend invite, the copyable invite link, allowlisting HubSpot&#x27;s sending domains, and the reset password fallback.">
+<meta property="og:image" content="https://hubspot.samcbarth.com/articles/user-invite-not-received/og.png">
+<meta property="article:published_time" content="2026-10-07">
+<meta property="article:modified_time" content="2026-12-24">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "HubSpot user invite not received: check the address, unbounce it, resend it, or send the invite link",
+      "description": "What to do when a new HubSpot user never gets the invite email: the Pending and Bounced invites views, Unbounce email, Resend invite, the copyable invite link, allowlisting HubSpot's sending domains, and the reset password fallback.",
+      "datePublished": "2026-10-07",
+      "dateModified": "2026-12-24",
+      "author": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "publisher": { "@type": "Person", "@id": "https://hubspot.samcbarth.com/#sam", "name": "Sam Barth", "url": "https://samcbarth.com" },
+      "image": "https://hubspot.samcbarth.com/articles/user-invite-not-received/og.png",
+      "mainEntityOfPage": "https://hubspot.samcbarth.com/articles/user-invite-not-received/",
+      "isPartOf": { "@id": "https://hubspot.samcbarth.com/#website" },
+      "proficiencyLevel": "Beginner",
+      "about": "HubSpot"
+    },
+    {
+      "@type": "HowTo",
+      "name": "HubSpot user invite not received: check the address, unbounce it, resend it, or send the invite link",
+      "totalTime": "PT5M",
+      "step": [
+{"@type": "HowToStep", "name": "Check the address and the inbox", "text": "Confirm the spelling in Users and Teams, and have the user check spam, junk and mailbox rules."},
+{"@type": "HowToStep", "name": "Unbounce and resend", "text": "On Bounced invites use Actions, Unbounce email, then on Pending invites use Actions, Resend invite."},
+{"@type": "HowToStep", "name": "Use another route", "text": "Copy the invite link, have IT allowlist HubSpot, or send a reset password email."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HubSpot Field Notes", "item": "https://hubspot.samcbarth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "HubSpot user invite not received: check the address, unbounce it, resend it, or send the invite link", "item": "https://hubspot.samcbarth.com/articles/user-invite-not-received/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="user-invite-not-received">
+<!--#header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../">
+      <span class="logo-mark" aria-hidden="true">HFN</span>
+      <span class="logo-name">HubSpot Field Notes<span class="logo-role">by Sam Barth</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../">Articles</a>
+      <a class="nav-hide-xs" href="../../link-builder.html">Link builder</a>
+      <a class="nav-hide-sm" href="../../request-a-fix.html">Request a fix</a>
+      <a class="nav-hide-sm" href="../../about.html">About</a>
+      <a class="btn btn-primary nav-book" href="../../book.html">Book a free call</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+    </nav>
+  </div>
+</header>
+<!--/header-->
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">All articles</a> / <a href="../../?feature=Users">Users</a></nav>
+    <header class="article-head">
+      <h1>HubSpot user invite not received: check the address, unbounce it, resend it, or send the invite link</h1>
+      <p class="dek">A missing invite comes down to the address, a filter, or a bounce HubSpot recorded. You can check all three from Users and Teams.</p>
+      <dl class="facts">
+        <div class="fact"><dt>Subscription</dt><dd>All products and plans</dd></div>
+        <div class="fact"><dt>Permissions</dt><dd>Super Admin</dd></div>
+        <div class="fact"><dt>Time</dt><dd>5 min &middot; Beginner</dd></div>
+        <div class="fact"><dt>Published</dt><dd><time datetime="2026-10-07">October 7, 2026</time></dd></div>
+      </dl>
+      <div data-portal-box></div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" data-toc aria-label="On this page"></aside>
+      <article class="prose">
+<div class="tldr">
+          <h2>Short answer</h2>
+          <p>Give the invite five minutes. Then go to <strong>Settings &gt; Users &amp; Teams</strong> and check that the email address is spelled right and actually exists. Ask the user to look in spam or junk. If HubSpot bounced the invite, open the <strong>Bounced invites</strong> view and choose <strong>Actions &gt; Unbounce email</strong>, then resend it from <strong>Pending invites</strong> with <strong>Actions &gt; Resend invite</strong>. Still nothing: have IT allowlist HubSpot's sending domains and IPs, or, if the email reached their mail server but they cannot find it, send a <strong>reset password email</strong> instead. Contact HubSpot Support only when a resent invite still bounces.</p>
+        </div>
+
+        <h2>1. What the invite does</h2>
+        <p>When you add a user with <strong>Send email invites to these users</strong> selected, HubSpot sends a welcome email with an access link. The link opens a page about the account where they accept or decline. Until they accept, the user shows as <em>Pending</em>, and they create a password before their first login.</p>
+        <p>If the person already has a HubSpot password from another account, you can skip the email: on the review step, select <strong>Don't send an email invite when this user is added to HubSpot</strong>.</p>
+        <figure class="shot"><a href="users.webp"><img src="users.webp" alt="Users and Teams in HubSpot settings with Active, Pending, Bounced and Deactivated views, user names and emails blurred" width="800" height="553" loading="lazy"></a><figcaption>Users &amp; Teams in my demo portal: the Active, Pending and Bounced views sit above the user list (1).</figcaption></figure>
+
+        <h2>2. Check the address and the inbox</h2>
+        <ol>
+          <li>Open <a class="hs-link" data-hs="/settings/{portalId}/users" href="https://app.hubspot.com/l/settings/users">Users &amp; Teams</a> and confirm the address character by character.</li>
+          <li>If it is spelled right, confirm the mailbox has been created and is active.</li>
+          <li>Ask the user to check spam and junk, and any mailbox rules or filters that move mail out of the inbox. In Outlook, also check quarantined messages and the Other tab of the focused inbox.</li>
+          <li>Have them search their mailbox for <strong>noreply@notifications.hubspot.com</strong>. Filtered HubSpot mail often turns up that way.</li>
+        </ol>
+
+        <h2>3. Unbounce a bounced invite</h2>
+        <p>Once an email from HubSpot to an address bounces, HubSpot drops future system emails to it. Resending does nothing until the bounce is cleared:</p>
+        <ol>
+          <li>In Users &amp; Teams, open the <strong>Bounced invites</strong> view.</li>
+          <li>Hover over the user, click <strong>Actions</strong>, then <strong>Unbounce email</strong>.</li>
+        </ol>
+        <p>The user keeps showing as bounced until the next email is delivered to their mail server, so do not worry when the label does not change right away. Fix the cause first (typo, inactive mailbox, filter) or the next invite bounces too.</p>
+
+        <h2>4. Resend the invite</h2>
+        <p>Open the <strong>Pending invites</strong> view, hover over the user, click <strong>Actions</strong>, then <strong>Resend invite</strong>.</p>
+
+        <h2>5. Send the invite link another way</h2>
+        <p>Right after you create a user, HubSpot shows a <em>Customize users</em> page. Expand <strong>Send an invite link</strong> and click <strong>Copy invite link</strong>. The link is unique to that user and you can send it through Slack, Teams, a text or any other channel, which gets around an email filter entirely. HubSpot documents the link on this page, so copy it while you are there.</p>
+
+        <h2>6. Ask IT to allowlist HubSpot</h2>
+        <p>If invites to your company's domain keep disappearing, ask IT whether a firewall, mail server rule, domain filter or spam gateway is blocking them. HubSpot publishes a downloadable list of its sending domains and IP addresses on its allowlisting page (linked in Sources). Ask IT to add everything in the <em>Collective</em> section, plus the domains and addresses for the regional data center your account uses, and to check the receiving server's routing, quarantine and filtering logs for the invite.</p>
+
+        <h2>7. If it still does not arrive</h2>
+        <ul>
+          <li><strong>Delivered but not found:</strong> send the user a reset password email. It gives them access without the invite, and they can also request it themselves from the HubSpot login screen.</li>
+          <li><strong>Still bouncing after an unbounce and a fix:</strong> contact HubSpot Support so they can check for new bounce errors on the address.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>Can I log in as a pending user to check their setup?</h3>
+        <p>No. Log in as user does not work for users who have not accepted their invite. See <a href="../user-properties-preferences/">users, seats and permissions</a> for the other limits on that feature.</p>
+        <h3>When does a new user start getting HubSpot notifications?</h3>
+        <p>Once they have been added and have set up their password. After that they can log in and manage their own notification settings.</p>
+        <h3>Why do other HubSpot emails stop too?</h3>
+        <p>A bounce blocks all future system emails to that address, not only the invite. Notifications, exports and verification emails are dropped until a Super Admin unbounces it.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://knowledge.hubspot.com/account-management/add-hubspot-users">HubSpot Knowledge Base: Add and update HubSpot users</a></li>
+          <li><a href="https://knowledge.hubspot.com/marketing-email/not-receiving-hubspot-system-or-notification-emails">HubSpot Knowledge Base: Not receiving HubSpot system or notification emails</a></li>
+        </ul>
+
+        <div class="vote" data-vote></div>
+      </article>
+    </div>
+
+    <section class="related" data-related></section>
+
+    <section class="cta-band">
+      <div class="cta-card">
+        <h3>New field notes by email</h3>
+        <p>One email when a new article publishes.</p>
+        <div class="hs-form-slot" data-hs-form="newsletter"></div>
+      </div>
+      <div class="cta-card">
+        <h3>Still stuck?</h3>
+        <p>If this did not fix it, the problem is probably specific to your setup. Book a call and we will look at it together.</p>
+        <a class="btn btn-primary" data-meetings href="https://meetings.hubspot.com/sam-barth/meeting-with-sam">Book a call with Sam</a>
+      </div>
+    </section>
+  </div>
+</main>
+<!--#footer-->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>HubSpot Field Notes</strong> by <a href="https://samcbarth.com">Sam Barth</a>, HubSpot-certified practitioner.</p>
+      <p>An independent resource. Not an official HubSpot resource and does not speak for HubSpot, Inc. HubSpot is a registered trademark of HubSpot, Inc. Screenshots show HubSpot's interface as of the date shown on each article.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">All articles</a>
+      <a href="../../link-builder.html">Link builder</a>
+      <a href="../../request-a-fix.html">Request a fix</a>
+      <a href="../../about.html">About</a>
+      <a href="../../book.html">Book a free call</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://blog.samcbarth.com">Sam's blog</a>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+<script src="../../articles.js"></script>
+<script src="../../assets/site.js?v=403f9fc37f"></script>
+</body>
+</html>
